@@ -1,0 +1,4091 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-01 00:00+0000\n"
+"PO-Revision-Date: 2026-07-28 11:08+0300\n"
+"Last-Translator: Matti Lassila <matti.lassila@gmail.com>\n"
+"Language-Team: Finnish (Finland) (https://app.transifex.com/omeka/teams/14184/fi_FI/)\n"
+"Language: fi_FI\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+#: data/configs/search_config.default.php:411
+msgid "Date range"
+msgstr "Päivämääräväli"
+
+#: data/configs/search_config.default.php:427
+#: view/common/advanced-search/filters.phtml:77
+#: view/common/advanced-search/filters.phtml:141
+msgid "Filters"
+msgstr "Suodattimet"
+
+#: data/configs/search_config.default.php:545 view/search/search.phtml:175
+#: view/search/search.phtml:191 view/search/search.phtml:211
+msgid "Search results"
+msgstr "Hakutulokset"
+
+#: data/configs/search_config.default.php:546 view/search/search.phtml:176
+#: view/search/search.phtml:192
+msgid "No results"
+msgstr "Ei tuloksia"
+
+#: data/configs/search_config.default.php:567
+#, php-format
+msgid "Results by %d"
+msgstr "Tuloksia kerrallaan: %d"
+
+#: data/configs/search_config.default.php:568
+msgid "Results by 10"
+msgstr "Tuloksia kerrallaan: 10"
+
+#: data/configs/search_config.default.php:570
+msgid "Results by 25"
+msgstr "Tuloksia kerrallaan: 25"
+
+#: data/configs/search_config.default.php:571
+msgid "Results by 50"
+msgstr "Tuloksia kerrallaan: 50"
+
+#: data/configs/search_config.default.php:572
+msgid "Results by 100"
+msgstr "Tuloksia kerrallaan: 100"
+
+#: data/configs/search_config.default.php:582 src/EngineAdapter/Internal.php:91
+#: src/EngineAdapter/Internal.php:194
+msgid "Relevance (inversed)"
+msgstr "Relevanssi (käänteinen)"
+
+#: data/configs/search_config.default.php:590
+msgid "Title (from z to a)"
+msgstr "Otsikko (ö–a)"
+
+#: data/configs/search_config.default.php:598
+msgid "Date (most recent first)"
+msgstr "Päivämäärä (uusin ensin)"
+
+#: data/configs/search_config.default.php:605 data/scripts/upgrade.php:1262
+msgid "No facets"
+msgstr "Ei fasetteja"
+
+#: data/configs/search_config.default.php:609 data/scripts/upgrade.php:1266
+#: view/search/facet-actives.phtml:29
+msgid "Active facets"
+msgstr "Aktiiviset fasetit"
+
+#: data/configs/search_config.default.php:611 data/scripts/upgrade.php:1268
+msgid "Apply facets"
+msgstr "Käytä fasetteja"
+
+#: data/configs/search_config.default.php:613 data/scripts/upgrade.php:1270
+msgid "Reset facets"
+msgstr "Nollaa fasetit"
+
+#: data/configs/search_config.default.php:615
+msgid "Refine search"
+msgstr "Tarkenna hakua"
+
+#: data/scripts/upgrade.php:56 Module.php:112
+#, php-format
+msgid "The module %1$s should be upgraded to version %2$s or later."
+msgstr "Lisäosa %1$s on päivitettävä versioon %2$s tai uudempaan."
+
+#: data/scripts/upgrade.php:60 data/scripts/upgrade.php:75
+msgid "Missing requirement. Unable to upgrade."
+msgstr "Vaatimus puuttuu. Päivitystä ei voida tehdä."
+
+#: data/scripts/upgrade.php:67 Module.php:105
+#, php-format
+msgid "The module %1$s requires PHP %2$s or later."
+msgstr "Lisäosa %1$s vaatii PHP-version %2$s tai uudemman."
+
+#: data/scripts/upgrade.php:1261 view/search/search.phtml:206
+#: view/search/search.phtml:286
+msgid "Facets"
+msgstr "Fasetit"
+
+#: data/scripts/upgrade.php:1688 Module.php:2120
+msgid "Main index"
+msgstr "Pääindeksi"
+
+#: data/scripts/upgrade.php:1996 src/View/Helper/SearchFilters.php:535
+msgid "Full text"
+msgstr "Kokoteksti"
+
+#: src/Api/Representation/SearchEngineRepresentation.php:160
+#, php-format
+msgid "[Missing engine adapter \"%s\"]"
+msgstr "[Hakukonesovitin \"%s\" puuttuu]"
+
+#: src/Controller/Admin/SearchConfigController.php:316
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (kopio)"
+
+#: src/Controller/SearchController.php:167
+msgid "No query."
+msgstr "Ei kyselyä."
+
+#: src/Controller/SearchController.php:197
+#: src/Controller/SearchController.php:304
+msgid "An error occurred."
+msgstr "Tapahtui virhe."
+
+#: src/Controller/SearchController.php:243
+msgid "This action requires an ajax request."
+msgstr "Tämä toiminto edellyttää Ajax-pyyntöä."
+
+#: src/Controller/SearchController.php:271
+msgid "Not a search page for this site."
+msgstr "Tämä ei ole tämän sivuston hakusivu."
+
+#: src/Controller/SearchController.php:285
+msgid "The seach engine is not available."
+msgstr "Hakukone ei ole käytettävissä."
+
+#: src/EngineAdapter/Internal.php:78
+msgid "Asc"
+msgstr "Nouseva"
+
+#: src/EngineAdapter/Internal.php:79
+msgid "Desc"
+msgstr "Laskeva"
+
+#: src/EngineAdapter/Internal.php:186
+#: src/Form/Admin/SearchConfigSortFieldset.php:22
+msgid "ascendant"
+msgstr "nouseva"
+
+#: src/EngineAdapter/Internal.php:187
+#: src/Form/Admin/SearchConfigSortFieldset.php:23
+msgid "descendant"
+msgstr "laskeva"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:578
+msgid "Filter {index}"
+msgstr "Suodatin {index}"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1202
+msgid "Sort {index}"
+msgstr "Lajittele {index}"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1457
+msgid "Facet {index}"
+msgstr "Fasetti {index}"
+
+#: src/Form/MainSearchForm.php:571
+msgid "Add a filter"
+msgstr "Lisää suodatin"
+
+#: src/Mvc/Controller/Plugin/ApiSearch.php:179
+#, php-format
+msgid "Permission denied for the current user to %s the %s resource."
+msgstr "Nykyisellä käyttäjällä ei ole oikeutta suorittaa toimintoa %s resurssille %s."
+
+#: src/Site/ResourcePageBlockLayout/ResourceNav.php:468
+#: view/common/resource-page-block-layout/resource-nav.phtml:40
+msgid "Featured"
+msgstr "Nostettu"
+
+#: src/View/Helper/SearchFilters.php:179 src/View/Helper/SearchFilters.php:276
+#: src/View/Helper/SearchFilters.php:299 src/View/Helper/SearchFilters.php:322
+#: src/View/Helper/SearchFilters.php:338 src/View/Helper/SearchFilters.php:361
+#: src/View/Helper/SearchFilters.php:496
+msgid "[none]"
+msgstr "[ei mitään]"
+
+#: src/View/Helper/SearchFilters.php:234 src/View/Helper/SearchFilters.php:425
+#: src/View/Helper/SearchFilters.php:808
+msgid "EXCEPT"
+msgstr "PAITSI"
+
+#: src/View/Helper/SearchFilters.php:368
+msgid "In a site"
+msgstr "Sivustossa"
+
+#: src/View/Helper/SearchFilters.php:399
+#: view/common/advanced-search/date-time.phtml:71
+msgid "before"
+msgstr "ennen"
+
+#: src/View/Helper/SearchFilters.php:400
+#: view/common/advanced-search/date-time.phtml:72
+msgid "before or on"
+msgstr "ennen tai samana päivänä"
+
+#: src/View/Helper/SearchFilters.php:401
+#: view/common/advanced-search/date-time.phtml:73
+msgid "on"
+msgstr "samana päivänä"
+
+#: src/View/Helper/SearchFilters.php:402
+#: view/common/advanced-search/date-time.phtml:74
+msgid "not on"
+msgstr "ei samana päivänä"
+
+#: src/View/Helper/SearchFilters.php:403
+#: view/common/advanced-search/date-time.phtml:75
+msgid "after or on"
+msgstr "samana päivänä tai sen jälkeen"
+
+#: src/View/Helper/SearchFilters.php:404
+#: view/common/advanced-search/date-time.phtml:76
+msgid "after"
+msgstr "jälkeen"
+
+#: src/View/Helper/SearchFilters.php:405
+#: view/common/advanced-search/date-time.phtml:77
+msgid "has any date / time"
+msgstr "sisältää jonkin päivämäärän tai kellonajan"
+
+#: src/View/Helper/SearchFilters.php:406
+#: view/common/advanced-search/date-time.phtml:78
+msgid "has no date / time"
+msgstr "ei sisällä päivämäärää tai kellonaikaa"
+
+#: src/View/Helper/SearchFilters.php:450
+msgid "Is dynamic"
+msgstr "On dynaaminen"
+
+#: src/View/Helper/SearchFilters.php:464
+msgid "Has original"
+msgstr "Sisältää alkuperäisen tiedoston"
+
+#: src/View/Helper/SearchFilters.php:471
+msgid "Has thumbnails"
+msgstr "Sisältää pikkukuvia"
+
+#: src/View/Helper/SearchFilters.php:478
+msgid "Has asset as thumbnail"
+msgstr "Käyttää tiedostoa pikkukuvana"
+
+#: src/View/Helper/SearchFilters.php:494
+#, php-format
+msgid "#%d"
+msgstr "#%d"
+
+#: src/View/Helper/SearchFilters.php:503
+msgid "Media types"
+msgstr "Mediatyypit"
+
+#: src/View/Helper/SearchFilters.php:534
+msgid "Record only"
+msgstr "Vain tietue"
+
+#: src/View/Helper/SearchFilters.php:795
+msgid "[Any field]"
+msgstr "[Mikä tahansa kenttä]"
+
+#: src/View/Helper/SearchFiltersTrait.php:32
+msgid "is in list"
+msgstr "on luettelossa"
+
+#: src/View/Helper/SearchFiltersTrait.php:33
+msgid "is not in list"
+msgstr "ei ole luettelossa"
+
+#: src/View/Helper/SearchingFilters.php:257
+msgid "Item sets tree"
+msgstr "Kohdejoukkojen puu"
+
+#: src/View/Helper/SearchingFilters.php:271
+msgid "is"
+msgstr "on"
+
+#: src/View/Helper/SearchingFilters.php:308
+#, php-format
+msgid "from %s to %s"
+msgstr "välillä %s–%s"
+
+#: src/View/Helper/SearchingFilters.php:310
+#, php-format
+msgid "since %s"
+msgstr "alkaen %s"
+
+#: src/View/Helper/SearchingFilters.php:312
+#, php-format
+msgid "until %s"
+msgstr "asti %s"
+
+#: src/View/Helper/SearchPaginationPerPageSelector.php:65
+#: src/View/Helper/SearchPaginationPerPageSelector.php:96
+msgid "Per page"
+msgstr "Sivua kohden"
+
+#: src/View/Helper/UserBarDelegator.php:129
+#: view/advanced-search/admin/index/browse.phtml:55
+#: view/advanced-search/admin/search-config/add.phtml:49
+#: view/advanced-search/admin/search-config/edit.phtml:20
+#: view/advanced-search/admin/search-config/edit.phtml:32
+#: view/advanced-search/admin/search-engine/add.phtml:49
+#: view/advanced-search/admin/search-engine/edit.phtml:49
+#: view/advanced-search/admin/search-suggester/add.phtml:21
+#: view/advanced-search/admin/search-suggester/edit.phtml:21
+msgid "Search manager"
+msgstr "Hakujen hallinta"
+
+#: src/View/Helper/UserBarDelegator.php:136
+msgid "Search config"
+msgstr "Hakumääritys"
+
+#: view/advanced-search/admin/index/browse.phtml:58
+#: view/advanced-search/admin/search-engine/add.phtml:49
+msgid "Add search engine"
+msgstr "Lisää hakukone"
+
+#: view/advanced-search/admin/index/browse.phtml:60
+msgid "Add page"
+msgstr "Lisää sivu"
+
+#: view/advanced-search/admin/index/browse.phtml:61
+#: view/advanced-search/admin/search-suggester/add.phtml:21
+msgid "Add suggester"
+msgstr "Lisää hakuehdotin"
+
+#: view/advanced-search/admin/index/browse.phtml:73
+msgid "Search engines"
+msgstr "Hakukoneet"
+
+#: view/advanced-search/admin/index/browse.phtml:80
+msgid "Engine adapter"
+msgstr "Hakukonesovitin"
+
+#: view/advanced-search/admin/index/browse.phtml:102
+#: view/advanced-search/admin/index/browse.phtml:108
+#: view/advanced-search/admin/index/browse.phtml:252
+#: view/advanced-search/admin/index/browse.phtml:258
+#, php-format
+msgid "Indexing in progress (job #%d)"
+msgstr "Indeksointi käynnissä (työ #%d)"
+
+#: view/advanced-search/admin/index/browse.phtml:107
+#: view/advanced-search/admin/index/browse.phtml:257
+msgid "Indexing in progress"
+msgstr "Indeksointi käynnissä"
+
+#: view/advanced-search/admin/index/browse.phtml:124
+#: view/advanced-search/admin/index/browse.phtml:125
+msgid "No reindex for internal engine"
+msgstr "Sisäistä hakukonetta ei tarvitse indeksoida uudelleen"
+
+#: view/advanced-search/admin/index/browse.phtml:130
+#: view/advanced-search/admin/index/browse.phtml:131
+#: view/advanced-search/admin/index/browse.phtml:282
+#: view/advanced-search/admin/index/browse.phtml:283
+msgid "Reindex"
+msgstr "Indeksoi uudelleen"
+
+#: view/advanced-search/admin/index/browse.phtml:149
+#: view/advanced-search/admin/index/browse.phtml:150
+#: view/advanced-search/admin/index/browse.phtml:151
+msgid "Indexing is disabled for this search engine"
+msgstr "Indeksointi on poistettu käytöstä tältä hakukoneelta"
+
+#: view/advanced-search/admin/index/browse.phtml:160
+msgid "No search engines created yet."
+msgstr "Hakukoneita ei ole vielä luotu."
+
+#: view/advanced-search/admin/index/browse.phtml:163
+msgid "Page configs"
+msgstr "Sivumääritykset"
+
+#: view/advanced-search/admin/index/browse.phtml:171
+#: view/advanced-search/admin/index/browse.phtml:232
+msgid "Search engine"
+msgstr "Hakukone"
+
+#: view/advanced-search/admin/index/browse.phtml:172
+msgid "Form"
+msgstr "Lomake"
+
+#: view/advanced-search/admin/index/browse.phtml:191
+#: view/advanced-search/admin/index/browse.phtml:192
+msgid "Copy"
+msgstr "Kopioi"
+
+#: view/advanced-search/admin/index/browse.phtml:193
+msgid "Are you sure you want to copy this search page?"
+msgstr "Haluatko varmasti kopioida tämän hakusivun?"
+
+#: view/advanced-search/admin/index/browse.phtml:222
+msgid "No search page configs created yet."
+msgstr "Hakusivumäärityksiä ei ole vielä luotu."
+
+#: view/advanced-search/admin/index/browse.phtml:225
+msgid "Suggesters"
+msgstr "Hakuehdottimet"
+
+#: view/advanced-search/admin/index/browse.phtml:272
+#: view/advanced-search/admin/index/browse.phtml:274
+msgid "Edit disabled: search adapter not available"
+msgstr "Muokkaus poistettu käytöstä: hakusovitin ei ole käytettävissä"
+
+#: view/advanced-search/admin/index/browse.phtml:300
+msgid "No search suggesters created yet."
+msgstr "Hakuehdottimia ei ole vielä luotu."
+
+#: view/advanced-search/admin/index/browse.phtml:305
+msgid "Confirmation"
+msgstr "Vahvistus"
+
+#: view/advanced-search/admin/search-config/add.phtml:49
+msgid "Add search page"
+msgstr "Lisää hakusivu"
+
+#: view/advanced-search/admin/search-config/add.phtml:54
+#: view/advanced-search/admin/search-engine/add.phtml:53
+msgid "Add and configure"
+msgstr "Lisää ja määritä"
+
+#: view/advanced-search/admin/search-config/edit.phtml:20
+#: view/advanced-search/admin/search-config/edit.phtml:32
+#, php-format
+msgid "Search page \"%1$s\" (%2$s)"
+msgstr "Hakusivu \"%1$s\" (%2$s)"
+
+#: view/advanced-search/admin/search-engine/edit.phtml:49
+msgid "Edit search engine"
+msgstr "Muokkaa hakukonetta"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:20
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:18
+msgid "Confirm reindex"
+msgstr "Vahvista uudelleenindeksointi"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:38
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:27
+#, php-format
+msgid "Reindex \"%s\""
+msgstr "Indeksoi \"%s\" uudelleen"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:43
+msgid "Clear all indexes of this search engine"
+msgstr "Tyhjennä kaikki tämän hakukoneen indeksit"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:47
+msgid "Clearing all indexes will make the search unavailable during reindexation, but it avoids the rare cases where indexes of deleted resources were not removed."
+msgstr "Kaikkien indeksien tyhjentäminen poistaa haun käytöstä uudelleenindeksoinnin ajaksi, mutta estää harvinaiset tilanteet, joissa poistettujen resurssien indeksejä ei ole poistettu."
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:48
+msgid "You may redirect the users to a clone of the current index temporary."
+msgstr "Voit ohjata käyttäjät tilapäisesti nykyisen indeksin klooniin."
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:57
+msgid "Clear all indexes of the shared core, included external ones"
+msgstr "Tyhjennä kaikki jaetun ytimen indeksit, myös ulkoiset"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:61
+msgid "Warning: this core is shared (multi-index). This option clears all indexes, included indexes managed externally, not only the ones of this search engine."
+msgstr "Varoitus: tämä ydin on jaettu (moni-indeksi). Tämä vaihtoehto tyhjentää kaikki indeksit, myös ulkoisesti hallitut indeksit, ei ainoastaan tämän hakukoneen indeksejä."
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:69
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:42
+msgid "Force indexing"
+msgstr "Pakota indeksointi"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:71
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:41
+#, php-format
+msgid "%1$d running indexings: #%2$s."
+msgstr "%1$d käynnissä olevaa indeksointia: #%2$s."
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:73
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:44
+msgid "No running indexing: process can be launched."
+msgstr "Ei käynnissä olevaa indeksointia: prosessi voidaan käynnistää."
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:77
+msgid "Batch processing"
+msgstr "Eräkäsittely"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:80
+msgid "Number of resources processed by batch"
+msgstr "Erässä käsiteltävien resurssien määrä"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:84
+msgid "This option may avoid overload when records are big or with many linked resources. Note: A greater value may reduce memory in some cases."
+msgstr "Tämä vaihtoehto voi estää ylikuormituksen, kun tietueet ovat suuria tai niissä on paljon linkitettyjä resursseja. Huomautus: suurempi arvo voi joissakin tapauksissa vähentää muistinkäyttöä."
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:88
+msgid "Sleep between batchs"
+msgstr "Erien välinen viive"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:88
+msgid "seconds"
+msgstr "sekuntia"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:92
+msgid "When there are many errors \"HTTP request failed\", increase this limit to 10, 30, 60 seconds or check server."
+msgstr "Jos virheitä \"HTTP request failed\" esiintyy paljon, suurenna tämä raja 10, 30 tai 60 sekuntiin tai tarkista palvelin."
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:95
+msgid "Limit indexing"
+msgstr "Rajoita indeksointia"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:98
+msgid "First resource id to reindex"
+msgstr "Ensimmäisen uudelleenindeksoitavan resurssin tunnus"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:103
+msgid "Maximum number of resources to index"
+msgstr "Indeksoitavien resurssien enimmäismäärä"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:108
+msgid "Start offset"
+msgstr "Aloitussiirtymä"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:113
+msgid "Limit indexing to a resource type"
+msgstr "Rajoita indeksointi resurssityyppiin"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:122
+msgid "Limit indexing to a visibility"
+msgstr "Rajoita indeksointi näkyvyyden mukaan"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:124
+msgid "Public and private"
+msgstr "Julkiset ja yksityiset"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:125
+msgid "Public only"
+msgstr "Vain julkiset"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:126
+msgid "Private only"
+msgstr "Vain yksityiset"
+
+#: view/advanced-search/admin/search-engine/index-confirm.phtml:134
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:50
+msgid "This index has no resource type to index."
+msgstr "Tässä indeksissä ei ole indeksoitavaa resurssityyppiä."
+
+#: view/advanced-search/admin/search-suggester/edit.phtml:21
+msgid "Edit suggester"
+msgstr "Muokkaa hakuehdotinta"
+
+#: view/advanced-search/admin/search-suggester/edit.phtml:39
+msgid "This search engine adapter does not have specific suggester settings. For external suggesters, use the direct url in the search config."
+msgstr "Tällä hakukonesovittimella ei ole hakuehdottimen erityisasetuksia. Käytä ulkoisille ehdottimille hakumäärityksen suoraa URL-osoitetta."
+
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:28
+msgid "Are you sure you would like to reindex this suggester?"
+msgstr "Haluatko varmasti indeksoida tämän hakuehdottimen uudelleen?"
+
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:31
+msgid "All the suggestions will be cleared first, so the search will be unavailable for a while."
+msgstr "Kaikki ehdotukset tyhjennetään ensin, joten haku ei ole hetkeen käytettävissä."
+
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:32
+msgid "You may redirect the users to a clone of the current suggester temporarily."
+msgstr "Voit ohjata käyttäjät tilapäisesti nykyisen hakuehdottimen klooniin."
+
+#: view/advanced-search/admin/search-suggester/index-confirm.phtml:36
+msgid "Reindexing is unnecessary if the search engine has just been reindexed, unless the suggester has option to skip reindex."
+msgstr "Uudelleenindeksointia ei tarvita, jos hakukone on juuri indeksoitu uudelleen, ellei hakuehdottimessa ole asetusta uudelleenindeksoinnin ohittamiseen."
+
+#: view/common/advanced-search/asset.phtml:14
+msgid "Has a specific asset as thumbnail"
+msgstr "Käyttää tiettyä tiedostoa pikkukuvana"
+
+#: view/common/advanced-search/asset.phtml:17
+msgid "Searches for resources with a specific asset as thumbnail."
+msgstr "Hakee resursseja, jotka käyttävät tiettyä tiedostoa pikkukuvana."
+
+#: view/common/advanced-search/date-time.phtml:30
+msgid "Date / time"
+msgstr "Päivämäärä ja aika"
+
+#: view/common/advanced-search/date-time.phtml:36
+msgid "Search by date / time"
+msgstr "Hae päivämäärän ja ajan perusteella"
+
+#: view/common/advanced-search/date-time.phtml:40
+msgid "Date / time can be full like \"2018-01-23 12:34:56\", or partial like \"2018-12-25\" or \"2017-11\"."
+msgstr "Päivämäärä ja aika voi olla täydellinen, kuten \"2018-01-23 12:34:56\", tai osittainen, kuten \"2018-12-25\" tai \"2017-11\"."
+
+#: view/common/advanced-search/date-time.phtml:53
+#: view/common/advanced-search/filters.phtml:160
+#: view/search/facet-select-range.phtml:33
+msgid "and"
+msgstr "ja"
+
+#: view/common/advanced-search/date-time.phtml:54
+#: view/common/advanced-search/filters.phtml:161
+msgid "or"
+msgstr "tai"
+
+#: view/common/advanced-search/date-time.phtml:66
+msgid "Creation or modification date / time"
+msgstr "Luonti- tai muokkauspäivämäärä ja -aika"
+
+#: view/common/advanced-search/date-time.phtml:81
+msgid "Remove date / time"
+msgstr "Poista päivämäärä ja aika"
+
+#: view/common/advanced-search/filters.phtml:163
+msgid "not"
+msgstr "ei"
+
+#: view/common/advanced-search/filters.phtml:198
+#: view/common/advanced-search/properties-improved.phtml:146
+msgid "is similar to"
+msgstr "muistuttaa arvoa"
+
+#: view/common/advanced-search/filters.phtml:199
+#: view/common/advanced-search/properties-improved.phtml:147
+msgid "is not similar to"
+msgstr "ei muistuta arvoa"
+
+#: view/common/advanced-search/filters.phtml:200
+#: view/common/advanced-search/properties-improved.phtml:148
+msgid "matches"
+msgstr "vastaa lauseketta"
+
+#: view/common/advanced-search/filters.phtml:201
+#: view/common/advanced-search/properties-improved.phtml:149
+msgid "does not match"
+msgstr "ei vastaa lauseketta"
+
+#: view/common/advanced-search/filters.phtml:202
+#: view/common/advanced-search/properties-improved.phtml:150
+msgid "lower than"
+msgstr "pienempi kuin"
+
+#: view/common/advanced-search/filters.phtml:203
+#: view/common/advanced-search/properties-improved.phtml:151
+msgid "lower than or equal"
+msgstr "pienempi tai yhtä suuri kuin"
+
+#: view/common/advanced-search/filters.phtml:204
+#: view/common/advanced-search/properties-improved.phtml:152
+msgid "greater than or equal"
+msgstr "suurempi tai yhtä suuri kuin"
+
+#: view/common/advanced-search/filters.phtml:205
+#: view/common/advanced-search/properties-improved.phtml:153
+msgid "greater than"
+msgstr "suurempi kuin"
+
+#: view/common/advanced-search/filters.phtml:210
+#: view/common/advanced-search/properties-improved.phtml:158
+msgid "during year"
+msgstr "vuoden aikana"
+
+#: view/common/advanced-search/filters.phtml:211
+#: view/common/advanced-search/properties-improved.phtml:159
+msgid "not during year"
+msgstr "ei vuoden aikana"
+
+#: view/common/advanced-search/filters.phtml:212
+#: view/common/advanced-search/properties-improved.phtml:160
+msgid "since year"
+msgstr "vuodesta alkaen"
+
+#: view/common/advanced-search/filters.phtml:213
+#: view/common/advanced-search/properties-improved.phtml:161
+msgid "until year"
+msgstr "vuoteen asti"
+
+#: view/common/advanced-search/filters.phtml:214
+#: view/common/advanced-search/properties-improved.phtml:162
+msgid "since year (excluded)"
+msgstr "vuoden jälkeen"
+
+#: view/common/advanced-search/filters.phtml:215
+#: view/common/advanced-search/properties-improved.phtml:163
+msgid "until year (excluded)"
+msgstr "ennen vuotta"
+
+#: view/common/advanced-search/filters.phtml:222
+#: view/common/advanced-search/properties-improved.phtml:168
+msgid "is resource matching query"
+msgstr "on kyselyä vastaava resurssi"
+
+#: view/common/advanced-search/filters.phtml:223
+#: view/common/advanced-search/properties-improved.phtml:169
+msgid "is not resource matching query"
+msgstr "ei ole kyselyä vastaava resurssi"
+
+#: view/common/advanced-search/filters.phtml:227
+#: view/common/advanced-search/properties-improved.phtml:171
+msgid "Linked resource"
+msgstr "Linkitetty resurssi"
+
+#: view/common/advanced-search/filters.phtml:228
+#: view/common/advanced-search/properties-improved.phtml:172
+msgid "is a linked resource"
+msgstr "on linkitetty resurssi"
+
+#: view/common/advanced-search/filters.phtml:229
+#: view/common/advanced-search/properties-improved.phtml:173
+msgid "is not a linked resource"
+msgstr "ei ole linkitetty resurssi"
+
+#: view/common/advanced-search/filters.phtml:230
+#: view/common/advanced-search/properties-improved.phtml:174
+msgid "is linked with resource with ID (expert)"
+msgstr "on linkitetty resurssiin, jonka tunnus on (asiantuntija)"
+
+#: view/common/advanced-search/filters.phtml:231
+#: view/common/advanced-search/properties-improved.phtml:175
+msgid "is not linked with resource with ID (expert)"
+msgstr "ei ole linkitetty resurssiin, jonka tunnus on (asiantuntija)"
+
+#: view/common/advanced-search/filters.phtml:232
+#: view/common/advanced-search/properties-improved.phtml:176
+msgid "is linked with resources matching query (expert)"
+msgstr "on linkitetty kyselyä vastaaviin resursseihin (asiantuntija)"
+
+#: view/common/advanced-search/filters.phtml:233
+#: view/common/advanced-search/properties-improved.phtml:177
+msgid "is not linked with resources matching query (expert)"
+msgstr "ei ole linkitetty kyselyä vastaaviin resursseihin (asiantuntija)"
+
+#: view/common/advanced-search/filters.phtml:237
+#: view/common/advanced-search/properties-improved.phtml:179
+msgid "Count"
+msgstr "Määrä"
+
+#: view/common/advanced-search/filters.phtml:240
+#: view/common/advanced-search/properties-improved.phtml:182
+msgid "has a single value"
+msgstr "sisältää yhden arvon"
+
+#: view/common/advanced-search/filters.phtml:241
+#: view/common/advanced-search/properties-improved.phtml:183
+msgid "does not have a single value"
+msgstr "ei sisällä yhtä arvoa"
+
+#: view/common/advanced-search/filters.phtml:242
+#: view/common/advanced-search/properties-improved.phtml:184
+msgid "has multiple values"
+msgstr "sisältää useita arvoja"
+
+#: view/common/advanced-search/filters.phtml:243
+#: view/common/advanced-search/properties-improved.phtml:185
+msgid "does not have multiple values"
+msgstr "ei sisällä useita arvoja"
+
+#: view/common/advanced-search/filters.phtml:247
+#: view/common/advanced-search/properties-improved.phtml:187
+msgid "Data type"
+msgstr "Tietotyyppi"
+
+#: view/common/advanced-search/filters.phtml:250
+#: view/common/advanced-search/properties-improved.phtml:190
+msgid "has main type"
+msgstr "sisältää päätyypin"
+
+#: view/common/advanced-search/filters.phtml:251
+#: view/common/advanced-search/properties-improved.phtml:191
+msgid "does not have main type"
+msgstr "ei sisällä päätyyppiä"
+
+#: view/common/advanced-search/filters.phtml:252
+#: view/common/advanced-search/properties-improved.phtml:192
+msgid "has type literal-like"
+msgstr "sisältää literaalin kaltaisen tyypin"
+
+#: view/common/advanced-search/filters.phtml:253
+#: view/common/advanced-search/properties-improved.phtml:193
+msgid "does not have type literal-like"
+msgstr "ei sisällä literaalin kaltaista tyyppiä"
+
+#: view/common/advanced-search/filters.phtml:254
+#: view/common/advanced-search/properties-improved.phtml:194
+msgid "has type resource-like"
+msgstr "sisältää resurssin kaltaisen tyypin"
+
+#: view/common/advanced-search/filters.phtml:255
+#: view/common/advanced-search/properties-improved.phtml:195
+msgid "does not have type resource-like"
+msgstr "ei sisällä resurssin kaltaista tyyppiä"
+
+#: view/common/advanced-search/filters.phtml:256
+#: view/common/advanced-search/properties-improved.phtml:196
+msgid "has type uri-like"
+msgstr "sisältää URI:n kaltaisen tyypin"
+
+#: view/common/advanced-search/filters.phtml:257
+#: view/common/advanced-search/properties-improved.phtml:197
+msgid "does not have type uri-like"
+msgstr "ei sisällä URI:n kaltaista tyyppiä"
+
+#: view/common/advanced-search/filters.phtml:261
+#: view/common/advanced-search/properties-improved.phtml:199
+msgid "Curation"
+msgstr "Kuratointi"
+
+#: view/common/advanced-search/filters.phtml:262
+#: view/common/advanced-search/properties-improved.phtml:200
+msgid "has duplicate values"
+msgstr "sisältää päällekkäisiä arvoja"
+
+#: view/common/advanced-search/filters.phtml:263
+#: view/common/advanced-search/properties-improved.phtml:201
+msgid "does not have duplicate values"
+msgstr "ei sisällä päällekkäisiä arvoja"
+
+#: view/common/advanced-search/filters.phtml:264
+#: view/common/advanced-search/properties-improved.phtml:202
+msgid "has duplicate values and type"
+msgstr "sisältää päällekkäisiä arvoja ja tyypin"
+
+#: view/common/advanced-search/filters.phtml:265
+#: view/common/advanced-search/properties-improved.phtml:203
+msgid "does not have duplicate values and type"
+msgstr "ei sisällä päällekkäisiä arvoja ja tyyppiä"
+
+#: view/common/advanced-search/filters.phtml:266
+#: view/common/advanced-search/properties-improved.phtml:204
+msgid "has duplicate values and language"
+msgstr "sisältää päällekkäisiä arvoja ja kielen"
+
+#: view/common/advanced-search/filters.phtml:267
+#: view/common/advanced-search/properties-improved.phtml:205
+msgid "does not have duplicate values and language"
+msgstr "ei sisällä päällekkäisiä arvoja ja kieltä"
+
+#: view/common/advanced-search/filters.phtml:268
+#: view/common/advanced-search/properties-improved.phtml:206
+msgid "has duplicate values, type and language"
+msgstr "sisältää päällekkäisiä arvoja, tyypin ja kielen"
+
+#: view/common/advanced-search/filters.phtml:269
+#: view/common/advanced-search/properties-improved.phtml:207
+msgid "does not have duplicate values, type and language"
+msgstr "ei sisällä päällekkäisiä arvoja, tyyppiä ja kieltä"
+
+#: view/common/advanced-search/filters.phtml:270
+#: view/common/advanced-search/properties-improved.phtml:208
+msgid "has duplicate simple values"
+msgstr "sisältää päällekkäisiä yksinkertaisia arvoja"
+
+#: view/common/advanced-search/filters.phtml:271
+#: view/common/advanced-search/properties-improved.phtml:209
+msgid "does not have duplicate simple values"
+msgstr "ei sisällä päällekkäisiä yksinkertaisia arvoja"
+
+#: view/common/advanced-search/filters.phtml:272
+#: view/common/advanced-search/properties-improved.phtml:210
+msgid "has duplicate simple values and type"
+msgstr "sisältää päällekkäisiä yksinkertaisia arvoja ja tyypin"
+
+#: view/common/advanced-search/filters.phtml:273
+#: view/common/advanced-search/properties-improved.phtml:211
+msgid "does not have duplicate simple values and type"
+msgstr "ei sisällä päällekkäisiä yksinkertaisia arvoja ja tyyppiä"
+
+#: view/common/advanced-search/filters.phtml:274
+#: view/common/advanced-search/properties-improved.phtml:212
+msgid "has duplicate simple values and language"
+msgstr "sisältää päällekkäisiä yksinkertaisia arvoja ja kielen"
+
+#: view/common/advanced-search/filters.phtml:275
+#: view/common/advanced-search/properties-improved.phtml:213
+msgid "does not have duplicate simple values and language"
+msgstr "ei sisällä päällekkäisiä yksinkertaisia arvoja ja kieltä"
+
+#: view/common/advanced-search/filters.phtml:276
+#: view/common/advanced-search/properties-improved.phtml:214
+msgid "has duplicate simple values, type and language"
+msgstr "sisältää päällekkäisiä yksinkertaisia arvoja, tyypin ja kielen"
+
+#: view/common/advanced-search/filters.phtml:277
+#: view/common/advanced-search/properties-improved.phtml:215
+msgid "does not have duplicate simple values, type and language"
+msgstr "ei sisällä päällekkäisiä yksinkertaisia arvoja, tyyppiä ja kieltä"
+
+#: view/common/advanced-search/filters.phtml:278
+#: view/common/advanced-search/properties-improved.phtml:216
+msgid "has duplicate linked resources"
+msgstr "sisältää päällekkäisiä linkitettyjä resursseja"
+
+#: view/common/advanced-search/filters.phtml:279
+#: view/common/advanced-search/properties-improved.phtml:217
+msgid "does not have duplicate linked resources"
+msgstr "ei sisällä päällekkäisiä linkitettyjä resursseja"
+
+#: view/common/advanced-search/filters.phtml:280
+#: view/common/advanced-search/properties-improved.phtml:218
+msgid "has duplicate linked resources and type"
+msgstr "sisältää päällekkäisiä linkitettyjä resursseja ja tyypin"
+
+#: view/common/advanced-search/filters.phtml:281
+#: view/common/advanced-search/properties-improved.phtml:219
+msgid "does not have duplicate linked resources and type"
+msgstr "ei sisällä päällekkäisiä linkitettyjä resursseja ja tyyppiä"
+
+#: view/common/advanced-search/filters.phtml:282
+#: view/common/advanced-search/properties-improved.phtml:220
+msgid "has duplicate linked resources and language"
+msgstr "sisältää päällekkäisiä linkitettyjä resursseja ja kielen"
+
+#: view/common/advanced-search/filters.phtml:283
+#: view/common/advanced-search/properties-improved.phtml:221
+msgid "does not have duplicate linked resources and language"
+msgstr "ei sisällä päällekkäisiä linkitettyjä resursseja ja kieltä"
+
+#: view/common/advanced-search/filters.phtml:284
+#: view/common/advanced-search/properties-improved.phtml:222
+msgid "has duplicate linked resources, type and language"
+msgstr "sisältää päällekkäisiä linkitettyjä resursseja, tyypin ja kielen"
+
+#: view/common/advanced-search/filters.phtml:285
+#: view/common/advanced-search/properties-improved.phtml:223
+msgid "does not have duplicate linked resources, type and language"
+msgstr "ei sisällä päällekkäisiä linkitettyjä resursseja, tyyppiä ja kieltä"
+
+#: view/common/advanced-search/filters.phtml:286
+#: view/common/advanced-search/properties-improved.phtml:224
+msgid "has duplicate uris"
+msgstr "sisältää päällekkäisiä URI-osoitteita"
+
+#: view/common/advanced-search/filters.phtml:287
+#: view/common/advanced-search/properties-improved.phtml:225
+msgid "does not have duplicate uris"
+msgstr "ei sisällä päällekkäisiä URI-osoitteita"
+
+#: view/common/advanced-search/filters.phtml:288
+#: view/common/advanced-search/properties-improved.phtml:226
+msgid "has duplicate uris and type"
+msgstr "sisältää päällekkäisiä URI-osoitteita ja tyypin"
+
+#: view/common/advanced-search/filters.phtml:289
+#: view/common/advanced-search/properties-improved.phtml:227
+msgid "does not have duplicate uris and type"
+msgstr "ei sisällä päällekkäisiä URI-osoitteita ja tyyppiä"
+
+#: view/common/advanced-search/filters.phtml:290
+#: view/common/advanced-search/properties-improved.phtml:228
+msgid "has duplicate uris and language"
+msgstr "sisältää päällekkäisiä URI-osoitteita ja kielen"
+
+#: view/common/advanced-search/filters.phtml:291
+#: view/common/advanced-search/properties-improved.phtml:229
+msgid "does not have duplicate uris and language"
+msgstr "ei sisällä päällekkäisiä URI-osoitteita ja kieltä"
+
+#: view/common/advanced-search/filters.phtml:292
+#: view/common/advanced-search/properties-improved.phtml:230
+msgid "has duplicate uris, type and language"
+msgstr "sisältää päällekkäisiä URI-osoitteita, tyypin ja kielen"
+
+#: view/common/advanced-search/filters.phtml:293
+#: view/common/advanced-search/properties-improved.phtml:231
+msgid "does not have duplicate uris, type and language"
+msgstr "ei sisällä päällekkäisiä URI-osoitteita, tyyppiä ja kieltä"
+
+#: view/common/advanced-search/has-asset.phtml:26
+msgid "Search by use of an asset as thumbnail"
+msgstr "Hae tiedoston käytön perusteella pikkukuvana"
+
+#: view/common/advanced-search/has-original.phtml:26
+msgid "Search by presence of original file"
+msgstr "Hae alkuperäisen tiedoston olemassaolon perusteella"
+
+#: view/common/advanced-search/has-thumbnails.phtml:26
+msgid "Search by presence of thumbnails"
+msgstr "Hae pikkukuvien olemassaolon perusteella"
+
+#: view/common/form/range-double.phtml:91
+msgid "from"
+msgstr "alkaen"
+
+#: view/common/form/range-double.phtml:92
+msgid "to"
+msgstr "asti"
+
+#: view/common/navigation-link-form/searching-page.phtml:60
+msgid "Available pages"
+msgstr "Käytettävissä olevat sivut"
+
+#: view/common/resource-page-block-layout/resource-nav.phtml:37
+msgid "Selection"
+msgstr "Valinta"
+
+#: view/common/resource-page-block-layout/resource-nav.phtml:66
+#, php-format
+msgid "Item %1$d of %2$d"
+msgstr "Kohde %1$d/%2$d"
+
+#: view/common/search-filters-links.phtml:21
+#, php-format
+msgid "Remove filter \"%1$s: %2$s\""
+msgstr "Poista suodatin \"%1$s: %2$s\""
+
+#: view/common/search-filters-links.phtml:24
+msgid "Active search filters"
+msgstr "Aktiiviset hakusuodattimet"
+
+#: view/search/facet-actives.phtml:18
+#, php-format
+msgid "from %1$s"
+msgstr "alkaen %1$s"
+
+#: view/search/facet-actives.phtml:19
+#, php-format
+msgid "to %1$s"
+msgstr "asti %1$s"
+
+#: view/search/facet-actives.phtml:28
+#, php-format
+msgid "Remove facet \"%1$s: %2$s\""
+msgstr "Poista fasetti \"%1$s: %2$s\""
+
+#: view/search/facet-checkboxes-filter.phtml:21
+#, php-format
+msgid "Filter values of %s"
+msgstr "Suodata kentän %s arvoja"
+
+#: view/search/facet-checkboxes-filter.phtml:24
+msgid "Filter…"
+msgstr "Suodata…"
+
+#: view/search/facet-range-double.phtml:34
+#: view/search/facet-select-range.phtml:19
+#, php-format
+msgid "%s: from"
+msgstr "%s: alkaen"
+
+#: view/search/facet-range-double.phtml:35
+#: view/search/facet-select-range.phtml:20
+#, php-format
+msgid "%s: to"
+msgstr "%s: asti"
+
+#: view/search/facet-range-double.phtml:113
+msgid "Ok"
+msgstr "OK"
+
+#: view/search/facet-select-range.phtml:24
+msgid "Between"
+msgstr "Välillä"
+
+#: view/search/facet-select-range.phtml:25
+#: view/search/facet-select-range.phtml:34 view/search/facet-select.phtml:20
+msgid "Select below…"
+msgstr "Valitse alta…"
+
+#: view/search/facets-list.phtml:141
+msgid "See more"
+msgstr "Näytä lisää"
+
+#: view/search/facets-list.phtml:141
+msgid "See less"
+msgstr "Näytä vähemmän"
+
+#: view/search/facets-list.phtml:141 view/search/facets-list.phtml:146
+msgid "Previous page"
+msgstr "Edellinen sivu"
+
+#: view/search/facets-list.phtml:141 view/search/facets-list.phtml:146
+msgid "Next page"
+msgstr "Seuraava sivu"
+
+#: view/search/results-header-footer.phtml:78
+#, php-format
+msgid "%s resource"
+msgstr "%s resurssi"
+
+#: view/search/results-header-footer.phtml:78
+#, php-format
+msgid "%s resources"
+msgstr "%s resurssia"
+
+#: view/search/results-header-footer.phtml:120
+msgid "Display mode"
+msgstr "Näyttötila"
+
+#: view/search/results-header-footer.phtml:121
+msgid "list"
+msgstr "luettelo"
+
+#: view/search/results-header-footer.phtml:123
+msgid "grid"
+msgstr "ruudukko"
+
+#: view/search/results-header-footer.phtml:126
+msgid "map"
+msgstr "kartta"
+
+#: view/search/results.phtml:56
+msgid "No media"
+msgstr "Ei mediaa"
+
+#: view/search/search.phtml:128
+msgid "Breadcrumbs"
+msgstr "Murupolku"
+
+#: view/search/search.phtml:134
+msgid "Collections"
+msgstr "Kokoelmat"
+
+#: view/search/search.phtml:225
+#, php-format
+msgid "%1$d %2$s"
+msgstr "%1$d %2$s"
+
+#: view/search/search.phtml:260
+msgid "Fill a query and get results."
+msgstr "Täytä kysely ja hae tulokset."
+
+#: view/search/search.phtml:262
+msgid "This item set has no items."
+msgstr "Tässä kohdejoukossa ei ole kohteita."
+
+#: view/search/search.phtml:269
+msgid "The query returned no results"
+msgstr "Kysely ei palauttanut tuloksia"
+
+#: data/scripts/upgrade.php:257
+msgid "The module {module} should be updated to version {version}."
+msgstr "Lisäosa {module} on päivitettävä versioon {version}."
+
+#: data/scripts/upgrade.php:264
+msgid "It is now possible to aggregate properties with the internal (sql) adapter. See config of the internal search engine."
+msgstr "Ominaisuuksia voidaan nyt yhdistää sisäisellä (SQL-)sovittimella. Katso sisäisen hakukoneen määritykset."
+
+#: data/scripts/upgrade.php:269
+msgid "It is now possible to add a pagination per-page to the search page."
+msgstr "Hakusivulle voidaan nyt lisätä sivukohtainen sivutus."
+
+#: data/scripts/upgrade.php:274
+msgid "It is now possible to use \"not\" in advanced filters."
+msgstr "Tarkennetuissa suodattimissa voidaan nyt käyttää \"not\"-ehtoa."
+
+#: data/scripts/upgrade.php:279
+msgid "It is now possible to display the used search filters in the results header."
+msgstr "Käytetyt hakusuodattimet voidaan nyt näyttää tulosten otsikossa."
+
+#: data/scripts/upgrade.php:284
+msgid "Some field types have been renamed for filters in the form. To use the core input elements, the type should be \"Omeka\" (or prepend \"Omeka/\" if needed). See the default config page."
+msgstr "Joitakin lomakkeen suodatinkenttätyyppejä on nimetty uudelleen. Ytimen syöteelementtejä käytettäessä tyypin tulee olla \"Omeka\" (tai tarvittaessa sen alkuun lisätään \"Omeka/\"). Katso oletushakusivun määritykset."
+
+#: data/scripts/upgrade.php:291
+msgid "It is now possible to query ressources with linked ressources in the standard advanced form."
+msgstr "Resursseja voidaan nyt hakea linkitettyjen resurssien perusteella tavallisella tarkennetun haun lomakkeella."
+
+#: data/scripts/upgrade.php:298
+msgid "A new option was added to display the resources mixed (by default) or item sets and items separately (old behavior)."
+msgstr "Uusi asetus lisättiin resurssien näyttämiseen yhdessä (oletus) tai kohdejoukkojen ja kohteiden näyttämiseen erikseen (vanha toimintatapa)."
+
+#: data/scripts/upgrade.php:302
+msgid "The template for the sort selector has been updated."
+msgstr "Lajittelun valitsimen mallipohja on päivitetty."
+
+#: data/scripts/upgrade.php:306
+msgid "A helper for the pagination per page has been added."
+msgstr "Sivukohtaiseen sivutukseen on lisätty apuri."
+
+#: data/scripts/upgrade.php:313
+msgid "It’s now possible to search resources by multiples properties, and resources without class, template, item set, site or owner."
+msgstr "Resursseja voidaan nyt hakea useiden ominaisuuksien perusteella sekä hakea resursseja, joilta puuttuu luokka, malli, kohdejoukko, sivusto tai omistaja."
+
+#: data/scripts/upgrade.php:320
+msgid "It’s now possible to use facet range with a double select (from/to). With internal sql engine, order is alphabetic only for now: it works for strings and simple four digits years or standard dates, not integer or variable dates. With Solr, only numbers and dates are supported. The theme may need to be updated."
+msgstr "Fasettialuetta voidaan nyt käyttää kaksiosaisella valinnalla (alkaen/asti). Sisäisessä SQL-hakukoneessa järjestys on toistaiseksi vain aakkosellinen: se toimii merkkijonoille, yksinkertaisille nelinumeroisille vuosille ja vakiomuotoisille päivämäärille, mutta ei kokonaisluvuille tai vaihteleville päivämäärille. Solr tukee vain lukuja ja päivämääriä. Teema on ehkä päivitettävä."
+
+#: data/scripts/upgrade.php:324
+msgid "The property query types lower/greater have been updated to use alphabetic order, no more date-time only. For integer and date-time, use numeric data types."
+msgstr "Ominaisuuskyselyjen pienempi/suurempi-tyypit on päivitetty käyttämään aakkosjärjestystä, eivätkä ne enää rajoitu päivämäärään ja aikaan. Käytä kokonaisluvuille sekä päivämäärille ja ajoille numeerisia tietotyyppejä."
+
+#: data/scripts/upgrade.php:328
+msgid "Update your theme to support new features for facets (active facets, button apply facets with id=\"apply-facets\", list of facet values)."
+msgstr "Päivitä teemasi tukemaan fasettien uusia ominaisuuksia (aktiiviset fasetit, fasettien käyttöpainike tunnuksella id=\"apply-facets\" ja fasettiarvojen luettelo)."
+
+#: data/scripts/upgrade.php:345
+msgid "It’s now possible to search values similar other ones (via {link}Soundex{link_end}, designed for British English phonetic)."
+msgstr "Samankaltaisia arvoja voidaan nyt hakea ({link}Soundexin{link_end} avulla; menetelmä on suunniteltu brittienglannin ääntämykselle)."
+
+#: data/scripts/upgrade.php:354
+msgid "Some new options were added to manage facets."
+msgstr "Fasettien hallintaan lisättiin uusia asetuksia."
+
+#: data/scripts/upgrade.php:386 data/scripts/upgrade.php:2196
+msgid "It is recommended to upgrade the module \"Reference\" to improve performance."
+msgstr "Suorituskyvyn parantamiseksi lisäosa \"Reference\" kannattaa päivittää."
+
+#: data/scripts/upgrade.php:437
+msgid "A new settings allows to skip indexing after a batch process because an issue can occurs in some cases."
+msgstr "Uusi asetus mahdollistaa indeksoinnin ohittamisen eräkäsittelyn jälkeen, koska joissakin tapauksissa voi ilmetä ongelma."
+
+#: data/scripts/upgrade.php:450
+msgid "The performance was improved in many places, in particular for large databases."
+msgstr "Suorituskykyä parannettiin monissa kohdissa, erityisesti suurissa tietokannoissa."
+
+#: data/scripts/upgrade.php:455
+msgid "It is now possible to order results by a list of ids with argument \"sort_by=ids\"."
+msgstr "Tulokset voidaan nyt järjestää tunnusluettelon mukaan parametrilla \"sort_by=ids\"."
+
+#: data/scripts/upgrade.php:462
+msgid "It is now possible to do a standard search with a sub-query, for example to get all items with creators born in 1789."
+msgstr "Tavallinen haku voidaan nyt tehdä alikyselyllä, esimerkiksi kaikkien niiden kohteiden hakemiseksi, joiden tekijät ovat syntyneet vuonna 1789."
+
+#: data/scripts/upgrade.php:479
+msgid "When full text is managed in alto files, it is now possible to search full text or record only."
+msgstr "Kun kokotekstiä hallitaan ALTO-tiedostoissa, voidaan nyt hakea kokotekstistä tai vain tietueesta."
+
+#: data/scripts/upgrade.php:486
+msgid "It is now possible to search resources with duplicated values to help curation."
+msgstr "Resursseja voidaan nyt hakea päällekkäisten arvojen perusteella kuratoinnin helpottamiseksi."
+
+#: data/scripts/upgrade.php:491
+msgid "The speed of the derivative forms were improved and can be called directly from the search config with option \"variant\". Upgrade your theme if it was customized."
+msgstr "Muunnelmalomakkeiden nopeutta parannettiin, ja niitä voidaan kutsua suoraan hakumäärityksestä asetuksella \"variant\". Päivitä teemasi, jos sitä on mukautettu."
+
+#: data/scripts/upgrade.php:528
+msgid "View helpers \"FacetActive\", \"FacetCheckbox\" and \"FacetLink\" and associate theme files were removed in favor of plural view helpers. Check your theme if you customized it. Matching files: {json}"
+msgstr "Näkymäapurit \"FacetActive\", \"FacetCheckbox\" ja \"FacetLink\" sekä niihin liittyvät teematiedostot poistettiin monikollisten näkymäapurien hyväksi. Tarkista teemasi, jos olet mukauttanut sitä. Vastaavat tiedostot: {json}"
+
+#: data/scripts/upgrade.php:579
+msgid "The variables \"$heading\", \"$html\" and \"$cssClass\" were removed from block Searching Form. Remove them in the following files before upgrade and automatic conversion: {json}"
+msgstr "Muuttujat \"$heading\", \"$html\" ja \"$cssClass\" poistettiin Searching Form -lohkosta. Poista ne seuraavista tiedostoista ennen päivitystä ja automaattista muunnosta: {json}"
+
+#: data/scripts/upgrade.php:686
+msgid "The settings \"heading\" and \"html\" were removed from block Searching Form. New blocks \"Heading\" or \"Html\" were prepended to all blocks that had a filled heading or html. You may check pages for styles: {json}"
+msgstr "Asetukset \"heading\" ja \"html\" poistettiin Searching Form -lohkosta. Uudet \"Heading\"- tai \"Html\"-lohkot lisättiin kaikkien niiden lohkojen alkuun, joissa otsikko tai HTML oli täytetty. Voit tarkistaa sivujen tyylit: {json}"
+
+#: data/scripts/upgrade.php:696
+msgid "The setting \"template\" was moved to the new block layout settings available since Omeka S v4.1. You may check pages for styles: {json}"
+msgstr "Asetus \"template\" siirrettiin uusiin lohkoasettelun asetuksiin, jotka ovat käytettävissä Omeka S:n versiosta 4.1 lähtien. Voit tarkistaa sivujen tyylit: {json}"
+
+#: data/scripts/upgrade.php:703
+msgid "The template files for the block Searching Form should be moved from \"view/common/block-layout\" to \"view/common/block-template\" in your themes. You may check your themes for pages: {json}"
+msgstr "Searching Form -lohkon mallipohjatiedostot tulee siirtää teemojen hakemistosta \"view/common/block-layout\" hakemistoon \"view/common/block-template\". Voit tarkistaa teemojen sivut: {json}"
+
+#: data/scripts/upgrade.php:711 data/scripts/upgrade.php:1171
+msgid "New options were added in search config: the choice of the theme template (search/search) and an option to display the breadcrumbs."
+msgstr "Hakumääritykseen lisättiin uusia asetuksia: teeman mallipohjan (search/search) valinta ja murupolun näyttöasetus."
+
+#: data/scripts/upgrade.php:746
+msgid "The option to redirect item set to search was improved to manage all pages."
+msgstr "Kohdejoukon uudelleenohjausta hakuun parannettiin kaikkien sivujen käsittelemiseksi."
+
+#: data/scripts/upgrade.php:805 data/scripts/upgrade.php:1221
+msgid "The template for facets was simplified. See view/search/facets-list.phtml. Matching templates: {json}"
+msgstr "Fasettien mallipohjaa yksinkertaistettiin. Katso view/search/facets-list.phtml. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:876 data/scripts/upgrade.php:908
+msgid "Command \"{name}\" #{index}/{total} for {key}: file #{count}/{count_total} {file} partially updated."
+msgstr "Komento \"{name}\" #{index}/{total}, avain {key}: tiedosto #{count}/{count_total} {file} päivitettiin osittain."
+
+#: data/scripts/upgrade.php:886
+msgid "The option \"facet_filters\" was removed. Update the theme to use facets instead. Matching templates: {json}"
+msgstr "Asetus \"facet_filters\" poistettiin. Päivitä teema käyttämään sen sijaan fasetteja. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:894
+msgid "The view helper \"facetLabel()\" was removed. Update the theme and get the label directly from the each facet config: replace `$facetLabel($name)` by `$facetOptions['label'] ?: $name)`. Matching templates: {json}"
+msgstr "Näkymäapuri \"facetLabel()\" poistettiin. Päivitä teema ja hae selite suoraan kunkin fasetin määrityksestä: korvaa `$facetLabel($name)` lausekkeella `$facetOptions['label'] ?: $name)`. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:921
+msgid "The view helper `searchForm()` was removed. You should replace it with `$searchConfig->renderForm([])`. Matching templates: {json}"
+msgstr "Näkymäapuri `searchForm()` poistettiin. Korvaa se lausekkeella `$searchConfig->renderForm([])`. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:929
+msgid "The template \"search/facets\" was renamed \"search/facets-list\". Update it in your theme. Matching templates: {json}"
+msgstr "Mallipohja \"search/facets\" nimettiin uudelleen muotoon \"search/facets-list\". Päivitä se teemaasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:949
+msgid "The template \"search/resource-list\" was renamed \"search/results\". Update your theme. Matching templates: {json}"
+msgstr "Mallipohja \"search/resource-list\" nimettiin uudelleen muotoon \"search/results\". Päivitä teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:970
+msgid "The templates \"search/results-header\" and \"search/results-footer\" were replaced by \"search/results-header-footer\". Remove them in your theme. Matching templates: {json}"
+msgstr "Mallipohjat \"search/results-header\" ja \"search/results-footer\" korvattiin mallipohjalla \"search/results-header-footer\". Poista ne teemastasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:978
+msgid "The key \"per_pages\" was renamed \"per_page\". Update your theme. Matching templates: {json}"
+msgstr "Avain \"per_pages\" nimettiin uudelleen muotoon \"per_page\". Päivitä teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1019
+msgid "Command \"{name}\" #{index}/{total} for {key}: file #{count}/{count_total} {file} failed to be renamed {file_new}."
+msgstr "Komento \"{name}\" #{index}/{total}, avain {key}: tiedoston #{count}/{count_total} {file} uudelleennimeäminen nimelle {file_new} epäonnistui."
+
+#: data/scripts/upgrade.php:1026
+msgid "Command \"{name}\" #{index}/{total} for {key}: file #{count}/{count_total} {file} successfully renamed {file_new}."
+msgstr "Komento \"{name}\" #{index}/{total}, avain {key}: tiedosto #{count}/{count_total} {file} nimettiin onnistuneesti uudelleen nimelle {file_new}."
+
+#: data/scripts/upgrade.php:1046
+msgid "Command \"{name}\" #{index}/{total} for {key}: file #{count}/{count_total}  {file} unwriteable."
+msgstr "Komento \"{name}\" #{index}/{total}, avain {key}: tiedosto #{count}/{count_total} {file} ei ole kirjoitettavissa."
+
+#: data/scripts/upgrade.php:1053
+msgid "Command \"{name}\" #{index}/{total} for {key}: file #{count}/{count_total}  {file} updated."
+msgstr "Komento \"{name}\" #{index}/{total}, avain {key}: tiedosto #{count}/{count_total} {file} päivitettiin."
+
+#: data/scripts/upgrade.php:1061
+msgid "Command \"{name}\" #{index}/{total} for {key}: file #{count}/{count_total} {file} unreadable."
+msgstr "Komento \"{name}\" #{index}/{total}, avain {key}: tiedostoa #{count}/{count_total} {file} ei voi lukea."
+
+#: data/scripts/upgrade.php:1074
+msgid "The module may break the theme to manage new features, in particular for facets."
+msgstr "Lisäosa voi rikkoa teeman uusien ominaisuuksien, erityisesti fasettien, hallinnan vuoksi."
+
+#: data/scripts/upgrade.php:1101
+msgid "The view helper `searchingForm()` is deprecated. Replace it with `$searchConfig->renderForm([])`. Matching templates: {json}"
+msgstr "Näkymäapuri `searchingForm()` on vanhentunut. Korvaa se lausekkeella `$searchConfig->renderForm([])`. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1112
+msgid "The title of the result part is no more appended in template \"search/resource-list\" or \"search/results\", but in main search template. Update your theme. Matching templates: {json}"
+msgstr "Tulosten osan otsikkoa ei enää lisätä mallipohjassa \"search/resource-list\" tai \"search/results\", vaan haun päämallipohjassa. Päivitä teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1176
+msgid "New options were added to define the thumbnail."
+msgstr "Pikkukuvan määrittämiseen lisättiin uusia asetuksia."
+
+#: data/scripts/upgrade.php:1181
+msgid "It is now possible to sort by relevance with the internal querier."
+msgstr "Sisäisellä kyselysovittimella voidaan nyt lajitella relevanssin mukaan."
+
+#: data/scripts/upgrade.php:1186
+msgid "The default template for the list of results was updated to use css flex. Check your theme."
+msgstr "Tulosten luettelon oletusmallipohja päivitettiin käyttämään CSS flex -asettelua. Tarkista teemasi."
+
+#: data/scripts/upgrade.php:1192 data/scripts/upgrade.php:1199
+msgid "The key \"{key}\" can be removed from the file config/local.config.php."
+msgstr "Avain \"{key}\" voidaan poistaa tiedostosta config/local.config.php."
+
+#: data/scripts/upgrade.php:1210
+msgid "The html/css class names were simplified in the search page, in particular for facets. You should check your theme if you customized it."
+msgstr "HTML-/CSS-luokkien nimiä yksinkertaistettiin hakusivulla, erityisesti fasettien osalta. Tarkista teemasi, jos olet mukauttanut sitä."
+
+#: data/scripts/upgrade.php:1332
+msgid "It is now possible to have a specific config for each facet (index, type, size, display, etc.)."
+msgstr "Jokaiselle fasetille voidaan nyt määrittää omat asetukset (indeksi, tyyppi, koko, näyttö jne.)."
+
+#: data/scripts/upgrade.php:1347
+msgid "The option to display available or all facets was inverted and the same for the internal engine."
+msgstr "Käytettävissä olevien tai kaikkien fasettien näyttöasetus käännettiin päinvastaiseksi, samoin sisäisen hakukoneen vastaava asetus."
+
+#: data/scripts/upgrade.php:1362
+msgid "The search config setting \"search\" was renamed \"request\". Check your theme. Matching templates: {json}"
+msgstr "Hakumäärityksen asetus \"search\" nimettiin uudelleen muotoon \"request\". Tarkista teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1370
+msgid "The search config setting \"autosuggest\" was renamed \"q\" and sub-settings too. Check your theme. Matching templates: {json}"
+msgstr "Hakumäärityksen asetus \"autosuggest\" nimettiin uudelleen muotoon \"q\", samoin sen aliasetukset. Tarkista teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1378
+msgid "The search config setting \"pagination/per_page\" was renamed \"display/per_page_list\". Check your theme. Matching templates: {json}"
+msgstr "Hakumäärityksen asetus \"pagination/per_page\" nimettiin uudelleen muotoon \"display/per_page_list\". Tarkista teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1386
+msgid "The search config setting \"sort/fields\" was renamed \"display/sort_list\" and label \"sort/label\" was renamed \"display/label_sort\". Check your theme. Matching templates: {json}"
+msgstr "Hakumäärityksen asetus \"sort/fields\" nimettiin uudelleen muotoon \"display/sort_list\", ja selite \"sort/label\" nimettiin uudelleen muotoon \"display/label_sort\". Tarkista teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1394
+msgid "The variable \"$resourceName\" was renamed \"$resourceType\". Check your theme. Matching templates: {json}"
+msgstr "Muuttuja \"$resourceName\" nimettiin uudelleen muotoon \"$resourceType\". Tarkista teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1402
+msgid "The template for sort-selector was simplified. See view/search/sort-selector.phtml. Check your theme. Matching templates: {json}"
+msgstr "Lajitteluvalitsimen mallipohjaa yksinkertaistettiin. Katso view/search/sort-selector.phtml. Tarkista teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1410
+msgid "The use of the view helper searchingFilters() is deprecated. Use $searchConfig->renderSearchFilters() instead. Check your theme. Matching templates: {json}"
+msgstr "Näkymäapurin searchingFilters() käyttö on vanhentunut. Käytä sen sijaan apuria $searchConfig->renderSearchFilters(). Tarkista teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1573
+msgid "The search type \"{type}\" is no more managed and should be migrated manually in search config #{search_config_id}."
+msgstr "Hakutyyppiä \"{type}\" ei enää hallita, ja se on siirrettävä manuaalisesti hakumäärityksessä #{search_config_id}."
+
+#: data/scripts/upgrade.php:1698
+msgid "The form simple filters is now simpler to manage."
+msgstr "Yksinkertaisten lomakesuodattimien hallintaa on nyt yksinkertaistettu."
+
+#: data/scripts/upgrade.php:1703
+msgid "Each simple filter can have a specific input type instead of a html input text. When a specific type is set, it is automatically filled with values from the field."
+msgstr "Jokaisella yksinkertaisella suodattimella voi olla HTML-tekstikentän sijaan oma syötetyyppinsä. Kun tietty tyyppi asetetaan, se täytetään automaattisesti kentän arvoilla."
+
+#: data/scripts/upgrade.php:1708
+msgid "Filters are now standard Omeka or Laminas html elements, so any options and attributes can be passed from the config."
+msgstr "Suodattimet ovat nyt Omekan tai Laminasin vakiomuotoisia HTML-elementtejä, joten määrityksestä voidaan välittää mitkä tahansa asetukset ja attribuutit."
+
+#: data/scripts/upgrade.php:1713
+msgid "The advanced filters was restructured and new options were added to manage most common needs."
+msgstr "Tarkennetut suodattimet järjesteltiin uudelleen, ja yleisimpien tarpeiden hallintaan lisättiin uusia asetuksia."
+
+#: data/scripts/upgrade.php:1718
+msgid "The autosuggester is now auto-submitting the selected suggestion. An option was added to keep old behavior (fill the input and stay on form)."
+msgstr "Automaattinen ehdotin lähettää nyt lomakkeen automaattisesti, kun ehdotus valitaan. Vanhan toimintatavan säilyttämiseen lisättiin asetus (täytä kenttä ja pysy lomakkeella)."
+
+#: data/scripts/upgrade.php:1723
+msgid "The autosuggester can be enabled for any filter in advanced search form."
+msgstr "Automaattinen ehdotin voidaan nyt ottaa käyttöön mille tahansa tarkennetun haun lomakkeen suodattimelle."
+
+#: data/scripts/upgrade.php:1728
+msgid "It is now possible to display all resources (item sets, items, etc.) together in results or to separate them, like in previous versions."
+msgstr "Kaikki resurssit (kohdejoukot, kohteet jne.) voidaan nyt näyttää yhdessä tuloksissa tai erotella kuten aiemmissa versioissa."
+
+#: data/scripts/upgrade.php:1733
+msgid "A new element was added to the standard advanced search for a thumbnail attached to a resource."
+msgstr "Tavalliseen tarkennettuun hakuun lisättiin uusi elementti resurssiin liitettyä pikkukuvaa varten."
+
+#: data/scripts/upgrade.php:1738
+msgid "A new element was added to the standard advanced search to filter properties. It allows to avoid to override the default element to search properties. An option is added in main settings and site settings to set them."
+msgstr "Tavalliseen tarkennettuun hakuun lisättiin uusi elementti ominaisuuksien suodattamista varten. Sen ansiosta ominaisuuksien haun oletuselementtiä ei tarvitse korvata. Elementtien asettamiseen lisättiin asetus pääasetuksiin ja sivustoasetuksiin."
+
+#: data/scripts/upgrade.php:1743
+msgid "You should check all your search engines: form, filters, results, sort, facets. It may be simpler to remove all your specific search files and to update only the css."
+msgstr "Tarkista kaikki hakukoneesi: lomake, suodattimet, tulokset, lajittelu ja fasetit. Voi olla yksinkertaisempaa poistaa kaikki omat hakutiedostot ja päivittää vain CSS."
+
+#: data/scripts/upgrade.php:1803
+msgid "It is now possible to configure a search engine to index only public resources."
+msgstr "Hakukone voidaan nyt määrittää indeksoimaan vain julkiset resurssit."
+
+#: data/scripts/upgrade.php:1838
+msgid "It is now possible to configure the redirect to search for each item set separately in site settings."
+msgstr "Kunkin kohdejoukon uudelleenohjaus hakuun voidaan nyt määrittää erikseen sivustoasetuksissa."
+
+#: data/scripts/upgrade.php:1843
+msgid "Any item set can be redirected to the search page or any site page or url."
+msgstr "Mikä tahansa kohdejoukko voidaan ohjata hakusivulle, mille tahansa sivuston sivulle tai URL-osoitteeseen."
+
+#: data/scripts/upgrade.php:1857
+msgid "The form element \"reset\" was renamed \"form-reset\" to avoid issues with javascript. You should fix your theme first: {json}"
+msgstr "Lomake-elementti \"reset\" nimettiin uudelleen muotoon \"form-reset\" JavaScript-ongelmien välttämiseksi. Korjaa teemasi ensin: {json}"
+
+#: data/scripts/upgrade.php:1896
+msgid "Some search page configs were enabled for site \"{site_slug}\", because the navigation uses them."
+msgstr "Jotkin hakusivumääritykset otettiin käyttöön sivustolla \"{site_slug}\", koska navigointi käyttää niitä."
+
+#: data/scripts/upgrade.php:1913
+msgid "The search config setting \"display\" was renamed \"results\". Check your theme. Matching templates: {json}"
+msgstr "Hakumäärityksen asetus \"display\" nimettiin uudelleen muotoon \"results\". Tarkista teemasi. Vastaavat mallipohjat: {json}"
+
+#: data/scripts/upgrade.php:1948
+msgid "New site settings and main settings were added to manage standard search form or improved search elements."
+msgstr "Tavallisen hakulomakkeen ja parannettujen hakuelementtien hallintaan lisättiin uusia sivusto- ja pääasetuksia."
+
+#: data/scripts/upgrade.php:2008
+msgid "The option \"Record or Full text\" is now configurable with alias \"full_text\" to define properties with full text."
+msgstr "Vaihtoehto \"Record or Full text\" voidaan nyt määrittää aliasnimellä \"full_text\", jolla määritetään kokotekstin sisältävät ominaisuudet."
+
+#: data/scripts/upgrade.php:2028 Module.php:130
+msgid "The module Reference is required to use the facets with the default internal adapter, but not for the Solr adapter."
+msgstr "Lisäosa Reference tarvitaan fasettien käyttämiseen sisäisellä oletussovittimella, mutta ei Solr-sovittimella."
+
+#: data/scripts/upgrade.php:2031 Module.php:133 Module.php:148
+msgid "The module {module} should be upgraded to version {version} or later."
+msgstr "Lisäosa {module} on päivitettävä versioon {version} tai uudempaan."
+
+#: data/scripts/upgrade.php:2055
+msgid "It is now possible to limit filters and facets to the language of the site."
+msgstr "Suodattimet ja fasetit voidaan nyt rajoittaa sivuston kieleen."
+
+#: data/scripts/upgrade.php:2071
+msgid "Json-ld data are appended to results when enabled. You may need to add triggers if the theme is customized."
+msgstr "JSON-LD-tiedot lisätään tuloksiin, kun toiminto on käytössä. Jos teemaa on mukautettu, käynnistimiä on ehkä lisättävä."
+
+#: data/scripts/upgrade.php:2124
+msgid "A new order for facets was added: order by total descendant, then alphabetically for hidden values."
+msgstr "Faseteille lisättiin uusi järjestys: järjestä piilotettujen arvojen kokonaisjälkeläismäärän mukaan ja sitten aakkosjärjestykseen."
+
+#: data/scripts/upgrade.php:2153
+msgid "A resource page block has been added, in particular to search inside an item set."
+msgstr "Resurssisivulle lisättiin lohko, erityisesti kohdejoukon sisäistä hakua varten."
+
+#: data/scripts/upgrade.php:2157
+msgid "The css of the sidebar for facets and the css for structure of a thesaurus or a a hierarchy of item sets were simplified. You may check the search page."
+msgstr "Fasettien sivupalkin CSS:ää sekä tesauruksen tai kohdejoukkojen hierarkian rakenteen CSS:ää yksinkertaistettiin. Voit tarkistaa hakusivun."
+
+#: data/scripts/upgrade.php:2164
+msgid "It is now possible to redirect the page to browse item sets to a search page."
+msgstr "Kohdejoukkojen selaussivu voidaan nyt ohjata hakusivulle."
+
+#: data/scripts/upgrade.php:2171
+msgid "The class `search-results-list` was renamed `search-result-list` in view template `search/results`. Check it if the theme is customized."
+msgstr "Luokka `search-results-list` nimettiin uudelleen muotoon `search-result-list` näkymämallipohjassa `search/results`. Tarkista se, jos teemaa on mukautettu."
+
+#: data/scripts/upgrade.php:2176
+msgid "It is now possible to add boost multiplier for specific index (Solr only)."
+msgstr "Tietylle indeksille voidaan nyt lisätä tehostuskerroin (vain Solr)."
+
+#: data/scripts/upgrade.php:2183
+msgid "New options were added: quick filter on advanced form, specific properties in results, and auto-scroll to results."
+msgstr "Lisättiin uusia asetuksia: tarkennetun lomakkeen pikasuodatin, tuloksissa näytettävät tietyt ominaisuudet ja automaattinen vieritys tuloksiin."
+
+#: data/scripts/upgrade.php:2229
+msgid "The facet option \"integer\" was renamed \"first_digits\" for consistency with filters. It is now enabled by default for RangeDouble and SelectRange facets to extract years from dates."
+msgstr "Fasettiasetus \"integer\" nimettiin yhdenmukaisuuden vuoksi uudelleen muotoon \"first_digits\". Se on nyt oletusarvoisesti käytössä RangeDouble- ja SelectRange-faseteissa vuosien poimimiseksi päivämääristä."
+
+#: data/scripts/upgrade.php:2276
+msgid "The facet options \"min\", \"max\", and \"step\" were moved to \"attributes\" for consistency with filters. They are now HTML input attributes like for filters."
+msgstr "Fasettiasetukset \"min\", \"max\" ja \"step\" siirrettiin yhdenmukaisuuden vuoksi kohtaan \"attributes\". Ne ovat nyt suodattimien tapaan HTML-syötteen attribuutteja."
+
+#: data/scripts/upgrade.php:2339
+msgid "The suggester indexation was optimized for per-site search. Please reindex your suggesters to enable site-specific suggestions."
+msgstr "Hakuehdottimen indeksointi optimoitiin sivustokohtaista hakua varten. Indeksoi hakuehdottimet uudelleen, jotta sivustokohtaiset ehdotukset tulevat käyttöön."
+
+#: data/scripts/upgrade.php:3090
+msgid "{count} stored queries have been normalized to standard Omeka format."
+msgstr "{count} tallennettua kyselyä normalisoitiin Omekan vakiomuotoon."
+
+#: data/scripts/upgrade.php:3128
+msgid "The deprecated search field \"properties-improved\" has been removed and replaced by \"properties\" and \"filters\" in admin, or \"filters\" only in sites."
+msgstr "Vanhentunut hakukenttä \"properties-improved\" poistettiin ja korvattiin ylläpidossa kentillä \"properties\" ja \"filters\" sekä sivustoilla pelkällä \"filters\"-kentällä."
+
+#: data/scripts/upgrade.php:3133
+msgid "The rss/atom feed feature for search pages has been moved to the module {link}Feed{link_end}. Install it to keep feed urls on search pages."
+msgstr "Hakusivujen RSS-/Atom-syötetoiminto siirrettiin lisäosaan {link}Feed{link_end}. Asenna se, jotta syötteiden URL-osoitteet säilyvät hakusivuilla."
+
+#: data/scripts/upgrade.php:3148
+msgid "Automatic daily reindexation is now disabled by default. Enable it in the main settings if needed."
+msgstr "Automaattinen päivittäinen uudelleenindeksointi on nyt oletusarvoisesti poistettu käytöstä. Ota se tarvittaessa käyttöön pääasetuksissa."
+
+#: data/scripts/upgrade.php:3187
+msgid "New options are available for standard and module search filters: configurable query types, joiner \"not\" (simplifies negative operators), and autocompletion on filter values (requires module Reference or SearchSolr). Check main settings and site settings."
+msgstr "Tavallisiin ja lisäosien hakusuodattimiin on saatavilla uusia asetuksia: määritettävät kyselytyypit, \"not\"-yhdistin (yksinkertaistaa NOT-operaattoreita) ja suodatinarvojen automaattinen täydennys (vaatii lisäosan Reference tai SearchSolr). Tarkista pääasetukset ja sivustoasetukset."
+
+#: data/scripts/upgrade.php:3348
+msgid "Fixed {count} entries with double-encoded query strings introduced by the previous upgrade."
+msgstr "Korjattiin {count} tietuetta, joissa oli edellisen päivityksen aiheuttamia kahteen kertaan koodattuja kyselymerkkijonoja."
+
+#: data/scripts/upgrade.php:3391
+msgid "A new resource page block \"Resource navigation\" allows to display a previous/next navigation on the item page within the first results of the last search, item set or user selection."
+msgstr "Uusi resurssisivun lohko \"Resource navigation\" mahdollistaa edellinen/seuraava-navigoinnin näyttämisen kohdesivulla viime haun, kohdejoukon tai käyttäjän valinnan ensimmäisten tulosten sisällä."
+
+#: data/scripts/upgrade.php:3430
+msgid "A new option \"Query filters display\" is available in search page settings for results, that can be read only or with links (previous default)."
+msgstr "Hakusivun tulosasetuksissa on nyt uusi vaihtoehto \"Query filters display\", jolla suodattimet voidaan näyttää vain luettavina tai linkkeinä (aiempi oletus)."
+
+#: data/scripts/upgrade.php:3461
+msgid "New options were added to display or hide the field label in active filters and active facets."
+msgstr "Lisättiin uusia asetuksia kentän selitteen näyttämiseen tai piilottamiseen aktiivisissa suodattimissa ja faseteissa."
+
+#: data/scripts/upgrade.php:3533
+msgid "Migrated hidden query filters to the flat format: {configs} search config(s) and {sites} site setting(s) updated. The legacy URL form (property[N][property|type|text]) was silently ignored by AdvancedSearch."
+msgstr "Piilotetut kyselysuodattimet siirrettiin litteään muotoon: päivitettiin {configs} hakumääritystä ja {sites} sivustoasetusta. AdvancedSearch ohitti vanhan URL-muodon (property[N][property|type|text]) ilman ilmoitusta."
+
+#: data/scripts/upgrade.php:3573
+msgid "A new option allows to enable the pagination for facets. You may need to check your facets if you use a custom theme."
+msgstr "Uusi asetus mahdollistaa fasettien sivutuksen. Tarkista fasetit tarvittaessa, jos käytät mukautettua teemaa."
+
+#: data/scripts/upgrade.php:3658
+msgid "Search config availability was repaired for sites referencing search pages absent from \"Available search pages\": {sites}."
+msgstr "Hakumääritysten saatavuus korjattiin sivustoille, jotka viittasivat hakusivuihin, joita ei ollut kohdassa \"Käytettävissä olevat hakusivut\": {sites}."
+
+#: Module.php:153
+msgid "The module {module} can be reenabled."
+msgstr "Lisäosa {module} voidaan ottaa uudelleen käyttöön."
+
+#: Module.php:1577
+msgid "Unable to launch indexing metadata: {message}"
+msgstr "Metatietojen indeksointia ei voitu käynnistää: {message}"
+
+#: Module.php:1581
+msgid "Unable to launch indexing metadata: see log."
+msgstr "Metatietojen indeksointia ei voitu käynnistää: katso loki."
+
+#: Module.php:1750
+msgid "Unable to delete the search index for resource #{resource_id} in search engine \"{name}\": {message}"
+msgstr "Resurssin #{resource_id} hakuindeksiä ei voitu poistaa hakukoneesta \"{name}\": {message}"
+
+#: Module.php:1755
+msgid "Unable to delete the search index for the deleted resource #{resource_id} in search engine \"{name}\": see log."
+msgstr "Poistetun resurssin #{resource_id} hakuindeksiä ei voitu poistaa hakukoneesta \"{name}\": katso loki."
+
+#: Module.php:1856
+msgid "AdvancedSearch cron: unable to launch reindexation: {message}"
+msgstr "AdvancedSearch-ajastus: uudelleenindeksointia ei voitu käynnistää: {message}"
+
+#: Module.php:2098
+msgid "The internal search engine (sql) can be edited in the {link_url}search manager{link_end}."
+msgstr "Sisäistä hakukonetta (SQL) voidaan muokata {link_url}hakujen hallinnassa{link_end}."
+
+#: Module.php:2134
+msgid "The {link_url}internal suggester{link_end} (sql) will be available after indexation."
+msgstr "{link_url}Sisäinen hakuehdotin{link_end} (SQL) on käytettävissä indeksoinnin jälkeen."
+
+#: Module.php:2171
+msgid "The default search config can be {link_1}edited{link_end}, {link_2}configured{link_end} and defined in the {link_3}main settings{link_end} for admin search and in each site settings for public search."
+msgstr "Oletushakumääritystä voidaan {link_1}muokata{link_end}, {link_2}määrittää{link_end} ja asettaa {link_3}pääasetuksissa{link_end} ylläpidon hakua varten sekä kunkin sivuston asetuksissa julkista hakua varten."
+
+#: view/common/advanced-search/has-thumbnails.phtml:13
+msgid "Presence of thumbnails"
+msgstr "Pikkukuvien olemassaolo"
+
+#: view/common/advanced-search/has-thumbnails.phtml:17
+msgid "Has no thumbnails"
+msgstr "Ei pikkukuvia"
+
+#: view/common/advanced-search/has-thumbnails.phtml:19
+#: view/common/advanced-search/has-media-radio.phtml:24
+#: view/common/advanced-search/has-asset.phtml:19
+#: view/common/advanced-search/has-original.phtml:19
+#: view/common/advanced-search/visibility-radio.phtml:24
+msgid "Any"
+msgstr "Mikä tahansa"
+
+#: view/common/advanced-search/has-asset.phtml:13
+msgid "Use an asset as thumbnail"
+msgstr "Käytä tiedostoa pikkukuvana"
+
+#: view/common/advanced-search/has-asset.phtml:16
+msgid "Has asset"
+msgstr "Sisältää tiedoston"
+
+#: view/common/advanced-search/has-asset.phtml:17
+msgid "Has no asset"
+msgstr "Ei sisällä tiedostoa"
+
+#: view/common/advanced-search/has-original.phtml:13
+msgid "Presence of original file"
+msgstr "Alkuperäisen tiedoston olemassaolo"
+
+#: view/common/advanced-search/has-original.phtml:16
+#: config/module.config.php:685
+msgid "Has original file"
+msgstr "Sisältää alkuperäisen tiedoston"
+
+#: view/common/advanced-search/has-original.phtml:17
+msgid "Has no original file"
+msgstr "Ei sisällä alkuperäistä tiedostoa"
+
+#: view/common/advanced-search/media-types.phtml:19
+#: view/common/advanced-search/media-type-improved.phtml:19
+msgid "Search by media type"
+msgstr "Hae mediatyypin perusteella"
+
+#: view/common/advanced-search/media-types.phtml:28
+#: view/common/advanced-search/media-type-improved.phtml:28
+msgid "Select media types…"
+msgstr "Valitse mediatyypit…"
+
+#: view/common/advanced-search/filters.phtml:70
+#: view/common/advanced-search/properties-improved.phtml:37
+msgid "literal"
+msgstr "literaali"
+
+#: view/common/advanced-search/filters.phtml:71
+#: view/common/advanced-search/properties-improved.phtml:38
+msgid "resource"
+msgstr "resurssi"
+
+#: view/common/advanced-search/filters.phtml:78
+#: view/common/advanced-search/properties-improved.phtml:45
+msgid "Select main data type…"
+msgstr "Valitse pääasiallinen tietotyyppi…"
+
+#: view/common/advanced-search/filters.phtml:181
+msgid "[any metadata]"
+msgstr "[mitkä tahansa metatiedot]"
+
+#: view/common/advanced-search/media-item-sets.phtml:27
+#: src/Form/SiteSettingsFieldset.php:102 src/Form/SiteSettingsFieldset.php:121
+#: src/Form/SiteSettingsFieldset.php:140
+msgid "Select item sets…"
+msgstr "Valitse kohdejoukot…"
+
+#: view/common/advanced-search/properties-improved.phtml:126
+msgid "[any property]"
+msgstr "[mikä tahansa ominaisuus]"
+
+#: src/EngineAdapter/Internal.php:20
+msgid "Internal [sql]"
+msgstr "Sisäinen [SQL]"
+
+#: src/EngineAdapter/Internal.php:140
+#: src/Form/Admin/SearchConfigConfigureForm.php:119
+msgid "Aliases and aggregated fields"
+msgstr "Aliakset ja yhdistetyt kentät"
+
+#: src/EngineAdapter/Internal.php:232
+msgid "Resource id"
+msgstr "Resurssin tunnus"
+
+#: src/EngineAdapter/Noop.php:10
+msgid "No operation (noop)"
+msgstr "Ei toimintoa (noop)"
+
+#: src/FormAdapter/FallbackFormAdapter.php:7
+msgid "Fallback"
+msgstr "Varavaihtoehto"
+
+#: src/FormAdapter/AbstractFormAdapter.php:64
+msgid "[Undefined]"
+msgstr "[Määrittämätön]"
+
+#: src/FormAdapter/AbstractFormAdapter.php:133
+#: src/FormAdapter/ApiFormAdapter.php:71
+msgid "Not implemented in this form adapter."
+msgstr "Ei toteutettu tässä lomakesovittimessa."
+
+#: src/FormAdapter/ApiFormAdapter.php:21
+msgid "Api"
+msgstr "API"
+
+#: src/FormAdapter/TraitFormAdapterClassic.php:528
+msgid "The search config {search_config} has no form adapter."
+msgstr "Hakumäärityksellä {search_config} ei ole lomakesovitinta."
+
+#: src/FormAdapter/TraitFormAdapterClassic.php:541
+msgid "The search config {search_config} has a unavailable form adapter {form_adapter}."
+msgstr "Hakumäärityksellä {search_config} on lomakesovitin {form_adapter}, joka ei ole käytettävissä."
+
+#: src/FormAdapter/TraitFormAdapterClassic.php:784
+msgid ""
+"Query error: {message}\n"
+"Query: {json_query}"
+msgstr ""
+"Kyselyvirhe: {message}\n"
+"Kysely: {json_query}"
+
+#: src/Mvc/Controller/Plugin/ApiSearch.php:562
+msgid "The \"{field}\" field is not available for returnScalar in resource type \"{type}\"."
+msgstr "Kenttä \"{field}\" ei ole käytettävissä returnScalar-toiminnolle resurssityypissä \"{type}\"."
+
+#: src/View/Helper/FieldSelect.php:32
+msgid "Select metadata…"
+msgstr "Valitse metatiedot…"
+
+#: src/View/Helper/SearchingFilters.php:62
+msgid "The use of the view helper searchingFilters() is deprecated. Use $searchConfig->renderSearchFilters() instead."
+msgstr "Näkymäapurin searchingFilters() käyttö on vanhentunut. Käytä sen sijaan apuria $searchConfig->renderSearchFilters()."
+
+#: src/View/Helper/AbstractFacet.php:214
+msgid "[AdvancedSearch] {count} facet values for field \"{field}\" were skipped because they have no label or are not in the current site (sample: {sample})."
+msgstr "[AdvancedSearch] Ohitettiin {count} fasettiarvoa kentässä \"{field}\", koska niillä ei ole selitettä tai ne eivät kuulu nykyiseen sivustoon (esimerkki: {sample})."
+
+#: src/View/Helper/AbstractFacetTree.php:287
+msgid "For facet \"{field}\", the thesaurus is not defined. Set it as option thesaurus = id."
+msgstr "Fasetille \"{field}\" ei ole määritetty tesaurusta. Aseta asetukseksi thesaurus = id."
+
+#: src/View/Helper/SearchingUrl.php:36
+msgid "Search engine #{search_config} does not exist."
+msgstr "Hakukonetta #{search_config} ei ole olemassa."
+
+#: src/View/Helper/SearchingUrl.php:41
+msgid "Search engine {name} (#{search_config}) is not available."
+msgstr "Hakukone {name} (#{search_config}) ei ole käytettävissä."
+
+#: src/Job/IndexSuggestions.php:77
+msgid "Suggester #{search_suggester_id} (\"{name}\"): Only search engine with the internal adapter (sql) can be indexed."
+msgstr "Hakuehdotin #{search_suggester_id} (\"{name}\"): vain sisäistä sovitinta (SQL) käyttävä hakukone voidaan indeksoida."
+
+#: src/Job/IndexSuggestions.php:96
+msgid "Suggester #{search_suggester_id} (\"{name}\"): there is no resource type to index."
+msgstr "Hakuehdotin #{search_suggester_id} (\"{name}\"): indeksoitavaa resurssityyppiä ei ole."
+
+#: src/Job/IndexSuggestions.php:108
+msgid "Suggester #{search_suggester_id} (\"{name}\"): There are already {total} other jobs \"Index Suggestion\" and the current one is not forced."
+msgstr "Hakuehdotin #{search_suggester_id} (\"{name}\"): käynnissä on jo {total} muuta \"Index Suggestion\" -työtä, eikä nykyistä työtä ole pakotettu."
+
+#: src/Job/IndexSuggestions.php:118
+msgid "There are already {total} other jobs \"Index Suggestions\". Slowdowns may occur."
+msgstr "Käynnissä on jo {total} muuta \"Index Suggestions\" -työtä. Toiminta voi hidastua."
+
+#: src/Job/IndexSuggestions.php:127
+msgid "Suggester #{search_suggester_id} (\"{name}\"): start of indexing (mode: {mode})."
+msgstr "Hakuehdotin #{search_suggester_id} (\"{name}\"): indeksointi alkaa (tila: {mode})."
+
+#: src/Job/IndexSuggestions.php:137
+msgid "Suggester #{search_suggester_id} (\"{name}\"): end of indexing. {total} suggestions indexed. Execution time: {duration} seconds."
+msgstr "Hakuehdotin #{search_suggester_id} (\"{name}\"): indeksointi päättyi. {total} ehdotusta indeksoitiin. Suoritusaika: {duration} sekuntia."
+
+#: src/Job/IndexSearch.php:159
+msgid "No search engine is defined to be indexed."
+msgstr "Indeksoitavaa hakukonetta ei ole määritetty."
+
+#: src/Job/IndexSearch.php:182
+msgid "No search engine is defined to index the specified resource types."
+msgstr "Määritettyjen resurssityyppien indeksointiin ei ole määritetty hakukonetta."
+
+#: src/Job/IndexSearch.php:193
+msgid "Search index #{search_engine_id} (\"{name}\"): the list of resource ids contains invalid ids."
+msgstr "Hakuindeksi #{search_engine_id} (\"{name}\"): resurssitunnusten luettelo sisältää virheellisiä tunnuksia."
+
+#: src/Job/IndexSearch.php:206
+msgid "Search index #{search_engine_id} (\"{name}\"): There are already {total} other jobs \"Index Search\" (#{list}) and the current one is not forced."
+msgstr "Hakuindeksi #{search_engine_id} (\"{name}\"): käynnissä on jo {total} muuta \"Index Search\" -työtä (#{list}), eikä nykyistä työtä ole pakotettu."
+
+#: src/Job/IndexSearch.php:217
+msgid "There are already {total} other jobs \"Index Search\". Slowdowns may occur on the site."
+msgstr "Käynnissä on jo {total} muuta \"Index Search\" -työtä. Sivuston toiminta voi hidastua."
+
+#: src/Job/IndexSearch.php:227
+msgid "Reindexing starts at resource #{resource_id}."
+msgstr "Uudelleenindeksointi alkaa resurssista #{resource_id}."
+
+#: src/Job/IndexSearch.php:241
+msgid "Process done with the main entity manager"
+msgstr "Prosessi suoritettiin pääasiallisella entiteetinhallinnalla"
+
+#: src/Job/IndexSearch.php:246
+msgid "Process done with a new entity manager"
+msgstr "Prosessi suoritettiin uudella entiteetinhallinnalla"
+
+#: src/Job/IndexSearch.php:298
+msgid "End of indexing. Execution time: {duration} seconds. Max memory: {memory}. Failed indexed resources should be checked manually."
+msgstr "Indeksointi päättyi. Suoritusaika: {duration} sekuntia. Muistin enimmäiskäyttö: {memory}. Epäonnistuneet resurssien indeksoinnit tulee tarkistaa manuaalisesti."
+
+#: src/Job/IndexSearch.php:322
+msgid "Search index #{search_engine_id} (\"{name}\"): there is no resource type to index or the indexation is not needed."
+msgstr "Hakuindeksi #{search_engine_id} (\"{name}\"): indeksoitavaa resurssityyppiä ei ole tai indeksointia ei tarvita."
+
+#: src/Job/IndexSearch.php:339
+msgid "Search index #{search_engine_id} (\"{name}\"): Only {visibility} resources will be indexed."
+msgstr "Hakuindeksi #{search_engine_id} (\"{name}\"): vain {visibility} resurssit indeksoidaan."
+
+#: src/Job/IndexSearch.php:347
+msgid "Search index #{search_engine_id} (\"{name}\"): start of indexing"
+msgstr "Hakuindeksi #{search_engine_id} (\"{name}\"): indeksointi alkaa"
+
+#: src/Job/IndexSearch.php:354
+msgid "All indexes of the shared core are cleared, included the ones managed externally."
+msgstr "Kaikki jaetun ytimen indeksit tyhjennettiin, myös ulkoisesti hallitut."
+
+#: src/Job/IndexSearch.php:359
+msgid "Search index is fully cleared."
+msgstr "Hakuindeksi tyhjennettiin kokonaan."
+
+#: src/Job/IndexSearch.php:432
+msgid "Error loading batch #{number} of {resource_type}: {message}. Skipping."
+msgstr "Erän #{number}/{resource_type} lataaminen epäonnistui: {message}. Ohitetaan."
+
+#: src/Job/IndexSearch.php:445
+msgid "Batch #{number} of {resource_type}: {count} resources skipped (private, deleted, or filtered by module)."
+msgstr "Erä #{number}/{resource_type}: {count} resurssia ohitettiin (yksityisiä, poistettuja tai lisäosan suodattamia)."
+
+#: src/Job/IndexSearch.php:470
+msgid "Indexing of {resource_type} #{resource_id} failed: {message}"
+msgstr "Resurssin {resource_type} #{resource_id} indeksointi epäonnistui: {message}"
+
+#: src/Job/IndexSearch.php:474
+msgid "message"
+msgstr "viesti"
+
+#: src/Job/IndexSearch.php:519
+msgid "Final commit failed for {resource_type}: {message}"
+msgstr "Resurssityypin {resource_type} lopullinen commit epäonnistui: {message}"
+
+#: src/Job/IndexSearch.php:529 src/Job/IndexSearch.php:558
+msgid "{resource_type}: {count} indexed"
+msgstr "{resource_type}: {count} indeksoitu"
+
+#: src/Job/IndexSearch.php:537
+msgid "Search index #{search_engine_id} (\"{name}\"): end of indexing. {results}. Execution time: {duration} seconds. Failed indexed resources should be checked manually."
+msgstr "Hakuindeksi #{search_engine_id} (\"{name}\"): indeksointi päättyi. {results}. Suoritusaika: {duration} sekuntia. Epäonnistuneet resurssien indeksoinnit tulee tarkistaa manuaalisesti."
+
+#: src/Job/IndexSearch.php:568
+msgid "Last indexed resource: {resource_type} #{resource_id}."
+msgstr "Viimeksi indeksoitu resurssi: {resource_type} #{resource_id}."
+
+#: src/Job/IndexSearch.php:577
+msgid "Search index #{search_engine_id} (\"{name}\"): the indexing was stopped. {results}. Execution time: {duration} seconds."
+msgstr "Hakuindeksi #{search_engine_id} (\"{name}\"): indeksointi pysäytettiin. {results}. Suoritusaika: {duration} sekuntia."
+
+#: src/Job/IndexSearch.php:712
+msgid "Indexing {resource_type}: {indexed}/{total} ({percent}%). Memory: {memory} MB."
+msgstr "Indeksoidaan {resource_type}: {indexed}/{total} ({percent} %). Muisti: {memory} Mt."
+
+#: src/Job/IndexSearch.php:756
+msgid "Dispatched reindex of internal suggester \"{name}\"."
+msgstr "Sisäisen hakuehdottimen \"{name}\" uudelleenindeksointi lähetettiin."
+
+#: src/Job/IndexSearch.php:767
+msgid "Skipped suggester \"{name}\": build on commit is disabled."
+msgstr "Hakuehdotin \"{name}\" ohitettiin: koonti commitin yhteydessä on poistettu käytöstä."
+
+#: src/Job/IndexSearch.php:781
+msgid "Dispatched reindex of Solr suggester \"{name}\"."
+msgstr "Solr-hakuehdottimen \"{name}\" uudelleenindeksointi lähetettiin."
+
+#: src/Form/SiteSettingsFieldset.php:24 src/Form/SiteSettingsFieldset.php:28
+#: src/Form/SettingsFieldset.php:27
+#: src/Site/ResourcePageBlockLayout/SearchingForm.php:13
+msgid "Advanced Search (module)"
+msgstr "Tarkennettu haku (lisäosa)"
+
+#: src/Form/SiteSettingsFieldset.php:44
+msgid "Available search pages"
+msgstr "Käytettävissä olevat hakusivut"
+
+#: src/Form/SiteSettingsFieldset.php:57 src/Form/SiteSettingsFieldset.php:167
+#: src/Form/SiteSettingsFieldset.php:193
+msgid "Default search page"
+msgstr "Oletushakusivu"
+
+#: src/Form/SiteSettingsFieldset.php:59
+msgid "Select the default search engine for the site…"
+msgstr "Valitse sivuston oletushakukone…"
+
+#: src/Form/SiteSettingsFieldset.php:71
+msgid "Hidden query filters per search page"
+msgstr "Piilotetut kyselysuodattimet hakusivuittain"
+
+#: src/Form/SiteSettingsFieldset.php:72
+msgid "One filter per line, formatted as \"search_config_slug = query_args\" (e.g. \"recherche = item_set_id[]=151\"). Filters are merged with the search config \"Hidden query filter\" only on this site, so other sites sharing the same search page are unaffected."
+msgstr "Yksi suodatin riville muodossa \"search_config_slug = query_args\" (esim. \"recherche = item_set_id[]=151\"). Suodattimet yhdistetään hakumäärityksen \"Hidden query filter\" -asetukseen vain tällä sivustolla, joten tämä ei vaikuta muihin samaa hakusivua käyttäviin sivustoihin."
+
+#: src/Form/SiteSettingsFieldset.php:91
+msgid "Item sets to redirect to item/browse"
+msgstr "Kohdejoukot, jotka ohjataan kohteiden selaussivulle"
+
+#: src/Form/SiteSettingsFieldset.php:95 src/Form/SiteSettingsFieldset.php:114
+#: src/Form/SiteSettingsFieldset.php:133
+msgid "All item sets"
+msgstr "Kaikki kohdejoukot"
+
+#: src/Form/SiteSettingsFieldset.php:110
+msgid "Item sets to redirect to search"
+msgstr "Hakuun ohjattavat kohdejoukot"
+
+#: src/Form/SiteSettingsFieldset.php:129
+msgid "Item sets to redirect to search (display record only on first page, old default Omeka)"
+msgstr "Hakuun ohjattavat kohdejoukot (näytä vain tietue ensimmäisellä sivulla, Omekan vanha oletus)"
+
+#: src/Form/SiteSettingsFieldset.php:148
+msgid "Item sets to redirect to a page or a url"
+msgstr "Sivulle tai URL-osoitteeseen ohjattavat kohdejoukot"
+
+#: src/Form/SiteSettingsFieldset.php:149
+msgid "Set the item set id, then the sign \"=\", then a page slug or a url, relative or absolute."
+msgstr "Anna kohdejoukon tunnus, sitten yhtäläisyysmerkki \"=\" ja sen jälkeen sivun polkutunnus tai suhteellinen tai absoluuttinen URL-osoite."
+
+#: src/Form/SiteSettingsFieldset.php:154
+msgid "151 = events"
+msgstr "151 = tapahtumat"
+
+#: src/Form/SiteSettingsFieldset.php:164
+msgid "Redirect page \"browse item sets\" to a search page"
+msgstr "Ohjaa \"selaa kohdejoukkoja\" -sivu hakusivulle"
+
+#: src/Form/SiteSettingsFieldset.php:166 src/Form/SiteSettingsFieldset.php:192
+msgid "No redirect"
+msgstr "Ei uudelleenohjausta"
+
+#: src/Form/SiteSettingsFieldset.php:179
+msgid "Redirect page \"browse item sets\" to a site page or a url"
+msgstr "Ohjaa \"selaa kohdejoukkoja\" -sivu sivuston sivulle tai URL-osoitteeseen"
+
+#: src/Form/SiteSettingsFieldset.php:190
+msgid "Redirect page \"browse items\" to a search page"
+msgstr "Ohjaa \"selaa kohteita\" -sivu hakusivulle"
+
+#: src/Form/SiteSettingsFieldset.php:208
+msgid "Block Search (item): Config"
+msgstr "Hakulohko (kohde): määritys"
+
+#: src/Form/SiteSettingsFieldset.php:210
+msgid "Select the search engine for items…"
+msgstr "Valitse kohteiden hakukone…"
+
+#: src/Form/SiteSettingsFieldset.php:221
+msgid "Block Search (item): Form template"
+msgstr "Hakulohko (kohde): lomakemallipohja"
+
+#: src/Form/SiteSettingsFieldset.php:234
+msgid "Block Search (media): Config"
+msgstr "Hakulohko (media): määritys"
+
+#: src/Form/SiteSettingsFieldset.php:236
+msgid "Select the search engine for medias…"
+msgstr "Valitse median hakukone…"
+
+#: src/Form/SiteSettingsFieldset.php:247
+msgid "Block Search (media): Form template"
+msgstr "Hakulohko (media): lomakemallipohja"
+
+#: src/Form/SiteSettingsFieldset.php:261
+msgid "Block Search (item set): Config"
+msgstr "Hakulohko (kohdejoukko): määritys"
+
+#: src/Form/SiteSettingsFieldset.php:263
+msgid "Select the search engine for item sets…"
+msgstr "Valitse kohdejoukkojen hakukone…"
+
+#: src/Form/SiteSettingsFieldset.php:274
+msgid "Block Search (item set): Form template"
+msgstr "Hakulohko (kohdejoukko): lomakemallipohja"
+
+#: src/Form/SiteSettingsFieldset.php:286
+msgid "Block Search (item set): Scope of the search"
+msgstr "Hakulohko (kohdejoukko): haun laajuus"
+
+#: src/Form/SiteSettingsFieldset.php:288
+msgid "Search in current item set"
+msgstr "Hae nykyisestä kohdejoukosta"
+
+#: src/Form/SiteSettingsFieldset.php:289
+msgid "Search in all resources"
+msgstr "Hae kaikista resursseista"
+
+#: src/Form/SiteSettingsFieldset.php:302
+msgid "Block Resource navigation: active contexts"
+msgstr "Resurssinavigointilohko: aktiiviset kontekstit"
+
+#: src/Form/SiteSettingsFieldset.php:306
+msgid "User selection"
+msgstr "Käyttäjän valinta"
+
+#: src/Form/SiteSettingsFieldset.php:307
+msgid "Series in page blocks"
+msgstr "Sivulohkojen sarjat"
+
+#: src/Form/SiteSettingsFieldset.php:308
+msgid "Featured (browse preview page block)"
+msgstr "Nostettu (selausesikatselun sivulohko)"
+
+#: src/Form/SiteSettingsFieldset.php:320
+msgid "Block Resource navigation: max results"
+msgstr "Resurssinavigointilohko: tulosten enimmäismäärä"
+
+#: src/Form/SiteSettingsFieldset.php:334
+msgid "Block Resource navigation: parts to display"
+msgstr "Resurssinavigointilohko: näytettävät osat"
+
+#: src/Form/SiteSettingsFieldset.php:336
+msgid "Type label (Search, Item set, Selection…)"
+msgstr "Tyypin selite (Haku, Kohdejoukko, Valinta…)"
+
+#: src/Form/SiteSettingsFieldset.php:337
+msgid "Context name (item set title, selection title, query)"
+msgstr "Kontekstin nimi (kohdejoukon nimi, valinnan nimi, kysely)"
+
+#: src/Form/SiteSettingsFieldset.php:338
+msgid "Position (n / total)"
+msgstr "Sijainti (n / yhteensä)"
+
+#: src/Form/SiteSettingsFieldset.php:351
+msgid "Block Resource navigation: fall back to an item set on direct access"
+msgstr "Resurssinavigointilohko: käytä suorassa avauksessa varavaihtoehtona kohdejoukkoa"
+
+#: src/Form/SiteSettingsFieldset.php:352
+msgid "When no browse context exists (no URL param, no session), show a navigation within an item set of the item. \"First\" picks the first item set; a property sorts the item sets by that property value and picks the first with a non-empty value."
+msgstr "Kun selauskontekstia ei ole (ei URL-parametria eikä istuntoa), näytä navigointi kohteen jonkin kohdejoukon sisällä. \"Ensimmäinen\" valitsee ensimmäisen kohdejoukon; ominaisuus järjestää kohdejoukot kyseisen ominaisuuden arvon mukaan ja valitsee ensimmäisen, jolla on arvo."
+
+#: src/Form/SiteSettingsFieldset.php:353
+msgid "Disabled"
+msgstr "Poistettu käytöstä"
+
+#: src/Form/SiteSettingsFieldset.php:355
+msgid "First item set"
+msgstr "Ensimmäinen kohdejoukko"
+
+#: src/Form/SiteSettingsFieldset.php:362
+msgid "Select a fallback…"
+msgstr "Valitse varavaihtoehto…"
+
+#: src/Form/SettingsFieldset.php:23
+msgid "Advanced Search (admin board)"
+msgstr "Tarkennettu haku (ylläpitopaneeli)"
+
+#: src/Form/SettingsFieldset.php:43
+msgid "Enable automatic reindexation (daily cron)"
+msgstr "Ota automaattinen uudelleenindeksointi käyttöön (päivittäinen cron)"
+
+#: src/Form/SettingsFieldset.php:54
+msgid "Add xml alto text to full text search"
+msgstr "Lisää ALTO-XML-teksti kokotekstihakuun"
+
+#: src/Form/SettingsFieldset.php:55
+msgid "Allow to search text stored in xml alto files without including it in a property."
+msgstr "Salli XML ALTO -tiedostoihin tallennetun tekstin haku lisäämättä sitä ominaisuuteen."
+
+#: src/Form/SettingsFieldset.php:66
+msgid "Default search page in admin side bar"
+msgstr "Ylläpidon sivupalkin oletushakusivu"
+
+#: src/Form/SettingsFieldset.php:68
+msgid "Select the search engine for the admin side bar…"
+msgstr "Valitse ylläpidon sivupalkin hakukone…"
+
+#: src/Form/SettingsFieldset.php:79
+msgid "Quick api search via external search engine"
+msgstr "Nopea API-haku ulkoisella hakukoneella"
+
+#: src/Form/SettingsFieldset.php:80
+msgid "The method apiSearch() allows to do a quick search in some cases. It requires a mapping done with the Omeka api and the selected index."
+msgstr "Menetelmällä apiSearch() voidaan joissakin tapauksissa tehdä nopea haku. Se edellyttää Omekan API:n avulla tehtyä kohdistusta ja valittua indeksiä."
+
+#: src/Form/SettingsFieldset.php:82
+msgid "Select the config for quick api search…"
+msgstr "Valitse nopean API-haun määritys…"
+
+#: src/Form/SearchFilter/Advanced.php:103
+msgid "Metadata field"
+msgstr "Metatietokenttä"
+
+#: src/Form/SearchFilter/Advanced.php:159
+#: src/Form/Admin/SearchConfigFilterFieldset.php:351
+msgid "Remove this filter"
+msgstr "Poista tämä suodatin"
+
+#: src/Form/SearchFilter/Advanced.php:211
+#: src/Controller/Admin/SearchConfigController.php:913
+msgid "The indexes of the advanced filters are not present in the search engine."
+msgstr "Tarkennettujen suodattimien indeksejä ei ole hakukoneessa."
+
+#: src/Form/SearchFilter/Advanced.php:215
+msgid "Some indexes of the advanced filters are not present in the search engine."
+msgstr "Joitakin tarkennettujen suodattimien indeksejä ei ole hakukoneessa."
+
+#: src/Form/Element/FieldSelect.php:185
+#: src/Form/Admin/SearchConfigConfigureForm.php:708
+msgid "Fields"
+msgstr "Kentät"
+
+#: src/Form/Element/RangeDouble.php:32 src/Form/MainSearchForm.php:786
+msgid "From"
+msgstr "Alkaen"
+
+#: src/Form/Element/RangeDouble.php:37 src/Form/MainSearchForm.php:787
+msgid "To"
+msgstr "Asti"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:26
+msgid "Specific settings"
+msgstr "Erityisasetukset"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:35
+msgid "All options should be updated when the search engine is updated"
+msgstr "Kaikki asetukset tulee päivittää, kun hakukone päivitetään"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:46
+msgid "Maximum number of results by response"
+msgstr "Vastauksen tulosten enimmäismäärä"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:47
+msgid "It is recommended to keep the value low (under 100 or 1000) to avoid overload of the server, or to use a paginator."
+msgstr "Arvo kannattaa pitää pienenä (alle 100 tai 1000), jotta palvelin ei ylikuormitu, tai käyttää sivutusta."
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:62
+msgid "Mapping metadata to search fields"
+msgstr "Metatietojen kohdistaminen hakukenttiin"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:73
+msgid "Internal id"
+msgstr "Sisäinen tunnus"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:87
+msgid "Is Public"
+msgstr "On julkinen"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:101
+msgid "Owner id"
+msgstr "Omistajan tunnus"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:115
+msgid "Site id"
+msgstr "Sivuston tunnus"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:157
+msgid "Resource class label"
+msgstr "Resurssiluokan selite"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:171
+msgid "Resource class id"
+msgstr "Resurssiluokan tunnus"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:185
+msgid "Resource template id"
+msgstr "Resurssimallin tunnus"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:199
+msgid "Item set id"
+msgstr "Kohdejoukon tunnus"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:276
+msgid "Mapping between source (omeka) and destination (search engine)"
+msgstr "Lähteen (Omeka) ja kohteen (hakukone) välinen kohdistus"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:291
+msgid "Available source fields for mapping"
+msgstr "Kohdistuksessa käytettävissä olevat lähdekentät"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:292
+msgid "List of all available properties to use above."
+msgstr "Luettelo kaikista yllä käytettävissä olevista ominaisuuksista."
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:306
+msgid "Available destination fields for mapping"
+msgstr "Kohdistuksessa käytettävissä olevat kohdekentät"
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:307
+msgid "List of all available fields to use above."
+msgstr "Luettelo kaikista yllä käytettävissä olevista kentistä."
+
+#: src/Form/Admin/ApiFormConfigFieldset.php:328
+msgid "Sort (for internal use only, don’t modify it)"
+msgstr "Lajittelu (vain sisäiseen käyttöön, älä muuta)"
+
+#: src/Form/Admin/SearchConfigForm.php:86
+#: src/Form/Admin/SearchConfigSettingsFieldset.php:63
+#: src/Form/Admin/SearchSuggesterForm.php:49
+msgid "Select a search engine below…"
+msgstr "Valitse hakukone alta…"
+
+#: src/Form/Admin/SearchConfigForm.php:100
+#: src/Form/Admin/SearchConfigSettingsFieldset.php:76
+msgid "Select a form below…"
+msgstr "Valitse lomake alta…"
+
+#: src/Form/Admin/SearchConfigForm.php:112
+msgid "Default search page for admin and sites"
+msgstr "Ylläpidon ja sivustojen oletushakusivu"
+
+#: src/Form/Admin/SearchConfigForm.php:115
+#: src/Form/Admin/SearchConfigSitesFieldset.php:35
+msgid "[No site]"
+msgstr "[Ei sivustoa]"
+
+#: src/Form/Admin/SearchConfigForm.php:131
+#: src/Form/Admin/SearchConfigSitesFieldset.php:50
+msgid "Availability on sites"
+msgstr "Saatavuus sivustoilla"
+
+#: src/Form/Admin/SearchConfigForm.php:137
+#: src/Form/Admin/SearchConfigSitesFieldset.php:53
+msgid "Make available in all sites"
+msgstr "Aseta käytettäväksi kaikilla sivustoilla"
+
+#: src/Form/Admin/SearchConfigSortFieldset.php:51
+#: src/Form/Admin/SearchConfigSortFieldset.php:64
+msgid "data-label-default"
+msgstr "data-label-default"
+
+#: src/Form/Admin/SearchConfigSortFieldset.php:80
+msgid "Sort field"
+msgstr "Lajittelukenttä"
+
+#: src/Form/Admin/SearchConfigSortFieldset.php:81
+#: src/Form/Admin/SearchConfigFacetFieldset.php:30
+#: src/Form/Admin/SearchConfigFilterFieldset.php:42
+msgid "The field is an index available in the search engine. The internal search engine supports property terms and aggregated fields (date, author, etc)."
+msgstr "Kenttä on hakukoneessa käytettävissä oleva indeksi. Sisäinen hakukone tukee ominaisuustermejä ja yhdistettyjä kenttiä (päivämäärä, tekijä jne.)."
+
+#: src/Form/Admin/SearchConfigSortFieldset.php:89
+msgid "Set order…"
+msgstr "Aseta järjestys…"
+
+#: src/Form/Admin/SearchConfigSortFieldset.php:119
+msgid "Remove this sort option"
+msgstr "Poista tämä lajitteluvaihtoehto"
+
+#: src/Form/Admin/SearchConfigSortFieldset.php:137
+msgid "Move this sort option up"
+msgstr "Siirrä tätä lajitteluvaihtoehtoa ylöspäin"
+
+#: src/Form/Admin/SearchConfigSortFieldset.php:155
+msgid "Move this sort option down"
+msgstr "Siirrä tätä lajitteluvaihtoehtoa alaspäin"
+
+#: src/Form/Admin/SearchConfigSettingsFieldset.php:50
+msgid "The slug to the search form. The site slug will be automatically prepended."
+msgstr "Hakulomakkeen polkutunnus. Sivuston polkutunnus lisätään automaattisesti alkuun."
+
+#: src/Form/Admin/SearchConfigSitesFieldset.php:32
+msgid "Default search page for sites"
+msgstr "Sivustojen oletushakusivu"
+
+#: src/Form/Admin/SearchConfigSitesFieldset.php:68
+msgid "Default search page for admin board"
+msgstr "Ylläpitopaneelin oletushakusivu"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:29
+#: src/Form/Admin/SearchConfigFilterFieldset.php:41
+msgid "Field"
+msgstr "Kenttä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:38
+#: src/Form/Admin/SearchConfigConfigureForm.php:518
+#: src/Form/Admin/SearchConfigFilterFieldset.php:52
+msgid "Set field or index…"
+msgstr "Aseta kenttä tai indeksi…"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:45
+#: src/Form/Admin/SearchConfigFilterFieldset.php:59
+msgid "Field (interval end)"
+msgstr "Kenttä (välin loppu)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:46
+msgid "For RangeDouble facets on uncertain dates: when set, \"Field\" is used as the interval start and this field as the interval end. Search matches resources whose [start, end] overlaps the queried [from, to]."
+msgstr "RangeDouble-faseteille, joissa päivämäärät ovat epävarmoja: kun tämä asetetaan, \"Kenttä\" toimii välin alkuna ja tämä kenttä välin loppuna. Haku löytää resurssit, joiden [alku, loppu] menee päällekkäin haetun välin [alkaen, asti] kanssa."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:54
+#: src/Form/Admin/SearchConfigFilterFieldset.php:68
+msgid "Set interval end field…"
+msgstr "Aseta välin loppukenttä…"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:72
+#: src/Form/Admin/SearchConfigFilterFieldset.php:87
+msgid "Value labels: table source"
+msgstr "Arvojen selitteet: taulukkolähde"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:73
+#: src/Form/Admin/SearchConfigFilterFieldset.php:88
+msgid "Optional slug or id of a table (module Table) used as the base code / label mapping. Inline \"Value labels\" below override the table entries when both are defined."
+msgstr "Valinnainen taulukon (Table-lisäosa) polkutunnus tai tunnus, jota käytetään koodien ja selitteiden peruskohdistuksena. Alla olevat \"Arvojen selitteet\" korvaavat taulukon merkinnät, jos molemmat on määritetty."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:85
+#: src/Form/Admin/SearchConfigFilterFieldset.php:100
+msgid "Value labels"
+msgstr "Arvojen selitteet"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:86
+msgid "One pair per line: indexed_value = displayed_label. Replaces the raw value in facet items, \"see more\" buttons and active facets. Mainly useful for boolean fields (e.g. 1 = Only with image / 0 = Without image) and small enumerations. Overrides the table source above for the listed codes."
+msgstr "Yksi pari riville: indexed_value = displayed_label. Korvaa alkuperäisen arvon fasettikohteissa, \"näytä lisää\" -painikkeissa ja aktiivisissa faseteissa. Hyödyllinen erityisesti totuusarvokentille (esim. 1 = Vain kuvan sisältävät / 0 = Ilman kuvaa) ja pienille luetteloille. Korvaa yllä olevan taulukkolähteen lueteltujen koodien osalta."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:103
+#: src/Form/Admin/SearchConfigFilterFieldset.php:118
+msgid "Input type"
+msgstr "Syötetyyppi"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:104
+msgid "The type of facet that will be displayed in the search page."
+msgstr "Hakusivulla näytettävän fasetin tyyppi."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:106
+msgid ""
+"#\"></a><div class=\"field-description no-link\">\n"
+"- Input types may be Checkbox (default), RangeDouble, Select, SelectRange, Thesaurus, Tree and specific templates for mode \"direct\" if wanted.\n"
+"- For \"RangeDouble\" and \"SelectRange\", the minimum and maximum should be set as \"min\" and \"max\" in \"Html attributes\", and \"step\" too. The option \"first_digits\" is enabled by default to extract the year from dates. Set \"first_digits = false\" in \"Options\" to disable it. Set \"first_digits = 3\" to group by decade (first 3 digits), \"first_digits = 2\" for century, \"first_digits = 1\" for millennium.\n"
+"- With type \"Thesaurus\", the option \"thesaurus\" should be set with the id. It requires the module Thesaurus.\n"
+"- \"Tree\" can be used for item sets when module Item Sets Tree is enabled and data indexed recursively.\n"
+"</div><a href=\"#"
+msgstr ""
+"#\"></a><div class=\"field-description no-link\">\n"
+"- Syötetyyppejä voivat olla Checkbox (oletus), RangeDouble, Select, SelectRange, Thesaurus, Tree ja haluttaessa erityiset mallipohjat \"direct\"-tilaa varten.\n"
+"- Tyypeille \"RangeDouble\" ja \"SelectRange\" vähimmäis- ja enimmäisarvot tulee asettaa arvoina \"min\" ja \"max\" kohdassa \"Html attributes\", samoin \"step\". Asetus \"first_digits\" on oletusarvoisesti käytössä vuosien poimimiseksi päivämääristä. Poista se käytöstä asettamalla \"Options\"-kohtaan \"first_digits = false\". Arvolla \"first_digits = 3\" tiedot ryhmitellään vuosikymmenittäin (3 ensimmäistä numeroa), arvolla \"first_digits = 2\" vuosisadoittain ja arvolla \"first_digits = 1\" vuosituhansittain.\n"
+"- Tyypillä \"Thesaurus\" asetus \"thesaurus\" tulee määrittää tunnuksella. Tämä edellyttää Thesaurus-lisäosan.\n"
+"- Tyyppiä \"Tree\" voidaan käyttää kohdejoukoille, kun Item Sets Tree -lisäosa on käytössä ja tiedot on indeksoitu rekursiivisesti.\n"
+"</div><a href=\"#"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:116
+msgid "Checkbox (default)"
+msgstr "Valintaruutu (oletus)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:117
+msgid "Checkbox with filter input"
+msgstr "Valintaruutu suodatinkentällä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:118
+msgid "Boolean (has a value / has no value)"
+msgstr "Totuusarvo (sisältää arvon / ei sisällä arvoa)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:119
+msgid "Link (fake checkbox for mode \"direct\")"
+msgstr "Linkki (valintaruutua jäljittelevä \"direct\"-tilassa)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:120
+#: src/Form/Admin/SearchConfigFilterFieldset.php:149
+msgid "Slider for a range of values"
+msgstr "Arvoalueen liukusäädin"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:122
+#: src/Form/Admin/SearchConfigFilterFieldset.php:151
+msgid "Select "
+msgstr "Valintaluettelo "
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:123
+msgid "Select range"
+msgstr "Alueen valinta"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:128
+msgid "Item sets tree link (fake checkbox)"
+msgstr "Kohdejoukkojen puulinkki (valintaruutua jäljittelevä)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:129
+#: src/Form/Admin/SearchConfigFilterFieldset.php:164
+msgid "Thesaurus"
+msgstr "Tesaurus"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:130
+msgid "Thesaurus link (fake checkbox)"
+msgstr "Tesauruslinkki (valintaruutua jäljittelevä)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:140
+msgid "Set facet type…"
+msgstr "Aseta fasetin tyyppi…"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:148
+msgid "Limit languages of facets (internal querier)"
+msgstr "Rajoita fasettien kieliä (sisäinen kyselysovitin)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:150
+#: src/Form/Admin/SearchConfigFilterFieldset.php:183
+msgid "No limit"
+msgstr "Ei rajoitusta"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:151
+msgid "Limit facets to site language or empty language"
+msgstr "Rajoita fasetit sivuston kieleen tai kielittömiin arvoihin"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:152
+#: src/Form/Admin/SearchConfigFilterFieldset.php:185
+msgid "Use site setting \"Filter values based on site locale\""
+msgstr "Käytä sivustoasetusta \"Filter values based on site locale\""
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:165
+msgid "Limit facets to specific languages (internal querier)"
+msgstr "Rajoita fasetit tiettyihin kieliin (sisäinen kyselysovitin)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:166
+#: src/Form/Admin/SearchConfigFilterFieldset.php:199
+msgid "Use \"|\" to separate multiple languages. Use a trailing \"|\" for values without language. When fields with languages (like subjects) and fields without language (like date) are facets, the empty language must be set to get results."
+msgstr "Erota useat kielet merkillä \"|\". Lisää loppuun \"|\" kielittömiä arvoja varten. Kun fasetteina on sekä kielisiä kenttiä (kuten aiheet) että kielittömiä kenttiä (kuten päivämäärä), tulosten saamiseksi on määritettävä myös tyhjä kieli."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:180
+#: src/Form/Admin/SearchConfigFilterFieldset.php:213
+msgid "Order"
+msgstr "Järjestys"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:182
+msgid "Alphabetic (default)"
+msgstr "Aakkosjärjestys (oletus)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:183
+msgid "Alphabetic descendant"
+msgstr "Aakkosjärjestys, laskeva"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:184
+msgid "Total"
+msgstr "Kokonaismäärä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:185
+msgid "Total ascendant"
+msgstr "Kokonaismäärä, nouseva"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:186
+msgid "Total then alphabetic for hidden values"
+msgstr "Kokonaismäärä, sitten piilotetut arvot aakkosjärjestyksessä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:187
+msgid "Values (listed below)"
+msgstr "Arvot (lueteltu alla)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:188
+msgid "Values descendant"
+msgstr "Arvot, laskeva"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:196
+#: src/Form/Admin/SearchConfigFilterFieldset.php:229
+msgid "Select order…"
+msgstr "Valitse järjestys…"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:203
+msgid "Maximum number of facets"
+msgstr "Fasettien enimmäismäärä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:218
+msgid "Display of facets"
+msgstr "Fasettien näyttö"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:220
+msgid "Static"
+msgstr "Staattinen"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:221
+msgid "Expanded"
+msgstr "Laajennettu"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:222
+msgid "Collapsed"
+msgstr "Supistettu"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:223
+msgid "Collapsed unless a facet is set"
+msgstr "Supistettu, ellei fasettia ole asetettu"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:236
+msgid "Enable pagination"
+msgstr "Ota sivutus käyttöön"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:237
+msgid "Paginate the facet values with a per page navigation, instead of a \"see more\" button. Uses \"per page\" as the page size and ignores \"display on load\"."
+msgstr "Sivuta fasettiarvot sivukohtaisella navigoinnilla \"näytä lisää\" -painikkeen sijaan. Sivukokona käytetään \"sivua kohden\" -arvoa, ja \"näytä ladattaessa\" ohitetaan."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:247
+msgid "Number of facets to display on load (without pagination)"
+msgstr "Ladattaessa näytettävien fasettien määrä (ilman sivutusta)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:259
+msgid "Number of facets per page (with pagination)"
+msgstr "Fasettien määrä sivua kohden (sivutuksella)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:272
+msgid "Display count"
+msgstr "Näytä määrä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:284
+msgid "Boolean buckets (fields ending with \"_b\")"
+msgstr "Totuusarvoryhmät (kentät, joiden loppu on \"_b\")"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:285
+msgid "Filter Solr facet buckets for boolean fields. Default shows all returned buckets (typically Yes and No)."
+msgstr "Suodata Solrin fasettiryhmät boolean-kentille. Oletus näyttää kaikki palautetut ryhmät (tavallisesti Kyllä ja Ei)."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:287
+msgid "Show all buckets"
+msgstr "Näytä kaikki ryhmät"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:288
+msgid "Show only \"Yes\" bucket"
+msgstr "Näytä vain \"Kyllä\"-ryhmä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:289
+msgid "Show only \"No\" bucket"
+msgstr "Näytä vain \"Ei\"-ryhmä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:307
+msgid "Slider scale (RangeDouble)"
+msgstr "Liukusäätimen asteikko (RangeDouble)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:309
+#: src/Form/Admin/SearchConfigFilterFieldset.php:255
+msgid "Linear"
+msgstr "Lineaarinen"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:310
+#: src/Form/Admin/SearchConfigFilterFieldset.php:256
+msgid "Logarithmic"
+msgstr "Logaritminen"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:311
+#: src/Form/Admin/SearchConfigFilterFieldset.php:257
+msgid "Piecewise (with breakpoints)"
+msgstr "Paloittainen (taitepisteillä)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:312
+#: src/Form/Admin/SearchConfigFilterFieldset.php:258
+msgid "Auto (quartiles from data)"
+msgstr "Automaattinen (kvartiilit tiedoista)"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:324
+#: src/Form/Admin/SearchConfigFilterFieldset.php:270
+msgid "Scale breakpoints"
+msgstr "Asteikon taitepisteet"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:325
+#: src/Form/Admin/SearchConfigFilterFieldset.php:271
+msgid "One pair per line: value = position. Position is a percentage between 0 and 100."
+msgstr "Yksi pari riville: arvo = sijainti. Sijainti on prosenttiarvo välillä 0–100."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:344
+#: src/Form/Admin/SearchConfigFilterFieldset.php:290
+msgid "Display ticks at breakpoints"
+msgstr "Näytä asteikkomerkit taitepisteissä"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:358
+msgid ""
+"List of specific options, in ini format, for example:\n"
+"`thesaurus = 151`,\n"
+"`languages = \"fra|way|apa|\"`,\n"
+"`data_types[] = \"valuesuggest:idref:person\"`,\n"
+"`main_types = \"resource\"`,\n"
+"`values[] = \"Alpha\"`,\n"
+"`first_digits = false`.\n"
+"Note: \"min\", \"max\", \"step\" should be set in \"Html attributes\"."
+msgstr ""
+"Luettelo erityisasetuksista ini-muodossa, esimerkiksi:\n"
+"`thesaurus = 151`,\n"
+"`languages = \"fra|way|apa|\"`,\n"
+"`data_types[] = \"valuesuggest:idref:person\"`,\n"
+"`main_types = \"resource\"`,\n"
+"`values[] = \"Alpha\"`,\n"
+"`first_digits = false`.\n"
+"Huomautus: arvot \"min\", \"max\" ja \"step\" tulee asettaa kohdassa \"Html attributes\"."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:380
+#: src/Form/Admin/SearchConfigConfigureForm.php:401
+#: src/Form/Admin/SearchConfigFilterFieldset.php:325
+msgid "Html attributes"
+msgstr "HTML-attribuutit"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:381
+msgid "Attributes to add to the input field, for example `class = \"my-specific-class\"`, or `min = 1454` for RangeDouble/SelectRange, or max, step, placeholder, data, etc."
+msgstr "Syötekenttään lisättävät attribuutit, esimerkiksi `class = \"my-specific-class\"` tai `min = 1454` tyypeille RangeDouble/SelectRange, tai max, step, placeholder, data jne."
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:408
+msgid "Remove this facet"
+msgstr "Poista tämä fasetti"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:426
+msgid "Move this facet up"
+msgstr "Siirrä tätä fasettia ylöspäin"
+
+#: src/Form/Admin/SearchConfigFacetFieldset.php:444
+msgid "Move this facet down"
+msgstr "Siirrä tätä fasettia alaspäin"
+
+#: src/Form/Admin/SearchSuggesterForm.php:68
+msgid "The search engine cannot be changed after creation."
+msgstr "Hakukonetta ei voi vaihtaa luomisen jälkeen."
+
+#: src/Form/Admin/SearchSuggesterForm.php:82
+msgid "Suggester settings"
+msgstr "Hakuehdottimen asetukset"
+
+#: src/Form/Admin/SearchSuggesterForm.php:120
+msgid "Sites to index"
+msgstr "Indeksoitavat sivustot"
+
+#: src/Form/Admin/SearchSuggesterForm.php:141
+msgid "Mode to index values"
+msgstr "Arvojen indeksointitapa"
+
+#: src/Form/Admin/SearchSuggesterForm.php:143
+msgid "First words of values"
+msgstr "Arvojen ensimmäiset sanat"
+
+#: src/Form/Admin/SearchSuggesterForm.php:144
+msgid "All words"
+msgstr "Kaikki sanat"
+
+#: src/Form/Admin/SearchSuggesterForm.php:145
+msgid "Full value"
+msgstr "Koko arvo"
+
+#: src/Form/Admin/SearchSuggesterForm.php:146
+msgid "First words of values and full value"
+msgstr "Arvojen ensimmäiset sanat ja koko arvo"
+
+#: src/Form/Admin/SearchSuggesterForm.php:147
+msgid "All words and full value"
+msgstr "Kaikki sanat ja koko arvo"
+
+#: src/Form/Admin/SearchSuggesterForm.php:160
+msgid "Mode to search suggestions"
+msgstr "Ehdotusten hakutapa"
+
+#: src/Form/Admin/SearchSuggesterForm.php:162
+msgid "Start of a word"
+msgstr "Sanan alku"
+
+#: src/Form/Admin/SearchSuggesterForm.php:163
+msgid "In word"
+msgstr "Sanan sisällä"
+
+#: src/Form/Admin/SearchSuggesterForm.php:176
+msgid "Max number of results"
+msgstr "Tulosten enimmäismäärä"
+
+#: src/Form/Admin/SearchSuggesterForm.php:189
+msgid "Max number of characters of a result"
+msgstr "Tuloksen merkkien enimmäismäärä"
+
+#: src/Form/Admin/SearchSuggesterForm.php:203
+msgid "Limit query to specific fields"
+msgstr "Rajoita kysely tiettyihin kenttiin"
+
+#: src/Form/Admin/SearchSuggesterForm.php:204
+msgid "With the internal search engine, it is not recommended to use full text content."
+msgstr "Sisäistä hakukonetta käytettäessä kokotekstisisällön käyttöä ei suositella."
+
+#: src/Form/Admin/SearchSuggesterForm.php:212
+#: src/Form/Admin/SearchSuggesterForm.php:228
+msgid "Select fields…"
+msgstr "Valitse kentät…"
+
+#: src/Form/Admin/SearchSuggesterForm.php:219
+msgid "Exclude fields"
+msgstr "Ohita kentät"
+
+#: src/Form/Admin/SearchSuggesterForm.php:220
+msgid "Allow to skip the full text content, that may be useless for suggestions."
+msgstr "Mahdollistaa kokotekstisisällön ohittamisen, koska se voi olla tarpeeton ehdotuksissa."
+
+#: src/Form/Admin/SearchSuggesterForm.php:235
+msgid "Stopwords"
+msgstr "Hukkasanat"
+
+#: src/Form/Admin/SearchSuggesterForm.php:236
+msgid "Suggestions starting or ending with these words will be excluded. One word per line."
+msgstr "Näillä sanoilla alkavat tai päättyvät ehdotukset ohitetaan. Yksi sana riville."
+
+#: src/Form/Admin/SearchSuggesterForm.php:254
+msgid "Stopwords position"
+msgstr "Hukkasanojen sijainti"
+
+#: src/Form/Admin/SearchSuggesterForm.php:256
+msgid "Start and end (recommended)"
+msgstr "Alussa ja lopussa (suositus)"
+
+#: src/Form/Admin/SearchSuggesterForm.php:257
+msgid "Start only"
+msgstr "Vain alussa"
+
+#: src/Form/Admin/SearchSuggesterForm.php:258
+msgid "End only"
+msgstr "Vain lopussa"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:110
+msgid "Indexes"
+msgstr "Indeksit"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:120
+msgid "List of fields that refers to one or multiple indexes (properties with internal search engine, native indexes with Solr), formatted \"name = label\", then the list of properties and an empty line. The name must not be a property term or a reserved keyword. With query args below, they can be seen as simple shortcuts of filters easy to implement in forms."
+msgstr "Luettelo kentistä, jotka viittaavat yhteen tai useaan indeksiin (ominaisuudet sisäisessä hakukoneessa, alkuperäiset indeksit Solrissa), muodossa \"nimi = selite\", sitten ominaisuuksien luettelo ja tyhjä rivi. Nimi ei saa olla ominaisuustermi tai varattu avainsana. Alla olevien kyselyparametrien kanssa niitä voidaan käyttää lomakkeissa helposti toteutettavien suodattimien yksinkertaisina pikavalintoina."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:155
+msgid "Query arguments for fields"
+msgstr "Kenttien kyselyparametrit"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:156
+msgid "Define the query arguments to use with simple fields. Defaults are \"type\" = \"eq\" and \"join\" = \"and\". Type may be any of the query type of filters. Join may be \"and\", \"or\", \"not\"."
+msgstr "Määritä yksinkertaisten kenttien kanssa käytettävät kyselyparametrit. Oletusarvot ovat \"type\" = \"eq\" ja \"join\" = \"and\". Tyyppi voi olla mikä tahansa suodattimien kyselytyyppi. Yhdistin voi olla \"and\", \"or\" tai \"not\"."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:177
+msgid "Boost multipliers by index (Solr only)"
+msgstr "Tehostuskertoimet indekseittäin (vain Solr)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:201
+msgid "Request"
+msgstr "Pyyntö"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:209
+msgid "Default results to display when landing on search page"
+msgstr "Hakusivulle saavuttaessa oletusarvoisesti näytettävät tulokset"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:211
+msgid "Nothing"
+msgstr "Ei mitään"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:212
+msgid "Results of the query below"
+msgstr "Alla olevan kyselyn tulokset"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:213
+msgid "Default results of the search engine"
+msgstr "Hakukoneen oletustulokset"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:227
+msgid "Default query"
+msgstr "Oletuskysely"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:228
+msgid "The format of the query depends on the search form and the search engine."
+msgstr "Kyselyn muoto riippuu hakulomakkeesta ja hakukoneesta."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:238
+msgid "Complementary default query"
+msgstr "Täydentävä oletuskysely"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:239
+msgid "Mainly used to specify a default sort when request is empty, but other args are possible (default pagination, selected facets…)."
+msgstr "Käytetään ensisijaisesti oletuslajittelun määrittämiseen, kun pyyntö on tyhjä, mutta myös muut parametrit ovat mahdollisia (oletussivutus, valitut fasetit…)."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:249
+msgid "Hidden query filter to limit results"
+msgstr "Piilotettu kyselysuodatin tulosten rajoittamiseksi"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:250
+msgid "These args are appended to all queries. The format of the query depends on the search form and the search engine."
+msgstr "Nämä parametrit lisätään kaikkiin kyselyihin. Kyselyn muoto riippuu hakulomakkeesta ja hakukoneesta."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:260
+msgid "Validate user query (useless in most of the cases)"
+msgstr "Tarkista käyttäjän kysely (tarpeeton useimmissa tapauksissa)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:270
+msgid "Query default field"
+msgstr "Kyselyn oletuskenttä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:271
+msgid "Optional. Specifies a default search field in case it is not made explicit in the query."
+msgstr "Valinnainen. Määrittää oletushakukentän, jos kenttää ei ole ilmaistu kyselyssä."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:286
+msgid "Search field"
+msgstr "Hakukenttä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:306
+msgid "Suggester"
+msgstr "Hakuehdotin"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:321
+msgid "Direct endpoint for suggester"
+msgstr "Hakuehdottimen suora päätepiste"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:323
+msgid "This url allows to use an external endpoint to manage keywords and is generally quicker. Needed params should be appended."
+msgstr "Tämän URL-osoitteen avulla avainsanoja voidaan hallita ulkoisella päätepisteellä, ja se on yleensä nopeampi. Tarvittavat parametrit tulee lisätä osoitteen loppuun."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:333
+msgid "Optional query param name for direct endpoint"
+msgstr "Suoran päätepisteen valinnainen kyselyparametrin nimi"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:334
+msgid "For a direct Solr endpoint, it should be \"suggest.q\", else \"q\" is used by default."
+msgstr "Suoralle Solr-päätepisteelle arvon tulee olla \"suggest.q\"; muussa tapauksessa oletuksena käytetään arvoa \"q\"."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:344
+msgid "Stay on form when selecting a suggestion (no auto-submit)"
+msgstr "Pysy lomakkeella ehdotuksen valinnan jälkeen (ei automaattista lähetystä)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:354
+msgid "Process request without diacritic"
+msgstr "Käsittele pyyntö ilman diakriittisiä merkkejä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:371
+msgid "Partial word search for main field (instead of standard full text search)"
+msgstr "Pääkentän osittaisen sanan haku (tavallisen kokotekstihaun sijaan)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:372
+msgid "Currently, this mode does not allow to exclude properties for the main search field."
+msgstr "Tässä tilassa pääasiallisesta hakukentästä ei tällä hetkellä voi sulkea pois ominaisuuksia."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:388
+msgid "List of specific Omeka and Laminas options."
+msgstr "Luettelo Omekan ja Laminasin erityisasetuksista."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:402
+msgid "Attributes to add to the input field, for example `class = \"my-specific-class\"`, data, etc."
+msgstr "Syötekenttään lisättävät attribuutit, esimerkiksi `class = \"my-specific-class\"`, data jne."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:433
+msgid "Add a button \"submit\""
+msgstr "Lisää \"lähetä\"-painike"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:444
+#: src/Form/Admin/SearchConfigConfigureForm.php:1357
+msgid "Label for submit"
+msgstr "Lähetyspainikkeen selite"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:457
+msgid "Add a button \"reset\""
+msgstr "Lisää \"nollaa\"-painike"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:467
+#: src/Form/Admin/SearchConfigConfigureForm.php:1388
+msgid "Label for reset"
+msgstr "Nollauspainikkeen selite"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:472
+#: src/Form/Admin/SearchConfigConfigureForm.php:473
+msgid "Reset fields"
+msgstr "Nollattavat kentät"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:480
+msgid "Add attribute \"form\" to input elements"
+msgstr "Lisää attribuutti \"form\" syöteelementteihin"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:491
+msgid "Add a button to search record or full text (for content not stored in a property)"
+msgstr "Lisää painike tietueen tai kokotekstin hakemiseen (sisällölle, jota ei ole tallennettu ominaisuuteen)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:494
+msgid "Check box \"Search full text\""
+msgstr "Valintaruutu \"Hae kokotekstistä\""
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:495
+msgid "Check box \"Record only\""
+msgstr "Valintaruutu \"Vain tietue\""
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:496
+msgid "Radio \"Full text\" and \"Record only\""
+msgstr "Valintanapit \"Kokoteksti\" ja \"Vain tietue\""
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:497
+msgid "Radio \"Record only\" and \"Full text\""
+msgstr "Valintanapit \"Vain tietue\" ja \"Kokoteksti\""
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:509
+msgid "Quick filter next to main search field"
+msgstr "Pikasuodatin päähakukentän vieressä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:525
+msgid "Quick filter label"
+msgstr "Pikasuodattimen selite"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:535
+msgid "Quick filter predefined values"
+msgstr "Pikasuodattimen ennalta määritetyt arvot"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:536
+msgid "If empty, all values are fetched from the index."
+msgstr "Jos kenttä on tyhjä, kaikki arvot haetaan indeksistä."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:554
+msgid "Display quick filter on advanced form"
+msgstr "Näytä pikasuodatin tarkennetussa lomakkeessa"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:565
+msgid "List of filters that will be displayed in the search form, formatted as ini. The section is a unique name. Main keys are: field, label and type."
+msgstr "Luettelo hakulomakkeessa näytettävistä suodattimista ini-muodossa. Osio on yksilöllinen nimi. Pääavaimet ovat field, label ja type."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:605
+msgid "Configuration of the element \"Advanced filters\""
+msgstr "Elementin \"Tarkennetut suodattimet\" määritys"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:613
+msgid "Number of advanced filters to display"
+msgstr "Näytettävien tarkennettujen suodattimien määrä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:614
+msgid "The filters may be managed via js for a better display."
+msgstr "Suodattimia voidaan hallita JavaScriptillä paremman esityksen saavuttamiseksi."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:630
+msgid "Maximum number of advanced filters to display"
+msgstr "Näytettävien tarkennettujen suodattimien enimmäismäärä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:646
+msgid "Add the joiner (\"and\" or \"or\") to the advanced filters"
+msgstr "Lisää yhdistin (\"and\" tai \"or\") tarkennettuihin suodattimiin"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:656
+msgid "Add the joiner \"not\" to the advanced filters"
+msgstr "Lisää yhdistin \"not\" tarkennettuihin suodattimiin"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:666
+msgid "Add the operator (\"equal\", \"in\", etc.) to the advanced filters"
+msgstr "Lisää operaattori (\"equal\", \"in\" jne.) tarkennettuihin suodattimiin"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:676
+msgid "List of operators"
+msgstr "Operaattoriluettelo"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:677
+msgid "The default list is the full list available in advanced standard search form. Negative operators are removed when the joiner \"not\" is used."
+msgstr "Oletusluettelo on tavallisessa tarkennetun haun lomakkeessa käytettävissä oleva täydellinen luettelo. Kielteiset operaattorit poistetaan, kun käytetään \"not\"-yhdistintä."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:685
+msgid ""
+"eq = is exactly\n"
+"in = contains\n"
+"sw = starts with\n"
+"ew = ends with"
+msgstr ""
+"eq = on täsmälleen\n"
+"in = sisältää\n"
+"sw = alkaa merkkijonolla\n"
+"ew = päättyy merkkijonoon"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:697
+msgid "Enable autocompletion on filter values"
+msgstr "Ota suodatinarvojen automaattinen täydennys käyttöön"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:698
+msgid "Requires module Reference (database values) or SearchSolr (indexed values)."
+msgstr "Edellyttää lisäosaa Reference (kun käytetään suoraan tietokannan arvoja) tai SearchSolr (indeksoidut arvoja)."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:709
+msgid "List of filters that will be displayed in the search form. Format is \"term or field = Label\"."
+msgstr "Luettelo hakulomakkeessa näytettävistä suodattimista. Muoto on \"termi tai kenttä = Selite\"."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:738
+msgid "Results"
+msgstr "Tulokset"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:746
+msgid "Label without query"
+msgstr "Selite ilman kyselyä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:758
+msgid "Label for results"
+msgstr "Tulosten selite"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:770
+msgid "Label for no results"
+msgstr "Ei tuloksia -selite"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:782
+msgid "Separate resources by type (item set, items, etc.)"
+msgstr "Erottele resurssit tyypin mukaan (kohdejoukko, kohteet jne.)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:793
+msgid "The template to use in your theme. Default is search/search."
+msgstr "Teemassa käytettävä mallipohja. Oletus on search/search."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:803
+msgid "Auto-scroll to results"
+msgstr "Vieritä automaattisesti tuloksiin"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:804
+msgid "When enabled, the page will scroll to the results section after form submission. Useful when the search form is not at the top of the page."
+msgstr "Kun tämä on käytössä, sivu vieritetään lomakkeen lähettämisen jälkeen tulososioon. Hyödyllinen, kun hakulomake ei ole sivun yläosassa."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:824
+msgid "List of query filters"
+msgstr "Kyselysuodattimien luettelo"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:827
+#: src/Form/Admin/SearchConfigConfigureForm.php:893
+#: src/Form/Admin/SearchConfigConfigureForm.php:921
+#: src/Form/Admin/SearchConfigConfigureForm.php:938
+#: src/Form/Admin/SearchConfigConfigureForm.php:955
+#: src/Form/Admin/SearchConfigConfigureForm.php:972
+#: src/Form/Admin/SearchConfigConfigureForm.php:989
+#: src/Form/Admin/SearchConfigConfigureForm.php:1006
+#: src/Form/Admin/SearchConfigConfigureForm.php:1023
+msgid "Results header"
+msgstr "Tulosten ylätunniste"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:828
+#: src/Form/Admin/SearchConfigConfigureForm.php:894
+#: src/Form/Admin/SearchConfigConfigureForm.php:922
+#: src/Form/Admin/SearchConfigConfigureForm.php:939
+#: src/Form/Admin/SearchConfigConfigureForm.php:956
+#: src/Form/Admin/SearchConfigConfigureForm.php:973
+#: src/Form/Admin/SearchConfigConfigureForm.php:990
+#: src/Form/Admin/SearchConfigConfigureForm.php:1007
+#: src/Form/Admin/SearchConfigConfigureForm.php:1024
+msgid "Results footer"
+msgstr "Tulosten alatunniste"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:829
+#: src/Form/Admin/SearchConfigConfigureForm.php:895
+#: src/Form/Admin/SearchConfigConfigureForm.php:923
+#: src/Form/Admin/SearchConfigConfigureForm.php:940
+#: src/Form/Admin/SearchConfigConfigureForm.php:957
+#: src/Form/Admin/SearchConfigConfigureForm.php:974
+#: src/Form/Admin/SearchConfigConfigureForm.php:991
+#: src/Form/Admin/SearchConfigConfigureForm.php:1008
+#: src/Form/Admin/SearchConfigConfigureForm.php:1025
+#: src/Form/Admin/SearchConfigConfigureForm.php:1344
+#: src/Form/Admin/SearchConfigConfigureForm.php:1375
+msgid "Both"
+msgstr "Molemmat"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:841
+msgid "Query filters display"
+msgstr "Kyselysuodattimien näyttö"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:846
+#: src/Form/Admin/SearchConfigConfigureForm.php:865
+msgid "Simple text"
+msgstr "Yksinkertainen teksti"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:847
+msgid "Append a cross to remove the filter"
+msgstr "Lisää rasti suodattimen poistamista varten"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:848
+msgid "Whole label removes the filter"
+msgstr "Koko selite poistaa suodattimen"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:860
+msgid "Active facets display"
+msgstr "Aktiivisten fasettien näyttö"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:866
+msgid "Append a cross to remove the facet"
+msgstr "Lisää rasti fasetin poistamista varten"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:867
+msgid "Whole label removes the facet"
+msgstr "Koko selite poistaa fasetin"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:879
+msgid "Display the field label in active filters"
+msgstr "Näytä kentän selite aktiivisissa suodattimissa"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:890
+msgid "List of active facets"
+msgstr "Aktiivisten fasettien luettelo"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:907
+msgid "Display the field label in active facets"
+msgstr "Näytä kentän selite aktiivisissa faseteissa"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:918
+msgid "Total results"
+msgstr "Tuloksia yhteensä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:935
+msgid "Search form simple"
+msgstr "Yksinkertainen hakulomake"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:952
+msgid "Search form quick"
+msgstr "Pikahakulomake"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:969
+msgid "Paginator"
+msgstr "Sivutus"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:986
+msgid "Pagination per page"
+msgstr "Sivutus sivua kohden"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1020
+msgid "Grid / list"
+msgstr "Ruudukko / luettelo"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1037
+msgid "Grid / list default mode"
+msgstr "Ruudukon / luettelon oletustila"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1039
+msgid "Auto (previous user choice)"
+msgstr "Automaattinen (käyttäjän edellinen valinta)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1041
+msgid "List"
+msgstr "Luettelo"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1042
+msgid "Only grid"
+msgstr "Vain ruudukko"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1043
+msgid "Only list"
+msgstr "Vain luettelo"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1055
+msgid "Display map (module Mapping)"
+msgstr "Näytä kartta (Mapping-lisäosa)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1056
+msgid "Add a map view to display search results on a map. Requires the Mapping module to be installed and active."
+msgstr "Lisää karttanäkymä hakutulosten näyttämiseksi kartalla. Mapping-lisäosan on oltava asennettu ja käytössä."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1066
+msgid "Resource thumbnail"
+msgstr "Resurssin pikkukuva"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1068
+msgid "Default resource thumbnail"
+msgstr "Resurssin oletuspikkukuva"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1082
+msgid "Thumbnail type"
+msgstr "Pikkukuvan tyyppi"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1094
+msgid "Allow html in result values"
+msgstr "Salli HTML tulosarvoissa"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1104
+#: src/Form/SearchingFormFieldset.php:51
+msgid "Properties to display for each result"
+msgstr "Kunkin tuloksen yhteydessä näytettävät ominaisuudet"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1105
+#: src/Form/SearchingFormFieldset.php:52
+msgid "List of property terms to display below each result, one by line."
+msgstr "Luettelo kunkin tuloksen alla näytettävistä ominaisuustermeistä, yksi riville."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1121
+msgid "Block of facets"
+msgstr "Fasettilohko"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1124
+msgid "Before results"
+msgstr "Ennen tuloksia"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1125
+msgid "After results"
+msgstr "Tulosten jälkeen"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1138
+msgid "Pagination per page (use site settings by default)"
+msgstr "Sivutus sivua kohden (käytä oletuksena sivustoasetuksia)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1156
+msgid "Labels for results per page"
+msgstr "Tulosten sivukohtaisen määrän selitteet"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1177
+msgid "Sort label"
+msgstr "Lajittelun selite"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1189
+msgid "List of sort field that will be displayed in the results."
+msgstr "Luettelo tuloksissa näytettävistä lajittelukentistä."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1220
+msgid "Add a sort option"
+msgstr "Lisää lajitteluvaihtoehto"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1246
+msgid "Label above the list of facets"
+msgstr "Fasettiluettelon yläpuolinen selite"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1258
+msgid "Label \"No facets\""
+msgstr "Selite \"Ei fasetteja\""
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1270
+msgid "Facet mode"
+msgstr "Fasettitila"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1272
+msgid "Send request with a button"
+msgstr "Lähetä pyyntö painikkeella"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1273
+msgid "Send request directly (use checkbox and js)"
+msgstr "Lähetä pyyntö suoraan (käytä valintaruutua ja JavaScriptiä)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1274
+msgid "Send request directly (use a link looking like a checkbox)"
+msgstr "Lähetä pyyntö suoraan (käytä valintaruudulta näyttävää linkkiä)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1287
+msgid "List of facets"
+msgstr "Fasettiluettelo"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1288
+msgid "With the internal search engine, the option \"all facets\" may be slow when there are facets and filters for item sets or sites."
+msgstr "Sisäistä hakukonetta käytettäessä vaihtoehto \"kaikki fasetit\" voi olla hidas, jos kohdejoukoille tai sivustoille on fasetteja ja suodattimia."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1290
+msgid "Available facets only"
+msgstr "Vain käytettävissä olevat fasetit"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1291
+msgid "All facets, even with 0 results (see info)"
+msgstr "Kaikki fasetit, myös jos tuloksia on 0 (katso lisätiedot)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1304
+msgid "Display the list of active facets"
+msgstr "Näytä aktiivisten fasettien luettelo"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1316
+msgid "Display the field label in active facets (sidebar)"
+msgstr "Näytä kentän selite aktiivisissa faseteissa (sivupalkki)"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1328
+msgid "Label \"Active facets\""
+msgstr "Selite \"Aktiiviset fasetit\""
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1339
+msgid "Position of the button \"Apply facets\""
+msgstr "Käytä fasetteja -painikkeen sijainti"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1342
+#: src/Form/Admin/SearchConfigConfigureForm.php:1373
+msgid "Above facets"
+msgstr "Fasettien yläpuolella"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1343
+#: src/Form/Admin/SearchConfigConfigureForm.php:1374
+msgid "Below facets"
+msgstr "Fasettien alapuolella"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1370
+msgid "Position of the button \"Reset facets\""
+msgstr "Nollaa fasetit -painikkeen sijainti"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1401
+msgid "Global \"Expand all / Collapse all\" toggle above facets"
+msgstr "Yleinen \"Laajenna kaikki / Supista kaikki\" -kytkin fasettien yläpuolella"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1404
+msgid "Display toggle, expand all by default"
+msgstr "Näytä kytkin, laajenna kaikki oletuksena"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1405
+msgid "Display toggle, collapse all by default"
+msgstr "Näytä kytkin, supista kaikki oletuksena"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1418
+msgid "Display the input field to refine search"
+msgstr "Näytä hakua tarkentava syötekenttä"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1430
+msgid "Label for refine"
+msgstr "Tarkennuksen selite"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1444
+msgid "List of facets that will be displayed in the search page, formatted as ini. The section is a unique name. Keys are: field, label, type, order, limit, state, more, languages, data_types, main_types, values, display_count, and specific options, like thesaurus, min and max."
+msgstr "Luettelo hakusivulla näytettävistä faseteista ini-muodossa. Osio on yksilöllinen nimi. Avaimet ovat field, label, type, order, limit, state, more, languages, data_types, main_types, values, display_count sekä erityisasetukset, kuten thesaurus, min ja max."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1475
+msgid "Add a facet"
+msgstr "Lisää fasetti"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1566
+#, php-format
+msgid "Interval end field is only available for types %s."
+msgstr "Välin loppukenttä on käytettävissä vain tyypeille %s."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1575
+msgid "Interval end field requires a start field (\"Field\")."
+msgstr "Välin loppukenttä edellyttää alkukenttää (\"Kenttä\")."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1588
+#, php-format
+msgid "Piecewise scale is only available for types %s."
+msgstr "Paloittainen asteikko on käytettävissä vain tyypeille %s."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1600
+#, php-format
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1613
+msgid "At least 2 breakpoints are required."
+msgstr "Vähintään 2 taitepistettä vaaditaan."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1626
+msgid "Positions must be numeric."
+msgstr "Sijaintien on oltava numeerisia."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1630
+msgid "Positions must be between 0 and 100."
+msgstr "Sijaintien on oltava välillä 0–100."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1634
+msgid "Only one \"min\" placeholder is allowed."
+msgstr "Vain yksi \"min\"-paikkamerkki sallitaan."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1640
+msgid "Only one \"max\" placeholder is allowed."
+msgstr "Vain yksi \"max\"-paikkamerkki sallitaan."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1648
+msgid "Keys must be numeric or one of \"min\" / \"max\"."
+msgstr "Avainten on oltava numeerisia tai \"min\" / \"max\"."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1652
+msgid "\"min\" placeholder must have position 0."
+msgstr "\"min\"-paikkamerkin sijainnin on oltava 0."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1655
+msgid "\"max\" placeholder must have position 100."
+msgstr "\"max\"-paikkamerkin sijainnin on oltava 100."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1662
+msgid "First position must be 0 (or use \"min\" placeholder)."
+msgstr "Ensimmäisen sijainnin on oltava 0 (tai käytä \"min\"-paikkamerkkiä)."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1667
+msgid "Last position must be 100 (or use \"max\" placeholder)."
+msgstr "Viimeisen sijainnin on oltava 100 (tai käytä \"max\"-paikkamerkkiä)."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1675
+msgid "Values must be strictly increasing."
+msgstr "Arvojen on oltava aidosti kasvavia."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1678
+msgid "Positions must be strictly increasing."
+msgstr "Sijaintien on oltava aidosti kasvavia."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1684
+msgid "A numeric breakpoint cannot share position 0 with \"min\"."
+msgstr "Numeerinen taitepiste ei voi jakaa sijaintia 0 \"min\"-arvon kanssa."
+
+#: src/Form/Admin/SearchConfigConfigureForm.php:1687
+msgid "A numeric breakpoint cannot share position 100 with \"max\"."
+msgstr "Numeerinen taitepiste ei voi jakaa sijaintia 100 \"max\"-arvon kanssa."
+
+#: src/Form/Admin/SearchEngineConfigureForm.php:58
+msgid "Resources indexed and searchable"
+msgstr "Indeksoidut ja haettavissa olevat resurssit"
+
+#: src/Form/Admin/SearchEngineConfigureForm.php:94
+msgid "Indexing enabled"
+msgstr "Indeksointi käytössä"
+
+#: src/Form/Admin/SearchEngineConfigureForm.php:119
+msgid "Resources (mixed)"
+msgstr "Resurssit (sekoitettu)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:29
+msgid "Name (alphanumeric)"
+msgstr "Nimi (aakkosnumeerinen)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:44
+msgid "Advanced filter"
+msgstr "Tarkennettu suodatin"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:60
+msgid "For Range/RangeDouble filters on uncertain dates: when set, \"Field\" is used as the interval start and this field as the interval end. Search matches resources whose [start, end] overlaps the queried [from, to]."
+msgstr "Range-/RangeDouble-suodattimille, joissa päivämäärät ovat epävarmoja: kun tämä asetetaan, \"Kenttä\" toimii välin alkuna ja tämä kenttä välin loppuna. Haku löytää resurssit, joiden [alku, loppu] menee päällekkäin haetun välin [alkaen, asti] kanssa."
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:101
+msgid "One pair per line: indexed_value = displayed_label. Replaces the raw value in select/radio/checkbox options and in active filter chips. Mainly useful for boolean fields (e.g. 1 = Only with image / 0 = Without image) and small enumerations. Overrides the table source above for the listed codes."
+msgstr "Yksi pari riville: indexed_value = displayed_label. Korvaa alkuperäisen arvon valinta-, valintanappi- ja valintaruutuvaihtoehdoissa sekä aktiivisten suodattimien tunnisteissa. Hyödyllinen erityisesti totuusarvokentille (esim. 1 = Vain kuvan sisältävät / 0 = Ilman kuvaa) ja pienille luetteloille. Korvaa yllä olevan taulukkolähteen lueteltujen koodien osalta."
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:119
+msgid "The type of filter that will be displayed in the search form."
+msgstr "Hakulomakkeessa näytettävän suodattimen tyyppi."
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:121
+msgid ""
+"#\"></a><div class=\"field-description no-link\">\n"
+"- The types are html input types: Text (default), Advanced (list of advanced filters), Checkbox, Hidden, Number, Radio, Range, RangeDouble, Select, SelectFlat, SelectGroup, MultiCheckbox, MultiSelect, MultiSelectFlat, MultiSelectGroup, MultiText, and, for modules, Access, Thesaurus, and Tree (item sets tree).\n"
+"- Text: the default html input field may be improved with an autosuggester. Enable it with option \"autosuggest\" and value \"true\". An external url can be set via attribute \"'data-autosuggest-url'.\"\n"
+"- Checkbox: the keys \"unchecked_value\" and \"checked_value\" allow to define a specific value to be returned.\n"
+"- Hidden: the value can be passed with key \"value\". If the value is not a scalar, it is serialized as json.\n"
+"- Number: the keys \"min\", \"max\" and \"step\" can be set as attributes, else they will be extracted from data. Of course, data should be numbers.\n"
+"- Range and RangeDouble allows to display a slider with one or two values. Min and max are extracted from data if not set as attributes.\n"
+"- For Number, Range and RangeDouble, the option \"first_digits\" is enabled by default to extract the year from dates. Set \"first_digits = false\" to disable it. It is recommended to use an index with the year to avoid strange results when casting and sorting non-normalized data.\n"
+"- MultiSelectFlat and SelectFlat may be used to be sure that values are flatten.\n"
+"- MultiSelectGroup and SelectGroup may be used for some specific fields that group options by default (resource classes, resource templates), in which case the options labels are removed.\n"
+"- Tree can be used for item sets when module ItemSetsTree is enabled and data indexed recursively.\n"
+"- For the types MultiCheckbox, Radio, Select, and derivatives, the values can be passed with the option \"value_options\", else the ones of the field will be used.\n"
+"</div><a href=\"#"
+msgstr ""
+"#\"></a><div class=\"field-description no-link\">\n"
+"- Tyypit ovat HTML-syötetyyppejä: Text (oletus), Advanced (tarkennettujen suodattimien luettelo), Checkbox, Hidden, Number, Radio, Range, RangeDouble, Select, SelectFlat, SelectGroup, MultiCheckbox, MultiSelect, MultiSelectFlat, MultiSelectGroup, MultiText sekä lisäosille Access, Thesaurus ja Tree (kohdejoukkojen puu).\n"
+"- Text: HTML-oletussyötekenttää voidaan parantaa automaattisella ehdottimella. Ota se käyttöön asetuksella \"autosuggest\" ja arvolla \"true\". Ulkoinen URL-osoite voidaan asettaa attribuutilla \"'data-autosuggest-url'.\"\n"
+"- Checkbox: avaimilla \"unchecked_value\" ja \"checked_value\" voidaan määrittää palautettava erityisarvo.\n"
+"- Hidden: arvo voidaan välittää avaimella \"value\". Jos arvo ei ole skalaari, se sarjallistetaan JSON-muotoon.\n"
+"- Number: avaimet \"min\", \"max\" ja \"step\" voidaan asettaa attribuutteina, muussa tapauksessa ne poimitaan tiedoista. Tietojen tulee luonnollisesti olla numeroita.\n"
+"- Range ja RangeDouble mahdollistavat yhden tai kahden arvon liukusäätimen näyttämisen. Minimi- ja maksimiarvot poimitaan tiedoista, jos niitä ei ole asetettu attribuutteina.\n"
+"- Tyypeille Number, Range ja RangeDouble asetus \"first_digits\" on oletusarvoisesti käytössä vuosien poimimiseksi päivämääristä. Poista se käytöstä asettamalla \"first_digits = false\". On suositeltavaa käyttää vuoden sisältävää indeksiä, jotta muuntaminen ja normalisoimattomien tietojen lajittelu eivät tuota outoja tuloksia.\n"
+"- MultiSelectFlat- ja SelectFlat-tyyppejä voidaan käyttää varmistamaan, että arvot litistetään.\n"
+"- MultiSelectGroup- ja SelectGroup-tyyppejä voidaan käyttää tietyille kentille, jotka ryhmittelevät vaihtoehdot oletuksena (resurssiluokat, resurssimallit), jolloin vaihtoehtojen selitteet poistetaan.\n"
+"- Tree-tyyppiä voidaan käyttää kohdejoukoille, kun ItemSetsTree-lisäosa on käytössä ja tiedot on indeksoitu rekursiivisesti.\n"
+"- Tyypeille MultiCheckbox, Radio, Select ja niiden johdannaisille arvot voidaan välittää asetuksella \"value_options\"; muussa tapauksessa käytetään kentän arvoja.\n"
+"</div><a href=\"#"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:139
+msgid "Advanced filter (configured below)"
+msgstr "Tarkennettu suodatin (määritetään alla)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:140
+msgid "Checkbox"
+msgstr "Valintaruutu"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:141
+msgid "Checkbox: has a value / has no value"
+msgstr "Valintaruutu: sisältää arvon / ei sisällä arvoa"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:143
+msgid "Multi checkbox"
+msgstr "Monivalintaruudut"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:144
+msgid "Hidden"
+msgstr "Piilotettu"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:145
+msgid "Number"
+msgstr "Numero"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:147
+msgid "Radio"
+msgstr "Valintanappi"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:148
+msgid "Range"
+msgstr "Alue"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:152
+msgid "Select (flat)"
+msgstr "Valintaluettelo (litteä)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:153
+msgid "Select (group)"
+msgstr "Valintaluettelo (ryhmitelty)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:154
+msgid "Select (multiple choices)"
+msgstr "Valintaluettelo (useita valintoja)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:155
+msgid "Select (multiple choices, flat)"
+msgstr "Valintaluettelo (useita valintoja, litteä)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:156
+msgid "Select (multiple choices, group)"
+msgstr "Valintaluettelo (useita valintoja, ryhmitelty)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:157
+msgid "Text (multiple, with a separator)"
+msgstr "Teksti (useita, erotinmerkillä)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:158
+msgid "Specific (set as option)"
+msgstr "Erityinen (asetetaan asetuksena)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:162
+#: config/module.config.php:707
+msgid "Access"
+msgstr "Käyttöoikeus"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:174
+msgid "Set filter type…"
+msgstr "Aseta suodattimen tyyppi…"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:198
+msgid "Limit filters to specific languages (internal querier)"
+msgstr "Rajoita suodattimet tiettyihin kieliin (sisäinen kyselysovitin)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:236
+msgid "Maximum number of filters"
+msgstr "Suodattimien enimmäismäärä"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:253
+msgid "Slider scale (RangeDouble only)"
+msgstr "Liukusäätimen asteikko (vain RangeDouble)"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:302
+msgid ""
+"List of specific options, in ini format, for example:\n"
+"`empty_option = \"\"`,\n"
+"`checked_value = \"yes\"`,\n"
+"`value_label = \"Has an image\"`,\n"
+"`autosuggest = true`,\n"
+"`value_options.first = \"First\"`,\n"
+"`first_digits = false`.\n"
+"Omeka and Laminas options are accepted.\n"
+"Note: \"min\", \"max\", \"step\" should be set in \"Html attributes\"."
+msgstr ""
+"Luettelo erityisasetuksista ini-muodossa, esimerkiksi:\n"
+"`empty_option = \"\"`,\n"
+"`checked_value = \"yes\"`,\n"
+"`value_label = \"Sisältää kuvan\"`,\n"
+"`autosuggest = true`,\n"
+"`value_options.first = \"Ensimmäinen\"`,\n"
+"`first_digits = false`.\n"
+"Omekan ja Laminasin asetukset hyväksytään.\n"
+"Huomautus: arvot \"min\", \"max\" ja \"step\" tulee asettaa kohdassa \"Html attributes\"."
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:326
+msgid "Attributes to add to the input field, for example `class = \"my-specific-class\"`, or `min = 1454` for Number/Range/RangeDouble, or max, step, placeholder, data, etc."
+msgstr "Syötekenttään lisättävät attribuutit, esimerkiksi `class = \"my-specific-class\"` tai `min = 1454` tyypeille Number/Range/RangeDouble, tai max, step, placeholder, data jne."
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:369
+msgid "Move this filter up"
+msgstr "Siirrä tätä suodatinta ylöspäin"
+
+#: src/Form/Admin/SearchConfigFilterFieldset.php:387
+msgid "Move this filter down"
+msgstr "Siirrä tätä suodatinta alaspäin"
+
+#: src/Form/Admin/SearchEngineForm.php:60
+msgid "Select an engine adapter below…"
+msgstr "Valitse hakukonesovitin alta…"
+
+#: src/Form/View/Helper/FormRangeDouble.php:27
+#: src/Form/View/Helper/FormMultiText.php:22
+#, php-format
+msgid "Method %1$s requires that the element is of type %2$s"
+msgstr "Menetelmä %1$s edellyttää, että elementin tyyppi on %2$s"
+
+#: src/Form/View/Helper/FormRangeDouble.php:43
+#, php-format
+msgid "Method %s requires that the value be an associative array"
+msgstr "Menetelmä %s edellyttää, että arvo on assosiatiivinen taulukko"
+
+#: src/Form/TraitCommonSettings.php:23
+msgid "Fields for standard advanced search form"
+msgstr "Tavallisen tarkennetun haun lomakkeen kentät"
+
+#: src/Form/TraitCommonSettings.php:24
+msgid "The check box marked with a \"*\" are improvements of the standard search fields. They should be replaced by equivalent arguments of the module Advanced Search to avoid side effects."
+msgstr "Tähdellä \"*\" merkityt valintaruudut ovat tavallisten hakukenttien parannuksia. Ne tulisi korvata Advanced Search -lisäosan vastaavilla parametreilla sivuvaikutusten välttämiseksi."
+
+#: src/Form/TraitCommonSettings.php:37
+msgid "Query types for filters"
+msgstr "Suodattimien kyselytyypit"
+
+#: src/Form/TraitCommonSettings.php:50
+msgid "Properties with autocompletion on filter values (whitelist)"
+msgstr "Ominaisuudet, joiden suodatinarvoissa käytetään automaattista täydennystä (sallittujen luettelo)"
+
+#: src/Form/TraitCommonSettings.php:51
+msgid "Autocompletion requires module Reference."
+msgstr "Automaattinen täydennys edellyttää Reference-lisäosan."
+
+#: src/Form/TraitCommonSettings.php:54
+msgid "All properties"
+msgstr "Kaikki ominaisuudet"
+
+#: src/Form/TraitCommonSettings.php:61 src/Form/TraitCommonSettings.php:76
+msgid "Select properties…"
+msgstr "Valitse ominaisuudet…"
+
+#: src/Form/TraitCommonSettings.php:69
+msgid "Properties without autocompletion on filter values (blacklist)"
+msgstr "Ominaisuudet, joiden suodatinarvoissa ei käytetä automaattista täydennystä (estoluettelo)"
+
+#: src/Form/TraitCommonSettings.php:84
+msgid "Add joiner \"not\" to filters and simplify query types"
+msgstr "Lisää \"not\"-yhdistin suodattimiin ja yksinkertaista kyselytyyppejä"
+
+#: src/Form/TraitCommonSettings.php:85
+msgid "When enabled, negative query types (does not contain, is not…) are removed and replaced by the \"not\" joiner."
+msgstr "Kun tämä on käytössä, kielteiset kyselytyypit (ei sisällä, ei ole…) poistetaan ja korvataan \"not\"-yhdistimellä."
+
+#: src/Form/SearchingFormFieldset.php:23
+msgid "Search config page"
+msgstr "Hakumäärityssivu"
+
+#: src/Form/SearchingFormFieldset.php:25
+msgid "Search config of the site"
+msgstr "Sivuston hakumääritys"
+
+#: src/Form/SearchingFormFieldset.php:33
+msgid "Select a search engine…"
+msgstr "Valitse hakukone…"
+
+#: src/Form/SearchingFormFieldset.php:40
+msgid "Display results"
+msgstr "Näytä tulokset"
+
+#: src/Form/SearchingFormFieldset.php:41
+msgid "If not set, display only the search form."
+msgstr "Jos arvoa ei ole asetettu, näytä vain hakulomake."
+
+#: src/Form/SearchingFormFieldset.php:68
+msgid "Auto-scroll to block"
+msgstr "Vieritä automaattisesti lohkoon"
+
+#: src/Form/SearchingFormFieldset.php:69
+msgid "When enabled, the page will scroll to this block after form submission. Useful when the block is not at the top of the page."
+msgstr "Kun tämä on käytössä, sivu vieritetään tähän lohkoon lomakkeen lähettämisen jälkeen. Hyödyllinen, kun lohko ei ole sivun yläosassa."
+
+#: src/Form/SearchingFormFieldset.php:80
+msgid "Display resources using this search query. Important: use the format of the query of the engine (standard api request or solr)."
+msgstr "Näytä resurssit tällä hakukyselyllä. Tärkeää: käytä hakukoneen kyselymuotoa (tavallinen API-pyyntö tai Solr)."
+
+#: src/Form/SearchingFormFieldset.php:90
+msgid "Hidden filter query"
+msgstr "Piilotettu suodatinkysely"
+
+#: src/Form/SearchingFormFieldset.php:91
+msgid "Limit the search to a specific subset of the resources. This query is merged with the default block query and with the user one."
+msgstr "Rajoita haku tiettyyn resurssien osajoukkoon. Tämä kysely yhdistetään lohkon oletuskyselyyn ja käyttäjän kyselyyn."
+
+#: src/Form/SearchingFormFieldset.php:101
+msgid "Link to display"
+msgstr "Näytettävä linkki"
+
+#: src/Form/SearchingFormFieldset.php:102
+msgid "Formatted as \"/url/full/path Label of the link\"."
+msgstr "Muodossa \"/url/koko/polku Linkin selite\"."
+
+#: src/Form/MainSearchForm.php:421
+msgid "Search full text"
+msgstr "Hae kokotekstistä"
+
+#: src/Form/MainSearchForm.php:804
+msgid "YYYY"
+msgstr "YYYY"
+
+#: src/Form/MainSearchForm.php:954 src/Form/MainSearchForm.php:1169
+msgid "Select collections…"
+msgstr "Valitse kokoelmat…"
+
+#: src/Form/MainSearchForm.php:1052
+msgid "Select owners…"
+msgstr "Valitse omistajat…"
+
+#: src/Form/MainSearchForm.php:1211
+msgid "Select access…"
+msgstr "Valitse käyttöoikeudet…"
+
+#: src/Form/MainSearchForm.php:1319
+msgid "Is private"
+msgstr "On yksityinen"
+
+#: src/Api/Adapter/SearchConfigAdapter.php:125
+msgid "A query for search config uses the argument path, that was replaced by \"slug\". You should update your query. An exception will be thrown in a future version."
+msgstr "Hakumäärityksen kysely käyttää parametria path, joka korvattiin parametrilla \"slug\". Päivitä kyselysi. Tulevassa versiossa tästä aiheutuu poikkeus."
+
+#: src/Api/Adapter/SearchConfigAdapter.php:176
+msgid "The slug \"{search_slug}\" is already taken."
+msgstr "Polkutunnus \"{search_slug}\" on jo käytössä."
+
+#: src/Api/Representation/SearchSuggesterRepresentation.php:191
+#: src/Api/Representation/SearchConfigRepresentation.php:590
+msgid ""
+"Query error: {message}\n"
+"Query:{query}"
+msgstr ""
+"Kyselyvirhe: {message}\n"
+"Kysely:{query}"
+
+#: src/Api/Representation/SearchConfigRepresentation.php:227
+#: src/Api/Representation/SearchConfigRepresentation.php:236
+#: src/Api/Representation/SearchConfigRepresentation.php:252
+#: src/Api/Representation/SearchConfigRepresentation.php:261
+#: src/Api/Representation/SearchConfigRepresentation.php:275
+msgid "The search config setting \"{old}\" was renamed \"{new}\". You should update your theme."
+msgstr "Hakumäärityksen asetus \"{old}\" nimettiin uudelleen muotoon \"{new}\". Päivitä teemasi."
+
+#: src/Api/Representation/SearchConfigRepresentation.php:480
+msgid "The search page \"{search_page}\" has no suggester."
+msgstr "Hakusivulla \"{search_page}\" ei ole hakuehdotinta."
+
+#: src/Api/Representation/SearchConfigRepresentation.php:493
+msgid "The search page \"{search_page}\" has no more suggester."
+msgstr "Hakusivulla \"{search_page}\" ei ole enää hakuehdotinta."
+
+#: src/Api/Representation/SearchConfigRepresentation.php:510
+msgid "The search page \"{search_page}\" has no search engine."
+msgstr "Hakusivulla \"{search_page}\" ei ole hakukonetta."
+
+#: src/Controller/Admin/SearchSuggesterController.php:44
+msgid "Search suggester \"{name}\" created."
+msgstr "Hakuehdotin \"{name}\" luotiin."
+
+#: src/Controller/Admin/SearchSuggesterController.php:61
+msgid "The search adapter for engine \"{name}\" is not available."
+msgstr "Hakukoneen \"{name}\" hakusovitin ei ole käytettävissä."
+
+#: src/Controller/Admin/SearchSuggesterController.php:96
+msgid "Suggester \"{name}\" successfully configured."
+msgstr "Hakuehdottimen \"{name}\" määritys onnistui."
+
+#: src/Controller/Admin/SearchSuggesterController.php:101
+msgid "Don’t forget to run the indexation of the suggester."
+msgstr "Muista suorittaa hakuehdottimen indeksointi."
+
+#: src/Controller/Admin/SearchSuggesterController.php:157
+msgid "Indexing suggestions of suggester \"{name}\" started in job {link_job}#{job_id}{link_end} ({link_log}logs{link_end})."
+msgstr "Hakuehdottimen \"{name}\" ehdotusten indeksointi käynnistettiin työssä {link_job}#{job_id}{link_end} ({link_log}lokit{link_end})."
+
+#: src/Controller/Admin/SearchSuggesterController.php:208
+msgid "Search suggester \"{name}\" successfully deleted"
+msgstr "Hakuehdotin \"{name}\" poistettiin onnistuneesti"
+
+#: src/Controller/Admin/SearchSuggesterController.php:213
+msgid "Search suggester \"{name}\" could not be deleted"
+msgstr "Hakuehdotinta \"{name}\" ei voitu poistaa"
+
+#: src/Controller/Admin/SearchSuggesterController.php:238
+#: src/Controller/Admin/SearchSuggesterController.php:249
+msgid "The name should be unique."
+msgstr "Nimen tulee olla yksilöllinen."
+
+#: src/Controller/Admin/SearchSuggesterController.php:264
+#: src/Controller/Admin/SearchEngineController.php:73
+#: src/Controller/Admin/SearchEngineController.php:136
+#: src/Controller/Admin/SearchConfigController.php:410
+msgid "There was an error during validation"
+msgstr "Tarkistuksen aikana tapahtui virhe"
+
+#: src/Controller/Admin/SearchEngineController.php:79
+msgid "Search index \"{name}\" created."
+msgstr "Hakuindeksi \"{name}\" luotiin."
+
+#: src/Controller/Admin/SearchEngineController.php:100
+msgid "The engine adapter \"{name}\" is not available."
+msgstr "Hakukonesovitin \"{name}\" ei ole käytettävissä."
+
+#: src/Controller/Admin/SearchEngineController.php:120
+msgid "Engine adapter settings"
+msgstr "Hakukonesovittimen asetukset"
+
+#: src/Controller/Admin/SearchEngineController.php:149
+msgid "Search index \"{name}\" successfully configured."
+msgstr "Hakuindeksin \"{name}\" määritys onnistui."
+
+#: src/Controller/Admin/SearchEngineController.php:154
+msgid "Don’t forget to run the indexation of the search engine."
+msgstr "Muista suorittaa hakukoneen indeksointi."
+
+#: src/Controller/Admin/SearchEngineController.php:219
+msgid "The search engine \"{name}\" has nothing to index."
+msgstr "Hakukoneella \"{name}\" ei ole mitään indeksoitavaa."
+
+#: src/Controller/Admin/SearchEngineController.php:245
+msgid "Indexing of \"{name}\" started in job {link_job}#{job_id}{link_end} ({link_log}logs{link_end})."
+msgstr "Kohteen \"{name}\" indeksointi käynnistettiin työssä {link_job}#{job_id}{link_end} ({link_log}lokit{link_end})."
+
+#: src/Controller/Admin/SearchEngineController.php:288
+msgid "Search index \"{name}\" successfully deleted"
+msgstr "Hakuindeksi \"{name}\" poistettiin onnistuneesti"
+
+#: src/Controller/Admin/SearchEngineController.php:293
+msgid "Search index \"{name}\" could not be deleted"
+msgstr "Hakuindeksiä \"{name}\" ei voitu poistaa"
+
+#: src/Controller/Admin/SearchConfigController.php:82
+msgid "Search page {name} created."
+msgstr "Hakusivu {name} luotiin."
+
+#: src/Controller/Admin/SearchConfigController.php:93
+msgid "You can enable this page in your site settings or in admin settings."
+msgstr "Voit ottaa tämän sivun käyttöön sivustoasetuksissa tai ylläpidon asetuksissa."
+
+#: src/Controller/Admin/SearchConfigController.php:98
+msgid "The api adapter should be selected in the main settings."
+msgstr "API-sovitin tulee valita pääasetuksissa."
+
+#: src/Controller/Admin/SearchConfigController.php:122
+msgid "The engine adapter \"{label}\" is unavailable."
+msgstr "Hakukonesovitin \"{label}\" ei ole käytettävissä."
+
+#: src/Controller/Admin/SearchConfigController.php:132
+msgid "This engine adapter \"{label}\" has no config form."
+msgstr "Tällä hakukonesovittimella \"{label}\" ei ole määrityslomaketta."
+
+#: src/Controller/Admin/SearchConfigController.php:185
+msgid "The mode for facets is \"Button\", but the button \"Apply facets\" is hidden, so it should be added in the theme."
+msgstr "Fasettien tila on \"Button\", mutta \"Käytä fasetteja\" -painike on piilotettu, joten se tulee lisätä teemaan."
+
+#: src/Controller/Admin/SearchConfigController.php:214
+msgid "Search page {name} saved."
+msgstr "Hakusivu {name} tallennettiin."
+
+#: src/Controller/Admin/SearchConfigController.php:231
+msgid "The search engine type changed: filter, sort and facet field names use different naming conventions between engines (for example \"dcterms:subject\" versus \"dcterms_subject_ss\"). They are converted automatically when querying, but please review the configuration."
+msgstr "Hakukoneen tyyppi muuttui: suodatin-, lajittelu- ja fasettikenttien nimeämiskäytännöt eroavat hakukoneiden välillä (esimerkiksi \"dcterms:subject\" ja \"dcterms_subject_ss\"). Ne muunnetaan automaattisesti kyselyä tehtäessä, mutta tarkista määritykset."
+
+#: src/Controller/Admin/SearchConfigController.php:242
+msgid "If new fields were added, run {link}Sync maps{link_end} on the Solr core page, then reindex."
+msgstr "Jos uusia kenttiä lisättiin, suorita Solr-ytimen sivulla {link}Synkronoi kohdistukset{link_end} ja indeksoi sitten uudelleen."
+
+#: src/Controller/Admin/SearchConfigController.php:286
+msgid "Search page \"{name}\" successfully deleted"
+msgstr "Hakusivu \"{name}\" poistettiin onnistuneesti"
+
+#: src/Controller/Admin/SearchConfigController.php:291
+msgid "Search page \"{name}\" could not be deleted"
+msgstr "Hakusivua \"{name}\" ei voitu poistaa"
+
+#: src/Controller/Admin/SearchConfigController.php:333
+msgid "Search page \"{name}\" successfully copied as \"{new_name}\"."
+msgstr "Hakusivu \"{name}\" kopioitiin onnistuneesti nimellä \"{new_name}\"."
+
+#: src/Controller/Admin/SearchConfigController.php:382
+#: src/Controller/Admin/SearchConfigController.php:391
+msgid "The slug should be unique."
+msgstr "Polkutunnuksen tulee olla yksilöllinen."
+
+#: src/Controller/Admin/SearchConfigController.php:397
+msgid "The slug should be relative to the root of the site, like \"search\"."
+msgstr "Polkutunnuksen tulee olla suhteellinen sivuston juureen nähden, esimerkiksi \"search\"."
+
+#: src/Controller/Admin/SearchConfigController.php:489
+msgid "The page has been set by default in admin board."
+msgstr "Sivu asetettiin oletukseksi ylläpitopaneelissa."
+
+#: src/Controller/Admin/SearchConfigController.php:492
+msgid "The page has been unset in admin board."
+msgstr "Sivu poistettiin oletuskäytöstä ylläpitopaneelissa."
+
+#: src/Controller/Admin/SearchConfigController.php:544
+msgid "This search config is the default one in sites: {site_slugs}."
+msgstr "Tämä hakumääritys on oletuksena sivustoilla: {site_slugs}."
+
+#: src/Controller/Admin/SearchConfigController.php:549
+msgid "This search config is not used as default in any site."
+msgstr "Tätä hakumääritystä ei käytetä oletuksena millään sivustolla."
+
+#: src/Controller/Admin/SearchConfigController.php:555
+msgid "This search config is available in sites: {site_slugs}."
+msgstr "Tämä hakumääritys on käytettävissä sivustoilla: {site_slugs}."
+
+#: src/Controller/Admin/SearchConfigController.php:560
+msgid "This search config is not available in any site."
+msgstr "Tämä hakumääritys ei ole käytettävissä millään sivustolla."
+
+#: src/Controller/Admin/SearchConfigController.php:840
+msgid "Note that you didn’t set an empty language for some facets, so all values without language will be skipped in the facet."
+msgstr "Huomaa, että et määrittänyt joillekin faseteille tyhjää kieltä, joten kaikki kielittömät arvot ohitetaan fasetissa."
+
+#: src/Controller/Admin/SearchConfigController.php:883
+msgid "The indexes of the filters are not present in the search engine."
+msgstr "Suodattimien indeksejä ei ole hakukoneessa."
+
+#: src/Controller/Admin/SearchConfigController.php:888
+msgid "Some indexes of the filters are not present in the search engine: {list}"
+msgstr "Joitakin suodattimien indeksejä ei ole hakukoneessa: {list}"
+
+#: src/Controller/Admin/SearchConfigController.php:904
+msgid "The list of fields of the advanced filters is not configured."
+msgstr "Tarkennettujen suodattimien kenttäluetteloa ei ole määritetty."
+
+#: src/Controller/Admin/SearchConfigController.php:918
+msgid "Some indexes of the advanced filters are not present in the search engine: {list}"
+msgstr "Joitakin tarkennettujen suodattimien indeksejä ei ole hakukoneessa: {list}"
+
+#: src/Controller/SearchController.php:63
+msgid "The search engine {search_slug} is not available in site {site_slug}. Check site settings or search config."
+msgstr "Hakukone {search_slug} ei ole käytettävissä sivustolla {site_slug}. Tarkista sivustoasetukset tai hakumääritys."
+
+#: src/Controller/SearchController.php:68
+msgid "The search engine {search_slug} is not available for admin. Check main settings or search config."
+msgstr "Hakukone {search_slug} ei ole käytettävissä ylläpidossa. Tarkista pääasetukset tai hakumääritys."
+
+#: src/Site/Navigation/Link/SearchingPage.php:54
+msgid "Invalid navigation: browse link missing search page id"
+msgstr "Virheellinen navigointi: selauslinkistä puuttuu hakusivun tunnus"
+
+#: src/Site/ResourcePageBlockLayout/ResourceNav.php:23
+msgid "Resource navigation"
+msgstr "Resurssinavigointi"
+
+#: src/Site/BlockLayout/SearchingForm.php:23
+msgid "Search form (module Advanced Search)"
+msgstr "Hakulomake (Advanced Search -lisäosa)"
+
+#: src/Site/BlockLayout/SearchingForm.php:102
+msgid "No search config \"{value}\" specified for this block or not available for site {site_slug}."
+msgstr "Tälle lohkolle ei ole määritetty hakumääritystä \"{value}\", tai se ei ole käytettävissä sivustolla {site_slug}."
+
+#: src/Site/BlockLayout/SearchingForm.php:111
+msgid "The search config \"{search_slug}\" has no form associated."
+msgstr "Hakumääritykseen \"{search_slug}\" ei liity lomaketta."
+
+#: src/Stdlib/SearchResources.php:63
+msgid "is not"
+msgstr "ei ole"
+
+#: src/Stdlib/SearchResources.php:71
+msgid "is linked with resource with ID"
+msgstr "on linkitetty resurssiin, jonka tunnus on"
+
+#: src/Stdlib/SearchResources.php:72
+msgid "is not linked with resource with ID"
+msgstr "ei ole linkitetty resurssiin, jonka tunnus on"
+
+#: src/Querier/InternalQuerier.php:69 src/Querier/InternalQuerier.php:169
+msgid "An issue occurred."
+msgstr "Tapahtui ongelma."
+
+#: src/Querier/InternalQuerier.php:185
+msgid "An issue occurred for the suggester."
+msgstr "Hakuehdottimessa tapahtui ongelma."
+
+#: src/Querier/InternalQuerier.php:253 src/Querier/InternalQuerier.php:428
+msgid "An internal issue in database occurred."
+msgstr "Tietokannassa tapahtui sisäinen ongelma."
+
+#: src/Querier/InternalQuerier.php:420
+msgid "This mode is currently not supported with the internal search engine."
+msgstr "Sisäinen hakukone ei tällä hetkellä tue tätä tilaa."
+
+#: src/Querier/InternalQuerier.php:432
+msgid "An internal issue occurred."
+msgstr "Tapahtui sisäinen ongelma."
+
+#: src/Querier/InternalQuerier.php:700
+msgid "The query \"{query}\" uses {count} properties or filters, that is more than the {total} supported currently. The query should be simplified."
+msgstr "Kysely \"{query}\" käyttää {count} ominaisuutta tai suodatinta, mikä ylittää tällä hetkellä tuetun määrän {total}. Kyselyä tulee yksinkertaistaa."
+
+#: src/Querier/InternalQuerier.php:705
+msgid "A user tried a query with {count} arguments. The config or theme should be checked to forbid them earlier. Query: {query}"
+msgstr "Käyttäjä yritti kyselyä, jossa oli {count} parametria. Määritys tai teema tulee tarkistaa, jotta ne estetään aiemmin. Kysely: {query}"
+
+#: src/Querier/InternalQuerier.php:1638
+msgid "The field for the facet \"{name}\" is not set."
+msgstr "Fasetin \"{name}\" kenttää ei ole asetettu."
+
+#: config/module.config.php:168
+msgid "Advanced Search: Browse preview with resource navigation"
+msgstr "Tarkennettu haku: selausesikatselu resurssinavigoinnilla"
+
+#: config/module.config.php:398
+msgid "Automatic mapping of empty values"
+msgstr "Tyhjien arvojen automaattinen kohdistus"
+
+#: config/module.config.php:399
+msgid "Available"
+msgstr "Käytettävissä"
+
+#: config/module.config.php:400
+msgid "Enabled"
+msgstr "Käytössä"
+
+#: config/module.config.php:401
+msgid "Find"
+msgstr "Etsi"
+
+#: config/module.config.php:402
+msgid "Find resources…"
+msgstr "Etsi resursseja…"
+
+#: config/module.config.php:403
+msgid "Processing…"
+msgstr "Käsitellään…"
+
+#: config/module.config.php:404
+msgid "Try to map automatically the metadata and the properties that are not mapped yet with the fields of the index"
+msgstr "Yritä kohdistaa automaattisesti metatiedot ja ominaisuudet, joita ei ole vielä kohdistettu indeksin kenttiin"
+
+#: config/module.config.php:570
+msgid "Classes *"
+msgstr "Luokat *"
+
+#: config/module.config.php:581
+msgid "Templates *"
+msgstr "Mallit *"
+
+#: config/module.config.php:588
+msgid "Templates (specific option \"restricted\")"
+msgstr "Mallit (erityisasetus \"restricted\")"
+
+#: config/module.config.php:600
+msgid "Item sets *"
+msgstr "Kohdejoukot *"
+
+#: config/module.config.php:606
+msgid "default_site"
+msgstr "oletussivusto"
+
+#: config/module.config.php:612
+msgid "Site *"
+msgstr "Sivusto *"
+
+#: config/module.config.php:619
+msgid "Has media (select)"
+msgstr "Sisältää mediaa (valintaluettelo)"
+
+#: config/module.config.php:626
+msgid "Has media (radio)"
+msgstr "Sisältää mediaa (valintanappi)"
+
+#: config/module.config.php:636
+msgid "Media type (single)"
+msgstr "Mediatyyppi (yksi)"
+
+#: config/module.config.php:641
+msgid "Media types *"
+msgstr "Mediatyypit *"
+
+#: config/module.config.php:657
+msgid "Owner *"
+msgstr "Omistaja *"
+
+#: config/module.config.php:664
+msgid "Visibility (select)"
+msgstr "Näkyvyys (valintaluettelo)"
+
+#: config/module.config.php:670
+msgid "Visibility (radio)"
+msgstr "Näkyvyys (valintanappi)"
+
+#: config/module.config.php:674
+msgid "Id"
+msgstr "Tunnus"
+
+#: config/module.config.php:680
+msgid "Date time"
+msgstr "Päivämäärä ja aika"
+
+#: config/module.config.php:700
+msgid "Has a specific asset"
+msgstr "Sisältää tietyn tiedoston"
+
+#: config/module.config.php:716
+msgid "Extended date time format"
+msgstr "Laajennettu päivämäärä- ja aikamuoto"
+
+#: config/module.config.php:723
+msgid "Geography"
+msgstr "Maantiede"
+
+#: config/module.config.php:729
+msgid "Is dynamic item set"
+msgstr "On dynaaminen kohdejoukko"
+
+#: config/module.config.php:739
+msgid "Numeric"
+msgstr "Numeerinen"
+
+#: config/module.config.php:746
+msgid "OAI-PMH harvests"
+msgstr "OAI-PMH-haravoinnit"
+
+#: config/module.config.php:755
+msgid "Selections"
+msgstr "Valinnat"
+
+#: config/module.config.php:764
+msgid "🖒"
+msgstr "🖒"
+
+#: config/module.config.php:774
+msgid "Reindex search engines"
+msgstr "Indeksoi hakukoneet uudelleen"

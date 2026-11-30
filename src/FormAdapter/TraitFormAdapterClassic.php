@@ -721,7 +721,8 @@ trait TraitFormAdapterClassic
             $query->setIsPublic(false);
         }
 
-        if ($site) {
+        // A portal site may search in the resources of all sites.
+        if ($site && !$this->searchConfig->subSetting('request', 'all_sites')) {
             $query->setSiteId($site->id());
         }
 

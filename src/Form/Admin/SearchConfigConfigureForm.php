@@ -258,6 +258,18 @@ class SearchConfigConfigureForm extends Form implements EventManagerAwareInterfa
                     'id' => 'query_default_field',
                 ],
             ])
+            ->add([
+                'name' => 'all_sites',
+                'type' => Element\Checkbox::class,
+                'options' => [
+                    'label' => 'Search in the resources of all sites', // @translate
+                    'info' => 'In a site, the results are limited to its resources by default. A portal site may search in all of them.', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'all_sites',
+                    'data-common' => '1',
+                ],
+            ])
         ;
 
         // TODO Make option "q" a standard filter.

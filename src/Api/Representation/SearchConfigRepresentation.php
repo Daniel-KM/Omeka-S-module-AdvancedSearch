@@ -628,7 +628,7 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
             $query->setIsPublic(false);
         }
 
-        if ($site) {
+        if ($site && !$this->subSetting('request', 'all_sites')) {
             $query->setSiteId($site->id());
         }
 

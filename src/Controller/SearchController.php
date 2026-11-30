@@ -363,7 +363,7 @@ class SearchController extends AbstractActionController
 
         $query = new Query();
         $query->setIsPublic($isSiteRequest);
-        if ($site) {
+        if ($site && !$searchConfig->subSetting('request', 'all_sites')) {
             $query->setSiteId($site->id());
         }
         $aliases = $searchConfig->advancedFilterSettings()['fields'] ?? [];

@@ -20,8 +20,8 @@ class FormQueryDelegator extends FormQuery
     public function render(ElementInterface $element)
     {
         $view = $this->getView();
-        $view->headLink()->appendStylesheet($view->assetUrl('css/advanced-search-form.css', 'AdvancedSearch'));
-        $view->headScript()->appendFile($view->assetUrl('js/advanced-search-form.js', 'AdvancedSearch'));
+        $view->headLink()->appendStylesheet($view->assetUrl('css/advanced-search-form.css', 'AdvancedSearch', true));
+        $view->headScript()->appendFile($view->assetUrl('js/advanced-search-form.js', 'AdvancedSearch', true));
         return parent::render($element);
     }
 }

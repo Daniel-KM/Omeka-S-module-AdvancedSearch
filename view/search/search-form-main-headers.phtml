@@ -35,13 +35,13 @@ if (!$status->isAdminRequest()) {
 
 $headLink
     ->appendStylesheet($assetUrl('css/common-autocomplete.css', 'Common'))
-    ->appendStylesheet($assetUrl('css/search.css', 'AdvancedSearch'));
+    ->appendStylesheet($assetUrl('css/search.css', 'AdvancedSearch', true));
 
 // The filters are aligned on the grid of the fields, with the labels on the
 // left, in the admin board and in the default theme.
 if ($status->isAdminRequest() || $plugins->get('currentSite')()?->theme() === 'default') {
-    $headLink->appendStylesheet($assetUrl('css/search-grid.css', 'AdvancedSearch'));
+    $headLink->appendStylesheet($assetUrl('css/search-grid.css', 'AdvancedSearch', true));
 }
 
 $headScript
-    ->appendFile($assetUrl('js/search.js', 'AdvancedSearch'), 'text/javascript', ['defer' => 'defer']);
+    ->appendFile($assetUrl('js/search.js', 'AdvancedSearch', true), 'text/javascript', ['defer' => 'defer']);

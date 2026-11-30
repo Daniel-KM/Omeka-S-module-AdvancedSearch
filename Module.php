@@ -1165,7 +1165,7 @@ class Module extends AbstractModule
         }
 
         $headLink
-            ->appendStylesheet($assetUrl('css/advanced-search-form.css', 'AdvancedSearch'));
+            ->appendStylesheet($assetUrl('css/advanced-search-form.css', 'AdvancedSearch', true));
 
         // Load autocomplete JS/CSS when filter autosuggest is enabled.
         $settingHelper = $isSite ? 'siteSetting' : 'setting';
@@ -1177,7 +1177,7 @@ class Module extends AbstractModule
         }
 
         $headScript
-            ->appendFile($assetUrl('js/advanced-search-form.js', 'AdvancedSearch'), 'text/javascript', ['defer' => 'defer']);
+            ->appendFile($assetUrl('js/advanced-search-form.js', 'AdvancedSearch', true), 'text/javascript', ['defer' => 'defer']);
 
         // Adapted from application/view/common/advanced-search.phtml.
         /** @see application/view/common/advanced-search.phtml */
@@ -2203,7 +2203,7 @@ class Module extends AbstractModule
                 ->appendStylesheet($assetUrl('css/common-dialog.css', 'Common'));
             $plugins->get('headScript')
                 ->appendFile($assetUrl('js/common-dialog.js', 'Common'), 'text/javascript', ['defer' => 'defer'])
-                ->appendFile($assetUrl('js/advanced-search-dialog.js', 'AdvancedSearch'), 'text/javascript', ['defer' => 'defer']);
+                ->appendFile($assetUrl('js/advanced-search-dialog.js', 'AdvancedSearch', true), 'text/javascript', ['defer' => 'defer']);
         }
 
         if (!$searchConfig) {

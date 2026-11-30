@@ -80,7 +80,7 @@ class ResourceNav implements ResourcePageBlockLayoutInterface
         // module CleanUrl removes it for the main site, and the route requires
         // it.
         $endpoint = $view->basePath('s/' . rawurlencode($site->slug()) . '/resource-nav/' . $resource->id());
-        $view->headScript()->appendFile($view->assetUrl('js/browse-context.js', 'AdvancedSearch'));
+        $view->headScript()->appendFile($view->assetUrl('js/browse-context.js', 'AdvancedSearch', true));
         $escapeAttr = $plugins->get('escapeHtmlAttr');
         return sprintf(
             '<div class="resource-nav-browse-context" data-browse-context-endpoint="%1$s" data-browse-context-require="ids" data-site="%2$s" data-resource-name="items" data-resource-id="%3$s">%4$s</div>',

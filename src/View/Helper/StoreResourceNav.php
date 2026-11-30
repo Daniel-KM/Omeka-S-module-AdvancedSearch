@@ -108,7 +108,7 @@ class StoreResourceNav extends AbstractHelper
         // The context is kept by the browser, so no session is created for the
         // visitors and the bots.
         $view->headScript()
-            ->appendFile($view->assetUrl('js/browse-context.js', 'AdvancedSearch'))
+            ->appendFile($view->assetUrl('js/browse-context.js', 'AdvancedSearch', true))
             ->appendScript('window.OmekaBrowseContext && window.OmekaBrowseContext.write('
                 . json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)
                 . ');');

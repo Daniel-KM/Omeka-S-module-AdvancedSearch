@@ -135,6 +135,49 @@ foreach ($groups as $groupId => $group) {
 }
 ?>
 
+<?php
+// The selects of the fields of the facets and the filters list hundreds of
+// fields each, so the groups of options are output one time and filled on
+// demand (advanced-search-manager.js). Done after the validation of the form.
+$fieldOptionLists = [];
+$lightenFieldSelects = function ($element) use (&$lightenFieldSelects, &$fieldOptionLists): void {
+    if ($element instanceof \Laminas\Form\Element\Collection && $element->getTargetElement()) {
+        $lightenFieldSelects($element->getTargetElement());
+    }
+    if ($element instanceof \Laminas\Form\FieldsetInterface) {
+        foreach ($element as $child) {
+            $lightenFieldSelects($child);
+        }
+        return;
+    }
+    if (!$element instanceof \Laminas\Form\Element\Select
+        || !in_array($element->getName(), ['field', 'field_end'], true) && !preg_match('~\[(field|field_end)\]$~', (string) $element->getName())
+    ) {
+        return;
+    }
+    $options = $element->getValueOptions();
+    $groups = array_filter($options, 'is_array');
+    if (!$groups) {
+        return;
+    }
+    $key = md5(json_encode($groups));
+    $fieldOptionLists[$key] ??= $groups;
+    $value = (string) $element->getValue();
+    $kept = array_diff_key($options, $groups);
+    foreach ($groups as $group) {
+        if (isset($group['options'][$value])) {
+            $kept[$value] = $group['options'][$value];
+            break;
+        }
+    }
+    $element
+        ->setValueOptions($kept)
+        ->setAttribute('data-field-options', $key);
+};
+$lightenFieldSelects($form);
+?>
+<script type="application/json" id="advanced-search-field-options"><?= json_encode($fieldOptionLists, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+
 <?= $this->pageTitle(sprintf($translate('Search page "%1$s" (%2$s)'), $searchConfig->name(), $searchConfig->slug()), 1, $translate('Search manager')) ?>
 
 <?= $this->form()->openTag($form) ?>

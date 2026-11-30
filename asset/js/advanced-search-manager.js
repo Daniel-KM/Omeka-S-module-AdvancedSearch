@@ -24,6 +24,42 @@ $(function() {
     const hasChosenSelect = typeof $.fn.chosen === 'function';
 
     /**
+     * Fill the selects of the fields on demand from the shared lists.
+     *
+     * The capture runs before chosen opens its list on click or focus.
+     */
+    const fieldOptionLists = JSON.parse(document.getElementById('advanced-search-field-options')?.textContent || '{}');
+    const fillFieldSelect = function(select) {
+        if (!select || !select.dataset.fieldOptions || select.dataset.fieldOptionsFilled) {
+            return;
+        }
+        select.dataset.fieldOptionsFilled = '1';
+        const value = select.value;
+        // The current option is replaced by the one of its group.
+        select.querySelectorAll('option').forEach(function(option) {
+            if (option.value !== '' && option.value === value) option.remove();
+        });
+        Object.values(fieldOptionLists[select.dataset.fieldOptions] || {}).forEach(function(group) {
+            const optgroup = document.createElement('optgroup');
+            optgroup.label = group.label || '';
+            Object.entries(group.options || {}).forEach(function([optionValue, label]) {
+                optgroup.appendChild(new Option(label, optionValue, false, optionValue === value));
+            });
+            select.appendChild(optgroup);
+        });
+        if (hasChosenSelect) {
+            $(select).trigger('chosen:updated');
+        }
+    };
+    ['mousedown', 'focusin', 'touchstart'].forEach(function(eventName) {
+        document.addEventListener(eventName, function(event) {
+            const target = event.target instanceof Element ? event.target : null;
+            const container = target ? target.closest('.chosen-container') : null;
+            fillFieldSelect(container ? container.previousElementSibling : (target && target.matches('select[data-field-options]') ? target : null));
+        }, true);
+    });
+
+    /**
      * Search configure form.
      *
      * @see module AdvancedSearch asset/js/advanced-search-manager.js

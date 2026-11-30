@@ -136,7 +136,9 @@ class Internal extends AbstractEngineAdapter
         // Special fields of Omeka.
         $defaultFields = $this->getDefaultFields();
 
-        $propertyLabelsByTerms = $this->easyMeta->propertyLabels();
+        // Only the properties with values or used in the config are listed, so
+        // the forms remain light with many vocabularies.
+        $propertyLabelsByTerms = array_intersect_key($this->easyMeta->propertyLabels(), array_flip($this->getUsedPropertyTerms()));
         foreach ($propertyLabelsByTerms as &$label) {
             $label = $this->translator->translate($label);
         }
@@ -183,6 +185,32 @@ class Internal extends AbstractEngineAdapter
         $fields = array_filter($fields);
 
         return $fields;
+    }
+
+    /**
+     * Get the terms of the properties with values or used in the search config.
+     */
+    protected function getUsedPropertyTerms(): array
+    {
+        static $usedTerms = [];
+
+        $configId = $this->searchConfig ? $this->searchConfig->id() : 0;
+        if (isset($usedTerms[$configId])) {
+            return $usedTerms[$configId];
+        }
+
+        $propertyIds = $this->connection
+            ->executeQuery('SELECT `property_id` FROM `value` GROUP BY `property_id`')
+            ->fetchFirstColumn();
+        $terms = array_values($this->easyMeta->propertyTerms($propertyIds));
+
+        // Keep the properties set in the config, even without value.
+        if ($this->searchConfig) {
+            preg_match_all('~[\w-]+:[\w.-]+~u', json_encode($this->searchConfig->settings(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $matches);
+            $terms = array_merge($terms, array_values($this->easyMeta->propertyTerms(array_unique($matches[0]))));
+        }
+
+        return $usedTerms[$configId] = array_values(array_unique($terms));
     }
 
     public function getAvailableFacetFieldsForSelect(): array

@@ -71,6 +71,9 @@ class FulltextSearchDelegator extends FulltextSearch
                     $text .= $extracted . "\n";
                 }
             }
+            if (!strlen($text) && $this->areFilesPublic($resource->getMedia()->toArray())) {
+                $text = $this->extractTextFromItemAltoFiles($resource);
+            }
         } elseif ($resource instanceof Media) {
             $text = $this->extractText($resource);
         } else {
@@ -116,13 +119,78 @@ class FulltextSearchDelegator extends FulltextSearch
      */
     protected function extractText(Media $media): string
     {
-        if ($media->getMediaType() !== 'application/alto+xml') {
+        if ($media->getMediaType() !== 'application/alto+xml'
+            || !$this->areFilesPublic([$media])
+        ) {
             return '';
         }
 
         // TODO Manage external storage.
-        // Extract text from alto.
-        $filepath = $this->basePath . '/original/' . $media->getFilename();
+        return $this->extractTextFromAltoFile($this->basePath . '/original/' . $media->getFilename());
+    }
+
+    /**
+     * Check if files are public and freely accessible, like public values.
+     *
+     * Like the core, that indexes only public values, the text of a file is
+     * indexed only when the file is public, not reserved by the module Access
+     * and not under embargo.
+     *
+     * @param Media[] $medias
+     */
+    protected function areFilesPublic(array $medias): bool
+    {
+        $ids = [];
+        foreach ($medias as $media) {
+            if (!$media->isPublic()) {
+                return false;
+            }
+            $ids[] = $media->getId();
+        }
+        if (!$ids || !$this->hasAccessStatus()) {
+            return true;
+        }
+        $now = (new \DateTime('now'))->format('Y-m-d H:i:s');
+        return !$this->conn->executeQuery(
+            <<<'SQL'
+                SELECT 1 FROM `access_status`
+                WHERE `id` IN (:ids)
+                    AND (`level` <> 'free'
+                        OR ((`embargo_start` IS NOT NULL OR `embargo_end` IS NOT NULL)
+                            AND (`embargo_start` IS NULL OR `embargo_start` <= :now)
+                            AND (`embargo_end` IS NULL OR `embargo_end` >= :now)))
+                LIMIT 1
+                SQL,
+            ['ids' => $ids, 'now' => $now],
+            ['ids' => Connection::PARAM_INT_ARRAY]
+        )->fetchOne();
+    }
+
+    protected function hasAccessStatus(): bool
+    {
+        static $hasAccessStatus;
+        return $hasAccessStatus ??= (bool) $this->conn->executeQuery('SHOW TABLES LIKE "access_status"')->fetchOne();
+    }
+
+    /**
+     * Extract text from the alto files of an item that are not media.
+     *
+     * The modules IiifSearch and DerivativeMedia store the alto of an item in
+     * files/alto/{id}.alto.xml, and IiifSearch the alto of the ocerized images
+     * in files/alto/{id}-page-{n}.alto.xml.
+     */
+    protected function extractTextFromItemAltoFiles(Item $item): string
+    {
+        $dir = $this->basePath . '/alto/';
+        $filepath = $dir . $item->getId() . '.alto.xml';
+        $filepaths = file_exists($filepath) ? [$filepath] : (glob($dir . $item->getId() . '-page-*.alto.xml') ?: []);
+        natsort($filepaths);
+        $texts = array_filter(array_map([$this, 'extractTextFromAltoFile'], $filepaths), 'strlen');
+        return implode("\n", $texts);
+    }
+
+    protected function extractTextFromAltoFile(string $filepath): string
+    {
         if (!file_exists($filepath) || !is_readable($filepath)) {
             return '';
         }

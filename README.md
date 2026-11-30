@@ -282,7 +282,11 @@ To create a new config for a page with a search engine, follow these steps.
        navigation settings of the site.
 
 The search form should appear. Type some text then submit the form to display
-the results as grid or as list. The page can be themed.
+the results as grid or as list. In a site, the results are limited to the
+resources of the site, unless the option "Search in the resources of all sites"
+is set, for example for a portal site. The page can be themed. The public assets can
+be overridden too: copy for example `asset/js/advanced-search-form.js` into the
+same path of the theme.
 
 **IMPORTANT**
 
@@ -432,6 +436,12 @@ Only the key "field" is required.
 - "limit" is the maximum number of facets. When "more" (integer) is set too, it
   is the maximum number displayed by default, with a button to expand to all
   facets. Of course, "more" cannot be greater than "limit".
+  The values of a facet with type "CheckboxFilter", or of a paginated facet
+  with type "Checkbox" or "Link", are loaded by batch: the page contains about
+  100 values, displayed by steps of "more" or by pages of "per_page", and the
+  next batch is loaded in background. The filter queries the server, so it
+  searches in all the values, up to "limit", and the checked values are always
+  kept in the list. The trees are not loaded by batch.
 - "state" defines the state of a facet and may be "static" (default), "opened"
   or "closed".
 - "options" are useful for some types (see above).
@@ -712,10 +722,11 @@ TODO
 - [ ] RangeDouble: add admin option to enable/disable "ignore extremes" behavior per field.
 - [ ] Stopwords by language according to values (and manage values without languages and a default language)
 - [ ] Autosuggestion: for solr, use _txt or _ss according to property, length of values and type too.
+- [ ] If needed, reset the cache when a resource is saved (setting "advancedsearch_values_cache_reset"), so a new value is listed at once, or make the duration an option.
 
 No more todo:
 
-- Move all code related to the internal engine (sql) into another module? No.
+- [-] Move all code related to the internal engine (sql) into another module? No.
 
 
 Warning

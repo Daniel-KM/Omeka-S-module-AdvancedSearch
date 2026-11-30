@@ -302,6 +302,9 @@ class IndexSearch extends AbstractJob
             $this->indexSearchEngine($searchEngine);
         }
 
+        // The lists of values of the search forms are computed again.
+        $services->get('Omeka\Settings')->set('advancedsearch_values_cache_reset', time());
+
         $timeTotal = (int) (microtime(true) - $timeStart);
         $maxMemory = memory_get_peak_usage(true);
 

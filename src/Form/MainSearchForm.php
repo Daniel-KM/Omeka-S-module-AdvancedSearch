@@ -52,6 +52,13 @@ use Omeka\Settings\SiteSettings;
 class MainSearchForm extends Form
 {
     /**
+     * Maximum duration of the lists of values in cache, in seconds.
+     *
+     * TODO Reset the cache when a resource is saved (setting "advancedsearch_values_cache_reset"), so a new value is listed at once, or make the duration an option.
+     */
+    const VALUES_CACHE_TTL = 3600;
+
+    /**
      * @var \Omeka\Permissions\Acl
      */
     protected $acl;
@@ -1331,6 +1338,51 @@ class MainSearchForm extends Form
         $field = $filter['field'];
         $nativeField = $availableFields[$field]['from'] ?? null;
 
+        return $this->cacheValues($filter, fn () => $this->listValuesFromSource($field, $nativeField, $filter));
+    }
+
+    /**
+     * Cache a list of values, computed by the search engine or the database.
+     *
+     * The lists are the same for all pages and all queries, but they may be
+     * long to compute, so they are kept in the shared memory (apcu) when it is
+     * available. They are reset after a full indexing and when the search
+     * config or the search engine is modified, else they expire after a while.
+     */
+    protected function cacheValues(array $filter, callable $compute): array
+    {
+        if (!function_exists('apcu_enabled') || !apcu_enabled()) {
+            return $compute();
+        }
+
+        $engine = $this->searchConfig->searchEngine();
+        $identity = $this->acl->getAuthenticationService()->getIdentity();
+        $translator = $this->translator->getTranslator();
+        $locale = method_exists($translator, 'getDelegatedTranslator')
+            ? $translator->getDelegatedTranslator()->getLocale()
+            : '';
+        $key = 'advancedsearch_values_' . md5(json_encode([
+            $this->searchConfig->id(),
+            $this->searchConfig->modified() ? $this->searchConfig->modified()->getTimestamp() : null,
+            $engine && $engine->modified() ? $engine->modified()->getTimestamp() : null,
+            $this->settings->get('advancedsearch_values_cache_reset'),
+            $this->siteId,
+            $locale,
+            $identity ? $identity->getRole() : null,
+            $filter,
+        ]));
+
+        $values = apcu_fetch($key, $success);
+        if ($success && is_array($values)) {
+            return $values;
+        }
+        $values = $compute();
+        apcu_store($key, $values, self::VALUES_CACHE_TTL);
+        return $values;
+    }
+
+    protected function listValuesFromSource(string $field, ?string $nativeField, array $filter): array
+    {
         switch ($nativeField) {
             case 'resource_name':
             case 'resource_type':

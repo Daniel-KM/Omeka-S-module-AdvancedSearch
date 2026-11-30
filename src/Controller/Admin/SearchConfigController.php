@@ -50,6 +50,16 @@ use Symfony\Component\Yaml\Yaml;
 class SearchConfigController extends AbstractActionController
 {
     /**
+     * Options of the search field "q" managed in the tab Autosuggestion.
+     */
+    const AUTOSUGGEST_KEYS = [
+        'suggester',
+        'suggest_url',
+        'suggest_url_param_name',
+        'suggest_fill_input',
+    ];
+
+    /**
      * @var \Doctrine\ORM\EntityManager
      */
     protected $entityManager;
@@ -1391,6 +1401,22 @@ class SearchConfigController extends AbstractActionController
             $settings['facet']['facets'][$key] = $facet;
         }
 
+        // The partial word search was a checkbox: true was the search anywhere.
+        if (isset($settings['q']['default_search_partial_word'])) {
+            $mode = $settings['q']['default_search_partial_word'];
+            $settings['q']['default_search_partial_word'] = in_array($mode, [true, 1, '1'], true)
+                ? 'anywhere'
+                : (in_array($mode, ['start', 'anywhere'], true) ? $mode : '');
+        }
+
+        // The options of the autosuggestion have their own tab.
+        foreach (self::AUTOSUGGEST_KEYS as $k) {
+            if (array_key_exists($k, $settings['q'] ?? [])) {
+                $settings['autosuggest'][$k] = $settings['q'][$k];
+                unset($settings['q'][$k]);
+            }
+        }
+
         return $settings;
     }
 
@@ -1405,6 +1431,9 @@ class SearchConfigController extends AbstractActionController
     protected function prepareDataToSave(array $params): array
     {
         unset($params['csrf']);
+
+        $params['q'] = ($params['q'] ?? []) + array_intersect_key($params['autosuggest'] ?? [], array_flip(self::AUTOSUGGEST_KEYS));
+        unset($params['autosuggest']);
 
         $params = $this->normalizePropertiesToSave($params);
         $params = $this->removeUselessFields($params);

@@ -192,13 +192,14 @@ class SearchConfigConfigureForm extends Form implements EventManagerAwareInterfa
                 'options' => [
                     'label' => 'Default results to display when landing on search page', // @translate
                     'value_options' => [
-                        'none' => 'Nothing', // @translate
-                        'query' => 'Results of the query below', // @translate
                         'default' => 'Default results of the search engine', // @translate
+                        'query' => 'Results of the query below', // @translate
+                        'none' => 'Nothing', // @translate
                     ],
                 ],
                 'attributes' => [
                     'id' => 'default_results',
+                    'data-common' => '1',
                     'required' => false,
                     'value' => 'default',
                 ],
@@ -213,6 +214,7 @@ class SearchConfigConfigureForm extends Form implements EventManagerAwareInterfa
                 ],
                 'attributes' => [
                     'id' => 'default_query',
+                    'data-common' => '1',
                 ],
             ])
             ->add([
@@ -296,6 +298,18 @@ class SearchConfigConfigureForm extends Form implements EventManagerAwareInterfa
                     'value' => 'Search', // @translate
                 ],
             ])
+        ;
+
+        // The options of the autosuggestion are stored with the search field.
+        $this
+            ->add([
+                'name' => 'autosuggest',
+                'type' => Fieldset::class,
+                'options' => [
+                    'label' => 'Autosuggestion', // @translate
+                ],
+            ])
+            ->get('autosuggest')
             ->add([
                 'name' => 'suggester',
                 'type' => CommonElement\OptionalSelect::class,
@@ -306,88 +320,97 @@ class SearchConfigConfigureForm extends Form implements EventManagerAwareInterfa
                 ],
                 'attributes' => [
                     'id' => 'q_suggester',
-                    'data-advanced-section' => $this->translator->translate('Autosuggestion'), // @translate
+                    'data-common' => '1',
                     'multiple' => false,
                     'class' => 'chosen-select',
                     'data-placeholder' => ' ',
                 ],
             ])
             ->add([
+                'name' => 'suggest_fill_input',
+                'type' => CommonElement\OptionalRadio::class,
+                'options' => [
+                    'label' => 'Selection of a suggestion', // @translate
+                    'value_options' => [
+                        '0' => 'Submit the search', // @translate
+                        '1' => 'Stay on the form (fill the field only)', // @translate
+                    ],
+                ],
+                'attributes' => [
+                    'id' => 'q_suggest_fill_input',
+                    'data-common' => '1',
+                    'value' => '0',
+                ],
+            ])
+            ->add([
                 'name' => 'suggest_url',
                 'type' => CommonElement\OptionalUrl::class,
                 'options' => [
-                    'label' => 'Direct endpoint for suggester', // @translate
+                    'label' => 'Url of the endpoint', // @translate
                     // @see https://solr.apache.org/guide/suggester.html#suggest-request-handler-parameters
-                    'info' => 'This url allows to use an external endpoint to manage keywords and is generally quicker. Needed params should be appended.', // @translate
+                    'info' => 'External endpoint, for example Solr, quicker. Append the needed params.', // @translate
                 ],
                 'attributes' => [
                     'id' => 'q_suggest_url',
-                    'data-advanced-section' => $this->translator->translate('Autosuggestion'), // @translate
+                    'data-advanced-section' => $this->translator->translate('Direct query'), // @translate
                 ],
             ])
             ->add([
                 'name' => 'suggest_url_param_name',
                 'type' => Element\Text::class,
                 'options' => [
-                    'label' => 'Optional query param name for direct endpoint', // @translate
-                    'info' => 'For a direct Solr endpoint, it should be "suggest.q", else "q" is used by default.', // @translate
+                    'label' => 'Name of the query param', // @translate
+                    'info' => '"suggest.q" for Solr, else "q" by default.', // @translate
                 ],
                 'attributes' => [
                     'id' => 'q_suggest_url_param_name',
-                    'data-advanced-section' => $this->translator->translate('Autosuggestion'), // @translate
-                ],
-            ])
-            ->add([
-                'name' => 'suggest_fill_input',
-                'type' => Element\Checkbox::class,
-                'options' => [
-                    'label' => 'Stay on form when selecting a suggestion (no auto-submit)', // @translate
-                ],
-                'attributes' => [
-                    'id' => 'q_suggest_fill_input',
-                    'data-advanced-section' => $this->translator->translate('Autosuggestion'), // @translate
-                ],
-            ])
-            ->add([
-                'name' => 'remove_diacritics',
-                'type' => Element\Checkbox::class,
-                'options' => [
-                    'label' => 'Process request without diacritic', // @translate
-                ],
-                'attributes' => [
-                    'id' => 'q_remove_diacritics',
-                    'data-advanced-section' => $this->translator->translate('Query processing'), // @translate
+                    'data-advanced-section' => $this->translator->translate('Direct query'), // @translate
                 ],
             ])
         ;
 
         // TODO Add the check in adapter interface, or allow specific fieldset by adapter.
 
-        if ($isInternalEngine) {
-            $this
-                ->get('q')
-                ->add([
-                    'name' => 'default_search_partial_word',
-                    'type' => CommonElement\OptionalRadio::class,
-                    'options' => [
-                        'label' => 'Partial word search for main field (instead of standard full text search)', // @translate
-                        'info' => 'The search on the beginning of the words uses the full text index, so it is a lot quicker than searching anywhere in the values. Currently, these modes do not allow to exclude properties for the main search field.', // @translate
-                        'value_options' => [
-                            '' => 'No: search the exact words', // @translate
-                            'start' => 'Yes: search the beginning of the words', // @translate
-                            'anywhere' => 'Yes: search anywhere in the values (slow on big bases)', // @translate
-                        ],
+        // With another engine, like Solr, the partial word search is managed by
+        // the index, so the option is displayed as disabled.
+        $this
+            ->get('q')
+            ->add([
+                'name' => 'default_search_partial_word',
+                'type' => CommonElement\OptionalRadio::class,
+                'options' => [
+                    'label' => 'Search of the words', // @translate
+                    'info' => $isInternalEngine
+                        ? 'The search on the beginning of the words uses the full text index, so it is a lot quicker than searching anywhere in the values. Currently, these modes do not allow to exclude properties for the main search field.' // @translate
+                        : 'With this search engine, the partial word search is managed in the config of the index, for example the schema of Solr.', // @translate
+                    'value_options' => [
+                        '' => 'Whole words (full text search)', // @translate
+                        'start' => 'Beginning of the words', // @translate
+                        'anywhere' => 'Anywhere in the values (slow on big bases)', // @translate
                     ],
-                    'attributes' => [
-                        'id' => 'q_default_search_partial_word',
-                        'data-advanced-section' => $this->translator->translate('Query processing'), // @translate
-                    ],
-                ])
-            ;
-        }
+                ],
+                'attributes' => [
+                    'id' => 'q_default_search_partial_word',
+                    'data-common' => '1',
+                    'value' => '',
+                    'disabled' => !$isInternalEngine,
+                ],
+            ])
+        ;
 
         $this
             ->get('q')
+            ->add([
+                'name' => 'remove_diacritics',
+                'type' => Element\Checkbox::class,
+                'options' => [
+                    'label' => 'Remove the accents of the query', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'q_remove_diacritics',
+                    'data-common' => '1',
+                ],
+            ])
             ->add([
                 'type' => CommonElement\IniTextarea::class,
                 'name' => 'options',

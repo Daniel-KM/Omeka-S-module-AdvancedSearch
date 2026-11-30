@@ -329,7 +329,7 @@ return [
             'suggest_limit' => null,
             'suggest_fill_input' => false,
             'remove_diacritics' => false,
-            'default_search_partial_word' => false,
+            'default_search_partial_word' => '',
         ],
 
         // All filters except "advanced" are managed the same via querier:

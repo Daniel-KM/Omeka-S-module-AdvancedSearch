@@ -101,12 +101,12 @@ $this->headScript()->appendScript(sprintf(
 
 $form->prepare();
 
-// The eight fieldsets are grouped in six tabs, ordered by frequency of use;
+// The nine fieldsets are grouped in six tabs, ordered by frequency of use;
 // a group with several fieldsets gets sub tabs. Fieldsets added by modules
 // (like "engine" of SearchSolr) join the advanced group.
 $groups = [
     'general-tab' => ['label' => $translate('General'), 'sections' => ['settings', 'sites']],
-    'simple-tab' => ['label' => $translate('Simple search'), 'sections' => ['q', 'request']],
+    'simple-tab' => ['label' => $translate('Simple search'), 'sections' => ['q', 'autosuggest', 'request']],
     'form' => ['label' => $translate('Advanced search'), 'sections' => ['form']],
     'results' => ['label' => $translate('Results'), 'sections' => ['results']],
     'facet' => ['label' => $translate('Facets'), 'sections' => ['facet']],
@@ -123,6 +123,7 @@ $subTabLabels = [
     'settings' => $translate('Settings'),
     'sites' => $translate('Sites'),
     'q' => $translate('Search field'),
+    'autosuggest' => $translate('Autosuggestion'),
     'request' => $translate('Default search'),
 ];
 

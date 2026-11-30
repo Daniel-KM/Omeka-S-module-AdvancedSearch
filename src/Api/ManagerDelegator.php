@@ -78,8 +78,11 @@ class ManagerDelegator extends Manager
             return $this->searchViaIndex($resource, $data, $options);
         }
 
-        // Standard search via delegate.
-        return $this->delegate->search($resource, $data, $options);
+        $response = $this->delegate->search($resource, $data, $options);
+        if ($response->getRequest()) {
+            \AdvancedSearch\Stdlib\SearchResources::finalizeSortQueryByValues($response->getRequest(), $response);
+        }
+        return $response;
     }
 
     /**

@@ -643,6 +643,13 @@ class SearchResources
             $override['property'] = $query['property'];
             unset($query['property']);
         }
+        // The core sorts properties on the raw text of the values. The numeric
+        // sorts are converted to the property, so the module NumericDataTypes
+        // skips them.
+        if (isset($query['sort_by']) && $this->sortPropertyIds($query['sort_by'])) {
+            $override['sort_by'] = $this->sortPropertyTerms($query['sort_by']);
+            unset($query['sort_by']);
+        }
         // "site" is more complex and has already a special key "in_sites", that
         // can be true or false. This key is not overridden.
         // When the key "site_id" is set, the key "in_sites" is skipped in core.
@@ -680,6 +687,9 @@ class SearchResources
         }
         if (isset($override['property'])) {
             $query['property'] = $override['property'];
+        }
+        if (isset($override['sort_by'])) {
+            $query['sort_by'] = $override['sort_by'];
         }
         // The media types are restored before the filters of the module, that
         // run later on the same event: they read the argument themselves.
@@ -3801,6 +3811,158 @@ class SearchResources
         }
 
         return $this;
+    }
+
+    /**
+     * Sort by the values of properties after the other filters of the query.
+     *
+     * The joins required to sort are added after the copy of the query used to
+     * count the results, so the core count is replaced by a count without them.
+     * The count is done in finalizeSortQueryByValues(), called by the api manager
+     * delegator, because the core skips the event "api.search.post" for scalar
+     * searches.
+     */
+    public function sortQueryByValues(QueryBuilder $qb, Request $request, AbstractResourceEntityAdapter $adapter): void
+    {
+        $query = $request->getContent();
+        if (empty($query['sort_by'])
+            || !($propertyIds = $this->sortPropertyIds($query['sort_by']))
+        ) {
+            return;
+        }
+
+        // Same check than the core to count the results.
+        $limitQb = clone $qb;
+        $adapter->limitQuery($limitQb, $query + ['page' => null, 'per_page' => null, 'limit' => null, 'offset' => null]);
+        $isCounted = $request->getOption('countQuery', $limitQb->getMaxResults() !== null || $limitQb->getFirstResult() > 0);
+        if ($isCounted) {
+            $countQb = clone $qb;
+            $countQb->select('1')->resetDQLPart('orderBy');
+            $request
+                ->setOption('countQuery', false)
+                ->setOption('advancedsearch_count_qb', $countQb);
+        }
+
+        $this->adapter = $adapter;
+        $this->sortByValues($qb, $propertyIds, strtolower((string) ($query['sort_order'] ?? '')) === 'desc');
+    }
+
+    /**
+     * Set the total of results counted without the joins used to sort.
+     */
+    public static function finalizeSortQueryByValues(Request $request, \Omeka\Api\Response $response): void
+    {
+        $countQb = $request->getOption('advancedsearch_count_qb');
+        if ($countQb) {
+            $request->setOption('advancedsearch_count_qb', null);
+            $response->setTotalResults((new \Doctrine\ORM\Tools\Pagination\Paginator($countQb, false))->count());
+        }
+    }
+
+    /**
+     * Sort by the values of properties according to their data type.
+     *
+     * The resources without value are always last. The numeric values of the
+     * module NumericDataTypes are compared as numbers and come first, then the
+     * other values are compared as strings: title of the linked resource, else
+     * value, else uri. The first value is used, or the last one when the order
+     * is descending. The private values are excluded by the doctrine filters.
+     * The titles of linked resources are read without the joins of subclasses.
+     *
+     * @see \AdvancedSearch\Doctrine\ResourceTitle
+     */
+    protected function sortByValues(QueryBuilder $qb, array $propertyIds, bool $isDesc): self
+    {
+        $order = $isDesc ? 'DESC' : 'ASC';
+        $aggregate = $isDesc ? 'MAX' : 'MIN';
+
+        // The adapter index may be reset during the query (findEntity), so use
+        // specific names.
+        $valueAlias = 'omeka_sort_value';
+        $propertyParam = ':omeka_sort_properties';
+        $qb
+            ->setParameter('omeka_sort_properties', $propertyIds, Connection::PARAM_INT_ARRAY)
+            ->leftJoin(
+                \Omeka\Entity\Value::class,
+                $valueAlias,
+                Join::WITH,
+                "$valueAlias.resource = omeka_root AND $valueAlias.property IN ($propertyParam)"
+            )
+            ->addOrderBy("CASE WHEN COUNT($valueAlias.id) = 0 THEN 1 ELSE 0 END", 'ASC');
+
+        foreach ($this->numericSortTypes($propertyIds) as $type) {
+            $numericAlias = 'omeka_sort_numeric_' . $type;
+            $qb
+                ->leftJoin(
+                    'NumericDataTypes\Entity\NumericDataTypes' . ucfirst($type),
+                    $numericAlias,
+                    Join::WITH,
+                    "$numericAlias.resource = omeka_root AND $numericAlias.property IN ($propertyParam)"
+                )
+                ->addOrderBy("CASE WHEN COUNT($numericAlias.value) = 0 THEN 1 ELSE 0 END", 'ASC')
+                ->addOrderBy("$aggregate($numericAlias.value)", $order);
+        }
+
+        $qb->addOrderBy(
+            "$aggregate(CASE WHEN $valueAlias.valueResource IS NOT NULL THEN ADVANCEDSEARCH_RESOURCE_TITLE($valueAlias.valueResource)"
+                . " WHEN $valueAlias.value IS NOT NULL THEN $valueAlias.value ELSE $valueAlias.uri END)",
+            $order
+        );
+
+        return $this;
+    }
+
+    /**
+     * Get the property ids of a sort: terms, list of terms or numeric sort.
+     *
+     * The numeric sort of the module NumericDataTypes is "numeric:<type>:<id>".
+     */
+    protected function sortPropertyIds($sortBy): array
+    {
+        if (is_string($sortBy)) {
+            if (preg_match('~^numeric:\w+:(\d+)$~', $sortBy, $matches)) {
+                $sortBy = [(int) $matches[1]];
+            } elseif (strpos($sortBy, ':') !== false) {
+                $sortBy = array_map('trim', explode(',', $sortBy));
+            } else {
+                return [];
+            }
+        } elseif (!is_array($sortBy)) {
+            return [];
+        }
+        return array_values(array_unique(array_map('intval', $this->easyMeta->propertyIds($sortBy))));
+    }
+
+    /**
+     * Get the property terms of a sort, as a string for one property.
+     *
+     * @return string|array
+     */
+    protected function sortPropertyTerms($sortBy)
+    {
+        $terms = array_values($this->easyMeta->propertyTerms($this->sortPropertyIds($sortBy)));
+        return count($terms) === 1 ? reset($terms) : $terms;
+    }
+
+    /**
+     * Get the types of the module NumericDataTypes used by properties.
+     */
+    protected function numericSortTypes(array $propertyIds): array
+    {
+        static $propertyIdsByType;
+
+        if ($propertyIdsByType === null) {
+            $propertyIdsByType = [];
+            foreach (['integer', 'timestamp', 'interval', 'duration'] as $type) {
+                if ($this->easyMeta->dataTypeName('numeric:' . $type)) {
+                    $propertyIdsByType[$type] = array_map('intval', $this->connection
+                        ->executeQuery("SELECT DISTINCT `property_id` FROM `numeric_data_types_$type`")
+                        ->fetchFirstColumn());
+                }
+            }
+        }
+
+        return array_keys(array_filter($propertyIdsByType, fn ($ids) => (bool) array_intersect($ids, $propertyIds)));
     }
 
     /**

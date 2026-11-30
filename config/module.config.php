@@ -56,6 +56,11 @@ return [
         ],
     ],
     'entity_manager' => [
+        'functions' => [
+            'string' => [
+                'advancedsearch_resource_title' => Doctrine\ResourceTitle::class,
+            ],
+        ],
         'mapping_classes_paths' => [
             dirname(__DIR__) . '/src/Entity',
         ],

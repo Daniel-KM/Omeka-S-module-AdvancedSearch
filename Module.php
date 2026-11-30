@@ -284,6 +284,14 @@ class Module extends AbstractModule
                 // Process before any other module in order to reset query.
                 +200
             );
+            // Sort by values after all filters. The count is fixed by the api
+            // manager delegator.
+            $sharedEventManager->attach(
+                $adapter,
+                'api.search.query',
+                [$this, 'sortQueryByValues'],
+                -10000
+            );
         }
 
         // Manage exception for full text search with resource adapter.
@@ -1046,6 +1054,20 @@ class Module extends AbstractModule
             ->setAdapter($adapter)
             // Process the query for overridden keys.
             ->buildInitialQuery($qb, $request->getContent());
+    }
+
+    /**
+     * @see \AdvancedSearch\Stdlib\SearchResources::sortQueryByValues()
+     */
+    public function sortQueryByValues(Event $event): void
+    {
+        /** @var \Omeka\Api\Request $request */
+        $request = $event->getParam('request');
+        if ($request->getOption('is_index_search')) {
+            return;
+        }
+        $this->getServiceLocator()->get('AdvancedSearch\SearchResources')
+            ->sortQueryByValues($event->getParam('queryBuilder'), $request, $event->getTarget());
     }
 
     /**

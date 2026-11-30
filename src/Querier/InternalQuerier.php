@@ -748,9 +748,10 @@ class InternalQuerier extends AbstractQuerier
             // the property term used by the internal engine, so a sort defined
             // for another engine still works. Special sort keys (relevance,
             // created...) are not terms and are kept as-is.
+            // An alias with multiple properties is sorted on all of them.
             $sortField = $this->fieldToIndex($sortField) ?? $sortField;
             if (is_array($sortField)) {
-                $sortField = (string) reset($sortField);
+                $sortField = count($sortField) === 1 ? (string) reset($sortField) : implode(',', $sortField);
             }
             $this->args['sort_by'] = $sortField;
             $this->args['sort_order'] = $sortOrder === 'desc' ? 'desc' : 'asc';

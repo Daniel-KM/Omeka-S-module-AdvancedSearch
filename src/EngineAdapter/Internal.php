@@ -111,6 +111,7 @@ class Internal extends AbstractEngineAdapter
             }
         }
 
+        // Kept for compatibility: the properties are sorted by data type.
         foreach ($this->getNumericSortFields() as $fieldName => $fieldLabel) {
             foreach ($directionLabels as $direction => $labelDirection) {
                 $name = $fieldName . ' ' . $direction;
@@ -226,19 +227,6 @@ class Internal extends AbstractEngineAdapter
                 }
             }
             $sortFields[$name]['options'] = $options;
-        }
-
-        $options = [];
-        foreach ($this->getNumericSortFields() as $fieldName => $fieldLabel) {
-            foreach ($directionLabels as $direction => $labelDirection) {
-                $options[$fieldName . ' ' . $direction] = $fieldLabel . ' ' . $labelDirection;
-            }
-        }
-        if ($options) {
-            $sortFields['numeric'] = [
-                'label' => 'Numeric values', // @translate
-                'options' => $options,
-            ];
         }
 
         return $sortFields;

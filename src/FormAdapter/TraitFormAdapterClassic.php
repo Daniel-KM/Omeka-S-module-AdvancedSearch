@@ -392,7 +392,7 @@ trait TraitFormAdapterClassic
                     if (!is_array($value)) {
                         continue 2;
                     }
-                    foreach ($value as $facetName => $facetValues) {
+                    foreach (static::normalizeFacetQuery($value) as $facetName => $facetValues) {
                         $firstFacetKey = key($facetValues);
                         if ($firstFacetKey === 'from' || $firstFacetKey === 'to') {
                             // Don't reorder: if user wants something illogic,

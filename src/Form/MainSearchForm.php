@@ -165,6 +165,9 @@ class MainSearchForm extends Form
      */
     public function setData($data)
     {
+        if (is_array($data)) {
+            $data = $this->removeScalarDataOfFieldsets($this, $data);
+        }
         if (is_array($data) && !empty($data['filter']) && is_array($data['filter'])) {
             foreach ($data['filter'] as $k => $f) {
                 if (isset($f['val']) && is_array($f['val'])) {
@@ -191,6 +194,36 @@ class MainSearchForm extends Form
             $this->rebindFormAttribute($this, $oldId, (string) $value);
         }
         return $this;
+    }
+
+    /**
+     * Remove the scalar data of fieldsets and collections, for example from an
+     * url like "?filter=x", that cannot populate them.
+     */
+    protected function removeScalarDataOfFieldsets(\Laminas\Form\FieldsetInterface $fieldset, array $data): array
+    {
+        foreach ($fieldset as $element) {
+            $name = $element->getName();
+            if (!$element instanceof \Laminas\Form\FieldsetInterface || !array_key_exists($name, $data)) {
+                continue;
+            }
+            if (!is_array($data[$name])) {
+                unset($data[$name]);
+                continue;
+            }
+            if (!$element instanceof \Laminas\Form\Element\Collection) {
+                $data[$name] = $this->removeScalarDataOfFieldsets($element, $data[$name]);
+                continue;
+            }
+            $target = $element->getTargetElement();
+            if ($target instanceof \Laminas\Form\FieldsetInterface) {
+                $data[$name] = array_map(
+                    fn ($entry) => $this->removeScalarDataOfFieldsets($target, $entry),
+                    array_filter($data[$name], 'is_array')
+                );
+            }
+        }
+        return $data;
     }
 
     /**

@@ -27,7 +27,7 @@ class HiddenInputsFromFilteredQuery extends AbstractHtmlElement
         $html = '';
 
         if ($query === null) {
-            $query = $this->getView()->params()->fromQuery();
+            $query = $this->getView()->params()->fromQuery() ?: [];
         }
 
         if ($skipRootKeys) {

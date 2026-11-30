@@ -134,7 +134,10 @@ class AbstractFacet extends AbstractHelper
 
         $this->route = $plugins->get('matchedRouteName')();
         $this->params = $view->params()->fromRoute();
-        $this->queryBase = $view->params()->fromQuery();
+        $this->queryBase = $view->params()->fromQuery() ?: [];
+        if (isset($this->queryBase['facet'])) {
+            $this->queryBase['facet'] = \AdvancedSearch\FormAdapter\MainFormAdapter::normalizeFacetQuery($this->queryBase['facet']);
+        }
 
         // Keep browsing inside an item set.
         if (!empty($this->params['item-set-id'])) {

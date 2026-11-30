@@ -33,7 +33,31 @@ trait TraitRequest
             return $array;
         };
 
-        return $arrayFilterRecursive($request);
+        $request = $arrayFilterRecursive($request);
+
+        // A facet is a list of values, but an url may be hand-written.
+        if (isset($request['facet'])) {
+            $request['facet'] = static::normalizeFacetQuery($request['facet']);
+            if (!$request['facet']) {
+                unset($request['facet']);
+            }
+        }
+
+        return $request;
+    }
+
+    /**
+     * Normalize the facets of a query as a list of values by facet.
+     */
+    public static function normalizeFacetQuery($facets): array
+    {
+        if (!is_array($facets)) {
+            return [];
+        }
+        foreach ($facets as $name => $values) {
+            $facets[$name] = is_array($values) ? $values : [$values];
+        }
+        return $facets;
     }
 
     public function isEmptyRequest(array $request): bool

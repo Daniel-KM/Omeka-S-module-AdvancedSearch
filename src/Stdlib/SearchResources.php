@@ -541,16 +541,34 @@ class SearchResources
         'form_filters_types' => [],
     ];
 
+    /**
+     * Alphabets to sort properties: term => letters or custom vocab.
+     *
+     * @var array
+     */
+    protected $sortAlphabets = [];
+
+    /**
+     * Characters ignored to sort with an alphabet.
+     *
+     * @var string
+     */
+    protected $sortIgnore = '';
+
     public function __construct(
         Connection $connection,
         EasyMeta $easyMeta,
         Logger $logger,
-        array $searchIndex
+        array $searchIndex,
+        array $sortAlphabets = [],
+        string $sortIgnore = ''
     ) {
         $this->connection = $connection;
         $this->easyMeta = $easyMeta;
         $this->logger = $logger;
         $this->searchIndex = $searchIndex;
+        $this->sortAlphabets = $sortAlphabets;
+        $this->sortIgnore = $sortIgnore;
     }
 
     public function __invoke(): self
@@ -3903,13 +3921,72 @@ class SearchResources
                 ->addOrderBy("$aggregate($numericAlias.value)", $order);
         }
 
-        $qb->addOrderBy(
-            "$aggregate(CASE WHEN $valueAlias.valueResource IS NOT NULL THEN ADVANCEDSEARCH_RESOURCE_TITLE($valueAlias.valueResource)"
-                . " WHEN $valueAlias.value IS NOT NULL THEN $valueAlias.value ELSE $valueAlias.uri END)",
-            $order
-        );
+        $text = "CASE WHEN $valueAlias.valueResource IS NOT NULL THEN ADVANCEDSEARCH_RESOURCE_TITLE($valueAlias.valueResource)"
+            . " WHEN $valueAlias.value IS NOT NULL THEN $valueAlias.value ELSE $valueAlias.uri END";
+        $qb->addOrderBy("$aggregate(" . $this->sortByAlphabet($text, $propertyIds) . ')', $order);
 
         return $this;
+    }
+
+    /**
+     * Replace the letters of a text by codes ordered as in a specific alphabet.
+     *
+     * Each letter, lower or upper case, composed or decomposed, is replaced by
+     * a character of the private use area, that is sorted after the letters by
+     * the database, in the order of the alphabet. The ignored characters are
+     * removed first.
+     */
+    protected function sortByAlphabet(string $text, array $propertyIds): string
+    {
+        $letters = [];
+        foreach ($this->sortAlphabets as $term => $alphabet) {
+            if (in_array($this->easyMeta->propertyId($term), $propertyIds)) {
+                $letters = $this->alphabetLetters((string) $alphabet);
+                break;
+            }
+        }
+        if (!$letters) {
+            return $text;
+        }
+
+        $replacements = [];
+        foreach (array_values($letters) as $index => $letter) {
+            $code = mb_chr(0xE000 + $index);
+            foreach ([mb_strtolower($letter), mb_strtoupper($letter)] as $variant) {
+                foreach ([\Normalizer::normalize($variant, \Normalizer::FORM_C), \Normalizer::normalize($variant, \Normalizer::FORM_D)] as $form) {
+                    if (is_string($form) && $form !== '') {
+                        $replacements[$form] = $code;
+                    }
+                }
+            }
+        }
+        // Replace the longest sequences first, like the decomposed letters.
+        uksort($replacements, fn ($a, $b) => mb_strlen($b) <=> mb_strlen($a));
+        $ignored = array_filter(preg_split('~\s+~u', $this->sortIgnore), 'strlen');
+        $replacements = array_fill_keys($ignored, '') + $replacements;
+        foreach ($replacements as $search => $code) {
+            $text = sprintf("REPLACE(%s, '%s', '%s')", $text, strtr($search, ["'" => "''"]), $code);
+        }
+        return $text;
+    }
+
+    /**
+     * Get the letters of an alphabet: list of letters or custom vocab.
+     */
+    protected function alphabetLetters(string $alphabet): array
+    {
+        if (preg_match('~^customvocab:(\d+)$~', trim($alphabet), $matches)) {
+            $terms = $this->connection->executeQuery(
+                'SELECT `terms` FROM `custom_vocab` WHERE `id` = :id',
+                ['id' => (int) $matches[1]],
+                ['id' => ParameterType::INTEGER]
+            )->fetchOne();
+            $letters = $terms ? json_decode((string) $terms, true) : [];
+            $letters = is_array($letters) ? $letters : explode("\n", (string) $terms);
+        } else {
+            $letters = preg_split('~\s+~u', $alphabet);
+        }
+        return array_values(array_unique(array_filter(array_map('trim', $letters), 'strlen')));
     }
 
     /**

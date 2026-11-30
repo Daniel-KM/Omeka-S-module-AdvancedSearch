@@ -142,6 +142,34 @@ class SettingsFieldset extends Fieldset
                     'id' => 'advancedsearch_api_config',
                 ],
             ])
+            ->add([
+                'name' => 'advancedsearch_sort_alphabets',
+                'type' => CommonElement\ArrayTextarea::class,
+                'options' => [
+                    'element_group' => 'search_general',
+                    'label' => 'Alphabets to sort properties', // @translate
+                    'info' => 'One property by line, with its letters in the order of the alphabet, separated by a space, or with a custom vocab, for example "cidoc:P149_is_identified_by = customvocab:3". Upper and lower cases are sorted together. The other characters are sorted before the letters.', // @translate
+                    'as_key_value' => true,
+                ],
+                'attributes' => [
+                    'id' => 'advancedsearch_sort_alphabets',
+                    'rows' => 3,
+                    'placeholder' => 'cidoc:P149_is_identified_by = ȝ j y ʿ w b p f m n r h ḥ ḫ ẖ s š q k g t ṯ d ḏ',
+                ],
+            ])
+            ->add([
+                'name' => 'advancedsearch_sort_ignore',
+                'type' => Element\Text::class,
+                'options' => [
+                    'element_group' => 'search_general',
+                    'label' => 'Characters ignored to sort with an alphabet', // @translate
+                    'info' => 'Characters separated by a space, for example the brackets of restitutions.', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'advancedsearch_sort_ignore',
+                    'placeholder' => '( ) [ ] ⸢ ⸣ ?',
+                ],
+            ])
         ;
     }
 

@@ -38,7 +38,9 @@ class SearchResourcesFactory implements FactoryInterface
             $services->get('Omeka\Connection'),
             $services->get('Common\EasyMeta'),
             $services->get('Omeka\Logger'),
-            $searchIndex
+            $searchIndex,
+            $services->get('Omeka\Settings')->get('advancedsearch_sort_alphabets') ?: [],
+            (string) $services->get('Omeka\Settings')->get('advancedsearch_sort_ignore')
         );
     }
 }

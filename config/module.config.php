@@ -487,6 +487,8 @@ return [
             'advancedsearch_main_config_replace_quick' => false,
             'advancedsearch_main_config_advanced_link' => 'dialog',
             'advancedsearch_api_config' => '',
+            'advancedsearch_sort_alphabets' => [],
+            'advancedsearch_sort_ignore' => '',
             'advancedsearch_engine_fallback' => false,
             // Hidden value, storing the last failure of each external engine.
             'advancedsearch_engine_fallback_last' => [],

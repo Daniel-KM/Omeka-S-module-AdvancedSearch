@@ -8,34 +8,16 @@
  */
 
 $plugins = $this->getHelperPluginManager();
-$escape = $plugins->get('escapeHtml');
 $translate = $plugins->get('translate');
 $escapeAttr = $plugins->get('escapeHtmlAttr');
-$formatNumber = $plugins->get('formatNumber');
-
-$isFacetModeDirect = in_array($options['mode'] ?? null, ['link', 'js']);
-$displayCount = !empty($options['display_count']);
-
-$isTree = is_array($tree);
 
 $facetLabel = isset($options['label']) ? $translate($options['label']) : $name;
 $inputLabel = sprintf($translate('Filter values of %s'), $facetLabel); // @translate
+
+$variables = ['name' => $name, 'facetValues' => $facetValues, 'options' => $options, 'tree' => $tree ?? null];
 ?>
 
 <input type="text" class="facet-search-input" placeholder="<?= $escapeAttr($translate('Filter…')) ?>" aria-label="<?= $escapeAttr($inputLabel) ?>"/>
 <ul class="facet-items">
-    <?php foreach ($facetValues as $facetValue):
-        $escapedValue = $escapeAttr($facetValue['value']);
-        $escapedId = $name . '[]' . $escapedValue;
-        $label = $displayCount
-            ? sprintf('<span>%s <span class="count">(%s)</span></span>', $escape($facetValue['label']), $formatNumber($facetValue['count']))
-            : $escape($facetValue['label']);
-        $treeVal = $isTree ? $tree[$facetValue['value']] ?? null : null;
-        $treeValAttrs = $treeVal ? sprintf(' data-value="%s" data-parent="%s" data-level="%s"', $treeVal['id'], $treeVal['parent'], $treeVal['level']) : '';
-    ?>
-    <li class="facet-item <?= $facetValue['active'] ? 'active' : 'inactive' ?>"<?= $treeValAttrs ?>>
-        <input type="checkbox" name="<?= "facet[$name][]" ?>" id="<?= $escapedId ?>" value="<?= $escapedValue ?>"<?= $isFacetModeDirect ? ' data-url="' . $escapeAttr($facetValue['url']) . '"' : '' ?><?= $facetValue['active'] ? ' checked="checked"' : '' ?>/>
-        <label for="<?= $escapedId ?>"><?= $label ?></label>
-    </li>
-    <?php endforeach; ?>
+<?= $this->partial('search/facet-checkboxes-filter-items', $variables) ?>
 </ul>

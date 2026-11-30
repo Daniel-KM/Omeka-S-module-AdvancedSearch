@@ -1,0 +1,24 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var bool $isPaginated
+ *
+ * Controls of a facet loaded by batch, displayed by the script when needed.
+ */
+
+$plugins = $this->getHelperPluginManager();
+$translate = $plugins->get('translate');
+$escape = $plugins->get('escapeHtml');
+$escapeAttr = $plugins->get('escapeHtmlAttr');
+?>
+<?php if ($isPaginated): ?>
+<nav class="facet-pagination facet-batch-pagination" aria-label="<?= $escapeAttr($translate('Page')) ?>" hidden="hidden">
+    <button type="button" class="facet-batch-prev" aria-label="<?= $escapeAttr($translate('Previous page')) ?>" title="<?= $escapeAttr($translate('Previous page')) ?>">&lsaquo;</button>
+    <span class="facet-page-indicator"><span class="facet-page-current">1</span><span class="page-count"></span></span>
+    <button type="button" class="facet-batch-next" aria-label="<?= $escapeAttr($translate('Next page')) ?>" title="<?= $escapeAttr($translate('Next page')) ?>">&rsaquo;</button>
+</nav>
+<?php else: ?>
+<div class="facet-see-more">
+    <button type="button" class="button facet-batch-more" hidden="hidden"><?= $escape($translate('See more')) ?></button>
+</div>
+<?php endif; ?>

@@ -139,50 +139,17 @@ class SearchController extends AbstractActionController
 
         // Check if the query is empty and use the default query in that case.
         // So the default query is used only on the search config.
-        $request = $formAdapter->cleanRequest($request);
-        $isEmptyRequest = $formAdapter->isEmptyRequest($request);
-        if ($isEmptyRequest) {
-            $defaultResults = $searchConfig->subSetting('request', 'default_results') ?: 'default';
-            switch ($defaultResults) {
-                case 'none':
-                    $defaultQuery = '';
-                    $defaultQueryPost = '';
-                    break;
-                case 'query':
-                    $defaultQuery = $searchConfig->subSetting('request', 'default_query') ?: '';
-                    $defaultQueryPost = $searchConfig->subSetting('request', 'default_query_post') ?: '';
-                    break;
-                case 'default':
-                default:
-                    // "*" means the default query managed by the search engine.
-                    $defaultQuery = '*';
-                    $defaultQueryPost = $searchConfig->subSetting('request', 'default_query_post') ?: '';
-                    break;
+        $request = $this->defaultRequest($searchConfig, $formAdapter->cleanRequest($request));
+        if ($request === null) {
+            if ($isJsonQuery) {
+                return new JsonModel([
+                    'status' => 'fail',
+                    'data' => [
+                        'query' => $this->translate('No query.'), // @translate
+                    ],
+                ]);
             }
-            if ($defaultQuery === '' && $defaultQueryPost === '') {
-                if ($isJsonQuery) {
-                    return new JsonModel([
-                        'status' => 'fail',
-                        'data' => [
-                            'query' => $this->translate('No query.'), // @translate
-                        ],
-                    ]);
-                }
-                return $view;
-            }
-
-            $parsedQuery = [];
-            if ($defaultQuery) {
-                parse_str($defaultQuery, $parsedQuery);
-            }
-            $parsedQueryPost = [];
-            if ($defaultQueryPost) {
-                parse_str($defaultQueryPost, $parsedQueryPost);
-            }
-            // Keep the other arguments of the request (mainly pagination, sort,
-            // and facets), but append default args if not set in request.
-            // It allows user to sort the default query.
-            $request = $parsedQuery + $request + $parsedQueryPost;
+            return $view;
         }
 
         // Get the response.
@@ -233,6 +200,166 @@ class SearchController extends AbstractActionController
 
         return $view
             ->setVariables($vars, true);
+    }
+
+    /**
+     * Use the default query of the search config when the request is empty.
+     *
+     * @return array|null Null when there is no default query.
+     */
+    protected function defaultRequest(SearchConfigRepresentation $searchConfig, array $request): ?array
+    {
+        $formAdapter = $searchConfig->formAdapter();
+        if (!$formAdapter->isEmptyRequest($request)) {
+            return $request;
+        }
+        $defaultResults = $searchConfig->subSetting('request', 'default_results') ?: 'default';
+        switch ($defaultResults) {
+            case 'none':
+                $defaultQuery = '';
+                $defaultQueryPost = '';
+                break;
+            case 'query':
+                $defaultQuery = $searchConfig->subSetting('request', 'default_query') ?: '';
+                $defaultQueryPost = $searchConfig->subSetting('request', 'default_query_post') ?: '';
+                break;
+            case 'default':
+            default:
+                // "*" means the default query managed by the search engine.
+                $defaultQuery = '*';
+                $defaultQueryPost = $searchConfig->subSetting('request', 'default_query_post') ?: '';
+                break;
+        }
+        if ($defaultQuery === '' && $defaultQueryPost === '') {
+            return null;
+        }
+
+        $parsedQuery = [];
+        if ($defaultQuery) {
+            parse_str($defaultQuery, $parsedQuery);
+        }
+        $parsedQueryPost = [];
+        if ($defaultQueryPost) {
+            parse_str($defaultQueryPost, $parsedQueryPost);
+        }
+        // Keep the other arguments of the request (mainly pagination, sort,
+        // and facets), but append default args if not set in request.
+        // It allows user to sort the default query.
+        return $parsedQuery + $request + $parsedQueryPost;
+    }
+
+    /**
+     * Get a batch of values of a facet, for the current query.
+     *
+     * The query is the one of the search page, so the counts are the same. The
+     * filter applies to the labels displayed, without case nor diacritics. The
+     * items are rendered by the template of the facet.
+     */
+    public function facetAction()
+    {
+        if (!$this->getRequest()->isXmlHttpRequest()) {
+            return new JsonModel([
+                'status' => 'error',
+                'message' => $this->translate('This action requires an ajax request.'), // @translate
+            ]);
+        }
+
+        $params = $this->params();
+        $searchConfig = $this->viewHelpers()->get('getSearchConfig')((int) $params->fromRoute('id'));
+        $name = (string) $params->fromQuery('facet_name');
+        $facetConfig = $searchConfig ? ($searchConfig->subSetting('facet', 'facets', [])[$name] ?? null) : null;
+        $formAdapter = $searchConfig ? $searchConfig->formAdapter() : null;
+        if (!$facetConfig
+            || !$formAdapter instanceof \AdvancedSearch\FormAdapter\MainFormAdapter
+            || !\AdvancedSearch\FormAdapter\MainFormAdapter::isFacetLoadedByBatch($facetConfig)
+        ) {
+            return new JsonModel([
+                'status' => 'fail',
+                'data' => [
+                    'facet' => $this->translate('This facet is not available.'), // @translate
+                ],
+            ]);
+        }
+
+        $offset = max(0, (int) $params->fromQuery('facet_offset'));
+        $contains = trim((string) $params->fromQuery('facet_contains'));
+        $batchSize = \AdvancedSearch\FormAdapter\MainFormAdapter::facetBatchSize($facetConfig);
+
+        $pageQuery = $params->fromQuery();
+        $batchOptions = array_filter((array) ($pageQuery['facet_options'] ?? []), 'is_scalar');
+        unset($pageQuery['facet_name'], $pageQuery['facet_offset'], $pageQuery['facet_contains'], $pageQuery['facet_options'], $pageQuery['page']);
+        $request = $this->defaultRequest($searchConfig, $formAdapter->cleanRequest($pageQuery));
+        if ($request === null) {
+            return new JsonModel(['status' => 'success', 'data' => ['html' => '', 'offset' => 0, 'has_more' => false]]);
+        }
+
+        // To filter values requires all of them, else only the next batch.
+        $formAdapter->setFacetBatch(['name' => $name, 'limit' => $contains === '' ? $offset + $batchSize + 1 : 0]);
+        $site = $this->status()->isSiteRequest() ? $this->currentSite() : null;
+        $response = $formAdapter->toResponse($request, $site);
+        $formAdapter->setFacetBatch(null);
+        if (!$response->isSuccess()) {
+            $this->getResponse()->setStatusCode(\Laminas\Http\Response::STATUS_CODE_500);
+            return new JsonModel([
+                'status' => 'error',
+                'message' => $this->translate('An error occurred.'), // @translate
+            ]);
+        }
+
+        // The links of the values are the ones of the search page.
+        $facetOptions = [
+            'route' => preg_replace('~/facet$~', '', (string) $this->getEvent()->getRouteMatch()->getMatchedRouteName()),
+            'query' => $pageQuery,
+            'batch_options' => $batchOptions,
+        ] + $facetConfig + ['mode' => $searchConfig->subSetting('facet', 'mode')];
+        $values = $response->getFacetCounts()[$name] ?? [];
+        if ($contains !== '') {
+            $normalize = function (string $string): string {
+                static $transliterator;
+                $transliterator ??= class_exists('Transliterator', false)
+                    ? \Transliterator::create('NFD; [:Nonspacing Mark:] Remove; NFC; Lower()')
+                    : false;
+                return $transliterator ? (string) $transliterator->transliterate($string) : mb_strtolower($string);
+            };
+            $needle = $normalize($contains);
+            // A theme may display the prefix common to the values only once
+            // (option "common_prefix"), so it is not searched.
+            $commonPrefix = (string) ($batchOptions['common_prefix'] ?? '');
+            $displayed = fn (string $text): string => $commonPrefix !== '' && mb_strpos($text, $commonPrefix) === 0
+                ? mb_substr($text, mb_strlen($commonPrefix))
+                : $text;
+            // Only the values that may match are prepared: an id or an uri has
+            // a label that differs from the value.
+            $values = array_values(array_filter($values, fn ($value) => is_numeric($value['value'])
+                || preg_match('~^https?://~', (string) $value['value'])
+                || mb_strpos($normalize($displayed((string) $value['value'])), $needle) !== false));
+        }
+        // The helper prepares the labels and the partial renders the items, so
+        // a theme can override it.
+        [$helperName, $partial] = [
+            'CheckboxFilter' => ['facetCheckboxesFilter', 'search/facet-checkboxes-filter'],
+            'Link' => ['facetLinks', 'search/facet-links'],
+        ][$facetConfig['type'] ?? ''] ?? ['facetCheckboxes', 'search/facet-checkboxes'];
+        $data = $this->viewHelpers()->get($helperName)($name, $values, $facetOptions, true);
+
+        $facetValues = $data['facetValues'];
+        if ($contains !== '') {
+            $facetValues = array_values(array_filter($facetValues, fn ($facetValue) => mb_strpos($normalize($displayed((string) $facetValue['label'])), $needle) !== false));
+        }
+        $batch = array_slice($facetValues, $offset, $batchSize);
+
+        $html = $this->viewHelpers()->get('partial')($partial, [
+            'facetValues' => $batch,
+        ] + $data);
+
+        return new JsonModel([
+            'status' => 'success',
+            'data' => [
+                'html' => $html,
+                'offset' => $offset + count($batch),
+                'has_more' => count($facetValues) > $offset + count($batch),
+            ],
+        ]);
     }
 
     /**

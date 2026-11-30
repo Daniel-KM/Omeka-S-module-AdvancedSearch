@@ -90,6 +90,16 @@ class AbstractFacet extends AbstractHelper
 
         $this->init();
 
+        // A batch of values is loaded via another route, but the links of the
+        // values are the ones of the search page.
+        if (isset($options['route'])) {
+            $this->route = (string) $options['route'];
+        }
+        if (isset($options['query'])) {
+            $this->queryBase = (array) $options['query'];
+            unset($this->queryBase['page']);
+        }
+
         // For active facets, there is no facet field.
         if ($facetField === null) {
             /** @see \AdvancedSearch\View\Helper\FacetActives::prepareActiveFacetData() */

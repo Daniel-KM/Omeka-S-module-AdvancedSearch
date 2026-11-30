@@ -40,6 +40,7 @@ $labelReset = $displayReset ? $searchConfig->subSetting('facet', 'label_reset', 
 
 $facetActives = $plugins->get('facetActives');
 $facetElements = $plugins->get('facetElements');
+$facetBatch = $plugins->get('facetBatch');
 
 // TODO Remove item sets facets early when item set redirects to search.
 // Don't display facets for item sets when browsing an item set.
@@ -116,6 +117,14 @@ if (!empty($itemSet)) {
         <ul class="facets-list">
             <?php foreach ($facets as $name => $facetValues): ?>
             <?php $facetParams = $searchFacets[$name]; ?>
+            <?php
+            // Some facets are loaded by batch, keeping the checked values.
+            $batch = $facetBatch($searchConfig, $name, $facetValues, $facetParams, $activeFacets, $site ?? null);
+            $isLazy = $batch !== null;
+            if ($isLazy) {
+                $facetValues = $batch['facetValues'];
+            }
+            ?>
             <?php $hasState = $displayExpandAll !== 'none' || in_array($facetParams['state'] ?? '', ['expand', 'collapse', 'collapse_unless_set']); ?>
             <?php $facetLabel = $translate($facetParams['label'] ?? $name); ?>
             <?php $facetElementsId = 'facet-elements-' . $escapeAttr($name); ?>
@@ -134,16 +143,17 @@ if (!empty($itemSet)) {
                 <?php else: ?>
                 <h4><?= $escape($facetLabel) ?></h4>
                 <?php endif; ?>
-                <div id="<?= $facetElementsId ?>" class="facet-elements<?= $hasState ? ' collapsible' : '' ?>"<?= $hasState && !$stateExpand ? ' hidden="hidden"' : '' ?>>
+                <div id="<?= $facetElementsId ?>" class="facet-elements<?= $hasState ? ' collapsible' : '' ?>"<?= $hasState && !$stateExpand ? ' hidden="hidden"' : '' ?><?= $batch['attributes'] ?? '' ?>>
                     <?php if (!empty($facetParams['intro'])): ?>
                     <p class="facet-intro"><?= $escape($translate($facetParams['intro'])) ?></p>
                     <?php endif; ?>
                     <?= $facetElements($name, $facetValues, $facetParams) ?>
-                    <?php if (empty($facetParams['paginate']) && ($facetParams['more'] ?? '') !== '' && in_array($facetParams['type'] ?? '', ['', 'Checkbox', 'CheckboxFilter', 'Link', 'Tree', 'TreeLink', 'Thesaurus', 'ThesaurusLink']) && count($facetValues) > (int) $facetParams['more']): ?>
+                    <?= $batch['controls'] ?? '' ?>
+                    <?php if (!$isLazy && empty($facetParams['paginate']) && ($facetParams['more'] ?? '') !== '' && in_array($facetParams['type'] ?? '', ['', 'Checkbox', 'CheckboxFilter', 'Link', 'Tree', 'TreeLink', 'Thesaurus', 'ThesaurusLink']) && count($facetValues) > (int) $facetParams['more']): ?>
                     <div class="facet-see-more">
                         <button type="button" class="button facet-see-more-or-less expand" aria-expanded="false" aria-controls="<?= $facetElementsId ?>" data-default-count="<?= (int) $facetParams['more'] ?>" data-more-count="<?= count($facetValues) - (int) $facetParams['more'] ?>" data-per-page="<?= (int) ($facetParams['per_page'] ?? 0) ?>" data-label-see-more="<?= $escapeAttr($translate('See more')) ?>" data-label-see-less="<?= $escapeAttr($translate('See less')) ?>" data-label-page="<?= $escapeAttr($translate('Page')) ?>" data-label-page-prev="<?= $escapeAttr($translate('Previous page')) ?>" data-label-page-next="<?= $escapeAttr($translate('Next page')) ?>"><?= $escape($translate('See more')) ?></button>
                     </div>
-                    <?php elseif (!empty($facetParams['paginate']) && (int) ($facetParams['per_page'] ?? 0) > 0 && in_array($facetParams['type'] ?? '', ['', 'Checkbox', 'CheckboxFilter', 'Link', 'Tree', 'TreeLink', 'Thesaurus', 'ThesaurusLink']) && count($facetValues) > (int) $facetParams['per_page']): ?>
+                    <?php elseif (!$isLazy && !empty($facetParams['paginate']) && (int) ($facetParams['per_page'] ?? 0) > 0 && in_array($facetParams['type'] ?? '', ['', 'Checkbox', 'CheckboxFilter', 'Link', 'Tree', 'TreeLink', 'Thesaurus', 'ThesaurusLink']) && count($facetValues) > (int) $facetParams['per_page']): ?>
                     <?php // No "see more" button: paginate from load (pagination enabled). ?>
                     <div class="facet-see-more">
                         <button type="button" class="button facet-see-more-or-less facet-paginate-onload" hidden="hidden" aria-controls="<?= $facetElementsId ?>" data-default-count="0" data-per-page="<?= (int) $facetParams['per_page'] ?>" data-label-page="<?= $escapeAttr($translate('Page')) ?>" data-label-page-prev="<?= $escapeAttr($translate('Previous page')) ?>" data-label-page-next="<?= $escapeAttr($translate('Next page')) ?>"></button>

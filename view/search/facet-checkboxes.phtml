@@ -22,7 +22,7 @@ $isTree = is_array($tree);
     <?php foreach ($facetValues as $facetValue):
         $escapedValue = $escapeAttr($facetValue['value']);
         $escapedId = $name . '[]' . $escapedValue;
-        $label = $displayCount
+        $label = $displayCount && ($facetValue['count'] ?? null) !== null
             ? sprintf('<span>%s <span class="count">(%s)</span></span>', $escape($facetValue['label']), $formatNumber($facetValue['count']))
             : $escape($facetValue['label']);
         $treeVal = $isTree ? $tree[$facetValue['value']] ?? null : null;

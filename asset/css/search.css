@@ -555,6 +555,9 @@
         }
     }
 
+    .facet-pagination[hidden] {
+        display: none;
+    }
     .facet-pagination {
         display: flex;
         justify-content: center;

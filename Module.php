@@ -786,6 +786,21 @@ class Module extends AbstractModule
                                     ],
                                 ],
                             ],
+                            'facet' => [
+                                'type' => \Laminas\Router\Http\Literal::class,
+                                'options' => [
+                                    'route' => '/facet',
+                                    'defaults' => [
+                                        '__NAMESPACE__' => 'AdvancedSearch\Controller',
+                                        '__ADMIN__' => true,
+                                        'controller' => \AdvancedSearch\Controller\SearchController::class,
+                                        'action' => 'facet',
+                                        'id' => $searchConfigId,
+                                        'page-slug' => $searchConfigSlug,
+                                        'search-slug' => $searchConfigSlug,
+                                    ],
+                                ],
+                            ],
                             'form' => [
                                 'type' => \Laminas\Router\Http\Literal::class,
                                 'options' => [
@@ -847,6 +862,21 @@ class Module extends AbstractModule
                             '__SITE__' => true,
                             'controller' => \AdvancedSearch\Controller\SearchController::class,
                             'action' => 'suggest',
+                            'id' => $searchConfigId,
+                            'page-slug' => $searchConfigSlug,
+                            'search-slug' => $searchConfigSlug,
+                        ],
+                    ],
+                ],
+                'facet' => [
+                    'type' => \Laminas\Router\Http\Literal::class,
+                    'options' => [
+                        'route' => '/facet',
+                        'defaults' => [
+                            '__NAMESPACE__' => 'AdvancedSearch\Controller',
+                            '__SITE__' => true,
+                            'controller' => \AdvancedSearch\Controller\SearchController::class,
+                            'action' => 'facet',
                             'id' => $searchConfigId,
                             'page-slug' => $searchConfigSlug,
                             'search-slug' => $searchConfigSlug,

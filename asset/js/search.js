@@ -1630,6 +1630,10 @@ $(function() {
         // Filter facet values via the search input (CheckboxSearch type).
         $searchFacets.on('input', '.facet-search-input', function() {
             const input = $(this);
+            // The facets loaded by batch are filtered by the server.
+            if (input.closest('[data-lazy-url]').length) {
+                return;
+            }
             const filter = input.val().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
             const facet = input.closest('.facet');
             const seeMore = facet.find('.facet-see-more-or-less');
@@ -1674,6 +1678,139 @@ $(function() {
             });
         });
     }
+
+    /**
+     * Facets loaded by batch from the server, displayed step by step or page by
+     * page, with a filter queried on the server.
+     */
+    $('.facet-elements[data-lazy-url]').each(function() {
+        const container = $(this);
+        const list = container.find('ul.facet-items').first();
+        const input = container.find('.facet-search-input');
+        const more = container.find('.facet-batch-more');
+        const pagination = container.find('.facet-batch-pagination');
+        const step = Number(container.data('step')) || 10;
+        const isPaginated = String(container.data('paginate')) === '1';
+        const initial = {html: list.html(), offset: Number(container.data('offset')) || 0, hasMore: String(container.data('has-more')) === '1'};
+        const state = {offset: initial.offset, hasMore: initial.hasMore, shown: step, page: 1, contains: '', loading: null, requestId: 0};
+
+        const items = () => list.children('.facet-item');
+        const checkedItems = () => items().filter((index, item) => $(item).find('input[type=checkbox]').prop('checked'));
+        const itemValue = (item) => $(item).find('input[type=checkbox]').val() ?? $(item).find('a').attr('href');
+
+        const display = function() {
+            const all = items();
+            const start = isPaginated ? (state.page - 1) * step : 0;
+            const end = isPaginated ? start + step : state.shown;
+            all.each(function(index) {
+                const isChecked = !isPaginated && $(this).find('input[type=checkbox]').prop('checked');
+                $(this).prop('hidden', (index < start || index >= end) && !isChecked);
+            });
+            if (isPaginated) {
+                const totalPages = state.hasMore ? null : Math.max(1, Math.ceil(all.length / step));
+                pagination.prop('hidden', state.page === 1 && all.length <= step && !state.hasMore);
+                pagination.find('.facet-page-current').text(state.page);
+                pagination.find('.page-count').text(totalPages ? ' / ' + totalPages : '');
+                pagination.find('.facet-batch-prev').prop('disabled', state.page <= 1);
+                pagination.find('.facet-batch-next').prop('disabled', all.length <= end && !state.hasMore);
+            } else {
+                more.prop('hidden', all.length <= end && !state.hasMore);
+            }
+            // Load the next batch before the end of the loaded values.
+            if (state.hasMore && !state.loading && all.length - end <= step) {
+                load(false);
+            }
+        };
+
+        const load = function(isReplace) {
+            const requestId = ++state.requestId;
+            const url = new URL(container.data('lazy-url'), window.location.href);
+            url.searchParams.set('facet_offset', isReplace ? 0 : state.offset);
+            if (state.contains.length) {
+                url.searchParams.set('facet_contains', state.contains);
+            }
+            state.loading = fetch(url, {headers: {'X-Requested-With': 'XMLHttpRequest'}})
+                .then((response) => response.ok ? response.json() : Promise.reject(response.status))
+                .then((json) => {
+                    if (requestId !== state.requestId || json.status !== 'success') {
+                        return;
+                    }
+                    // The template of the facet may wrap the items.
+                    const batch = $('<div>').html(json.data.html).find('li.facet-item');
+                    if (isReplace) {
+                        // The checked values are kept, else they would not be
+                        // submitted with the form.
+                        const checked = checkedItems();
+                        list.empty().append(checked);
+                    }
+                    const existing = new Set(items().map((index, item) => itemValue(item)).get());
+                    batch.each(function() {
+                        if (!existing.has(itemValue(this))) {
+                            list.append(this);
+                        }
+                    });
+                    state.offset = Number(json.data.offset) || 0;
+                    state.hasMore = !!json.data.has_more;
+                })
+                .catch(() => {
+                    state.hasMore = false;
+                })
+                .finally(() => {
+                    if (requestId === state.requestId) {
+                        state.loading = null;
+                        display();
+                    }
+                });
+            return state.loading;
+        };
+
+        more.on('click', function() {
+            state.shown += step;
+            display();
+        });
+        pagination.on('click', '.facet-batch-prev', function() {
+            state.page = Math.max(1, state.page - 1);
+            display();
+        });
+        pagination.on('click', '.facet-batch-next', function() {
+            ++state.page;
+            display();
+        });
+
+        let timer = null;
+        input.on('input', function() {
+            clearTimeout(timer);
+            timer = setTimeout(function() {
+                state.contains = input.val().trim();
+                state.shown = step;
+                state.page = 1;
+                state.loading = null;
+                if (!state.contains.length) {
+                    ++state.requestId;
+                    const checked = checkedItems();
+                    list.html(initial.html);
+                    const values = new Set(items().map((index, item) => itemValue(item)).get());
+                    // The checked values are kept, else they would not be
+                    // submitted with the form.
+                    $(checked.get().reverse()).each(function() {
+                        const value = itemValue(this);
+                        if (values.has(value)) {
+                            list.find('input[type=checkbox]').filter((index, element) => element.value === value).prop('checked', true);
+                        } else {
+                            list.prepend(this);
+                        }
+                    });
+                    state.offset = initial.offset;
+                    state.hasMore = initial.hasMore;
+                    display();
+                    return;
+                }
+                load(true);
+            }, 300);
+        });
+
+        display();
+    });
 
     const rangeDoubles = document.querySelectorAll('.range-double');
 

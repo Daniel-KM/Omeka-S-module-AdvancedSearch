@@ -26,7 +26,7 @@ $isTree = is_array($tree);
         <a href="<?= $escapeAttr($facetValue['url']) ?>">
             <span>
                 <?= $escape($facetValue['label']) ?>
-                <?php if ($displayCount): ?>
+                <?php if ($displayCount && ($facetValue['count'] ?? null) !== null): ?>
                 <span class="count">(<?= $formatNumber($facetValue['count']) ?>)</span>
                 <?php endif; ?>
             </span>

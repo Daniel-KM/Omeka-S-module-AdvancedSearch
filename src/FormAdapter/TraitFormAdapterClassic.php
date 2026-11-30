@@ -532,6 +532,35 @@ trait TraitFormAdapterClassic
         return $query;
     }
 
+    /**
+     * Check if the values of a facet are loaded by batch.
+     *
+     * The trees need all values to build the hierarchy.
+     */
+    public static function isFacetLoadedByBatch(array $facetConfig): bool
+    {
+        $type = (string) ($facetConfig['type'] ?? '');
+        return $type === 'CheckboxFilter'
+            || (!empty($facetConfig['paginate']) && in_array($type, ['', 'Checkbox', 'Link'], true));
+    }
+
+    /**
+     * Get the number of values displayed at each step or page of a facet.
+     */
+    public static function facetBatchStep(array $facetConfig): int
+    {
+        return (int) (empty($facetConfig['paginate']) ? ($facetConfig['more'] ?? 0) : ($facetConfig['per_page'] ?? 0)) ?: 10;
+    }
+
+    /**
+     * Get the number of values of a facet loaded by batch, a multiple of steps.
+     */
+    public static function facetBatchSize(array $facetConfig): int
+    {
+        $step = static::facetBatchStep($facetConfig);
+        return (int) (ceil(100 / $step) * $step);
+    }
+
     public function toResponse(array $request, ?SiteRepresentation $site = null): Response
     {
         /**
@@ -772,7 +801,21 @@ trait TraitFormAdapterClassic
                 // 'list' => null,
                 'display_count' => false,
             ];
+            if ($this->facetBatch) {
+                $searchConfigSettings['facet']['facets'] = array_intersect_key(
+                    $searchConfigSettings['facet']['facets'],
+                    [$this->facetBatch['name'] => null]
+                );
+            }
             foreach ($searchConfigSettings['facet']['facets'] as &$facetConfig) {
+                // The batch of values of a facet is limited to the maximum.
+                if ($this->facetBatch) {
+                    $maxValues = (int) ($facetConfig['limit'] ?? 0);
+                    $batchLimit = (int) $this->facetBatch['limit'];
+                    $facetConfig['limit'] = $maxValues > 0 && ($batchLimit <= 0 || $batchLimit > $maxValues)
+                        ? $maxValues
+                        : $batchLimit;
+                }
                 if ($site
                     && !empty($facetConfig['language_site'])
                     && ($facetConfig['language_site'] === 'site'

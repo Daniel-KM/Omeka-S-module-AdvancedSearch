@@ -104,6 +104,7 @@ return [
     'view_helpers' => [
         'invokables' => [
             'facetActives' => View\Helper\FacetActives::class,
+            'facetBatch' => View\Helper\FacetBatch::class,
             'facetCheckboxes' => View\Helper\FacetCheckboxes::class,
             'facetCheckboxesFilter' => View\Helper\FacetCheckboxesFilter::class,
             'facetCheckboxesTree' => View\Helper\FacetCheckboxesTree::class,

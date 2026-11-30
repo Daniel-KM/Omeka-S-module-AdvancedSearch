@@ -74,6 +74,20 @@ abstract class AbstractFormAdapter implements FormAdapterInterface
         return $this;
     }
 
+    /**
+     * @var array|null Name and limit of the only facet to query.
+     */
+    protected $facetBatch = null;
+
+    /**
+     * Query only one facet with a specific limit, for a batch of its values.
+     */
+    public function setFacetBatch(?array $facetBatch): self
+    {
+        $this->facetBatch = $facetBatch;
+        return $this;
+    }
+
     public function getConfigFormClass(): ?string
     {
         return $this->configFormClass;

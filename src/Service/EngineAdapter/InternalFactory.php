@@ -11,6 +11,7 @@ class InternalFactory implements FactoryInterface
     public function __invoke(ContainerInterface $services, $requestedName, ?array $options = null)
     {
         return new Internal(
+            $services->get('Omeka\Connection'),
             $services->get('Common\EasyMeta'),
             $services->get('MvcTranslator')
         );

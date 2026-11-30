@@ -426,6 +426,11 @@ return [
         'See more', // @translate
         'Try to map automatically the metadata and the properties that are not mapped yet with the fields of the index', // @translate
         '[Edit below]', // @translate
+        // Numeric data types used in the labels of sort fields.
+        'duration', // @translate
+        'integer', // @translate
+        'interval', // @translate
+        'timestamp', // @translate
     ],
     'advanced_search_engine_adapters' => [
         'factories' => [

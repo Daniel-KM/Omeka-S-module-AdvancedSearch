@@ -3,10 +3,16 @@
 namespace AdvancedSearch\EngineAdapter;
 
 use Common\Stdlib\EasyMeta;
+use Doctrine\DBAL\Connection;
 use Laminas\I18n\Translator\TranslatorInterface;
 
 class Internal extends AbstractEngineAdapter
 {
+    /**
+     * @var \Doctrine\DBAL\Connection
+     */
+    protected $connection;
+
     /**
      * @var \Common\Stdlib\EasyMeta
      */
@@ -26,8 +32,9 @@ class Internal extends AbstractEngineAdapter
 
     protected $querierClass = \AdvancedSearch\Querier\InternalQuerier::class;
 
-    public function __construct(EasyMeta $easyMeta, TranslatorInterface $translator)
+    public function __construct(Connection $connection, EasyMeta $easyMeta, TranslatorInterface $translator)
     {
+        $this->connection = $connection;
         $this->easyMeta = $easyMeta;
         $this->translator = $translator;
     }
@@ -100,6 +107,16 @@ class Internal extends AbstractEngineAdapter
                 $sortFields[$name] = [
                     'name' => $name,
                     'label' => $fieldLabel ? $fieldLabel . ' ' . $labelDirection : '',
+                ];
+            }
+        }
+
+        foreach ($this->getNumericSortFields() as $fieldName => $fieldLabel) {
+            foreach ($directionLabels as $direction => $labelDirection) {
+                $name = $fieldName . ' ' . $direction;
+                $sortFields[$name] = [
+                    'name' => $name,
+                    'label' => $fieldLabel . ' ' . $labelDirection,
                 ];
             }
         }
@@ -211,7 +228,58 @@ class Internal extends AbstractEngineAdapter
             $sortFields[$name]['options'] = $options;
         }
 
+        $options = [];
+        foreach ($this->getNumericSortFields() as $fieldName => $fieldLabel) {
+            foreach ($directionLabels as $direction => $labelDirection) {
+                $options[$fieldName . ' ' . $direction] = $fieldLabel . ' ' . $labelDirection;
+            }
+        }
+        if ($options) {
+            $sortFields['numeric'] = [
+                'label' => 'Numeric values', // @translate
+                'options' => $options,
+            ];
+        }
+
         return $sortFields;
+    }
+
+    /**
+     * Get the numeric sorts of the module NumericDataTypes for used properties.
+     *
+     * The keys are the sorts of the module, like "numeric:integer:12".
+     */
+    protected function getNumericSortFields(): array
+    {
+        static $numericFields;
+
+        if (isset($numericFields)) {
+            return $numericFields;
+        }
+
+        $numericFields = [];
+        $propertyLabels = $this->easyMeta->propertyLabels();
+        $propertyTerms = array_flip($this->easyMeta->propertyIds());
+        foreach (['integer', 'timestamp', 'interval', 'duration'] as $type) {
+            if (!$this->easyMeta->dataTypeName('numeric:' . $type)) {
+                continue;
+            }
+            $propertyIds = $this->connection->executeQuery(
+                "SELECT DISTINCT `property_id` FROM `numeric_data_types_$type`"
+            )->fetchFirstColumn();
+            foreach ($propertyIds as $propertyId) {
+                $term = $propertyTerms[$propertyId] ?? null;
+                if ($term) {
+                    $numericFields["numeric:$type:$propertyId"] = sprintf(
+                        '%1$s (%2$s)',
+                        $this->translator->translate($propertyLabels[$term] ?? $term),
+                        $this->translator->translate($type)
+                    );
+                }
+            }
+        }
+
+        return $numericFields;
     }
 
     protected function getDefaultFields(): array

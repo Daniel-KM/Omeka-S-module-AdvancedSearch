@@ -14,7 +14,7 @@ $urlHelper = $plugins->get('url');
 $basePath = $plugins->get('basePath');
 
 $isGuest = !$this->userIsAllowed('Omeka\Controller\Admin\Index', 'index');
-$hasGuest = $plugins->has('GuestWidget');
+$hasGuest = $plugins->has('guestWidget');
 
 $this->headLink()
     ->prependStylesheet($this->assetUrl('css/user-bar.css', 'Omeka'))

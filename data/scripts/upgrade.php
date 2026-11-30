@@ -4634,6 +4634,43 @@ if (version_compare($oldVersion, '3.4.68', '<')) {
     }
 }
 
+if (version_compare($oldVersion, '3.4.70', '<')) {
+    // The lists of values of the search forms are now cached.
+    $settings->set('advancedsearch_values_cache_reset', time());
+
+    // The old checkbox of the partial word search stored "1" or "0" as string,
+    // that the upgrade to 3.4.65 skipped. A missing value is the full text.
+    $configs = $connection->fetchAllAssociative(
+        'SELECT `id`, `settings` FROM `search_config` ORDER BY `id` ASC'
+    );
+    $partialWords = [];
+    foreach ($configs as $configRow) {
+        $configSettings = json_decode((string) $configRow['settings'], true) ?: [];
+        $partialWord = $configSettings['q']['default_search_partial_word'] ?? null;
+        if (in_array($partialWord, ['', 'start', 'anywhere'], true)) {
+            continue;
+        }
+        $partialWord = in_array($partialWord, ['1', 1, true], true) ? '1' : '';
+        $configSettings['q']['default_search_partial_word'] = $partialWord === '1' ? 'anywhere' : '';
+        $connection->executeStatement(
+            'UPDATE `search_config` SET `settings` = :settings WHERE `id` = :id',
+            [
+                'settings' => json_encode($configSettings, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                'id' => $configRow['id'],
+            ]
+        );
+        if ($partialWord === '1') {
+            $partialWords[] = (int) $configRow['id'];
+        }
+    }
+    if ($partialWords) {
+        $messenger->addWarning(new PsrMessage(
+            'The search on a partial word anywhere in the values is slow on big bases. The search on the beginning of the words uses the index of the full text and is hundreds of times quicker. Check the search pages #{ids}.', // @translate
+            ['ids' => implode(', #', $partialWords)]
+        ));
+    }
+}
+
 // This block of the version 3.4.66 is the last one, after the newer versions:
 // it stores the new version of the module before dispatching the reindexing of
 // the suggesters, because the job runs in another process that loads the module

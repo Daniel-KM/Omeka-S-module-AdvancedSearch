@@ -1,0 +1,59 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var array $query
+ * @var string $resourceType
+ *
+ * Same as core template, with:
+ * - sort by any used property, the default sorts being listed first;
+ * - use chosen-select;
+ * - use radio for the sort order, without default value;
+ * - short echo.
+ */
+
+use Laminas\Form\Element;
+
+$plugins = $this->getHelperPluginManager();
+$status = $plugins->get('status');
+$translate = $plugins->get('translate');
+$fieldSelect = $plugins->get('fieldSelect');
+
+$sortConfigContext = $status->isAdminRequest() ? 'admin' : ($status->isSiteRequest() ? 'public' : 'none');
+$sortConfigResourceType = ['itemSet' => 'item_sets', 'media' => 'media'][$resourceType] ?? 'items';
+$sortConfig = $this->browse()->getBrowseService()->getSortConfig($sortConfigContext, $sortConfigResourceType);
+
+$sortOrder = new Element\Radio('sort_order');
+$sortOrder
+    ->setLabelAttributes(['class' => 'type-radio'])
+    ->setValueOptions([
+        'asc' => 'Ascending', // @translate
+        'desc' => 'Descending', // @translate
+    ])
+    ->setValue((!isset($query['sort_order_default']) && isset($query['sort_order'])) ? strtolower((string) $query['sort_order']) : '')
+    ->setAttribute('aria-label', $translate('Sort order'));
+?>
+
+<div class="field" id="sort_field" role="group" aria-labelledby="sort-group-label">
+    <div class="field-meta">
+        <label id="sort-group-label"><?= $translate('Sort') ?></label>
+    </div>
+    <div class="inputs">
+        <?= $fieldSelect([
+            'type' => \Common\Form\Element\OptionalPropertySelect::class,
+            'name' => 'sort_by',
+            'options' => [
+                'empty_option' => 'Select sort by…', // @translate
+                'prepend_value_options' => $sortConfig,
+                'term_as_value' => true,
+                'query' => ['used' => true],
+            ],
+            'attributes' => [
+                'value' => (!isset($query['sort_by_default']) && isset($query['sort_by'])) ? $query['sort_by'] : '',
+                'aria-label' => $translate('Sort by'),
+                'class' => 'chosen-select',
+                'data-placeholder' => $translate('Select sort by…'),
+            ],
+        ]) ?>
+        <?= $this->formRadio($sortOrder) ?>
+    </div>
+</div>

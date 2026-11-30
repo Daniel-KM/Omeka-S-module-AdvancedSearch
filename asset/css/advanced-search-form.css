@@ -85,6 +85,17 @@
             height: 36px;
             line-height: 34px;
         }
+        /* The improved sort uses chosen and radios. */
+        & #sort_field {
+            & .chosen-container-single .chosen-single {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            & .inputs label {
+                display: inline-block;
+                margin-right: 1.5em;
+            }
+        }
         /* Make chosen behave like native selects in flex. */
         & .chosen-container {
             display: block;

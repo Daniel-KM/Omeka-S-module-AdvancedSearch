@@ -578,6 +578,13 @@ return [
             'common/advanced-search/sort' => [
                 'label' => 'Sort', // @translate
             ],
+            'common/advanced-search/sort-improved' => [
+                'module' => 'AdvancedSearch',
+                'label' => 'Sort *', // @translate
+                'default_admin' => false,
+                'default_site' => false,
+                'improve' => 'common/advanced-search/sort',
+            ],
             'common/advanced-search/fulltext' => [
                 'label' => 'Full text', // @translate
             ],

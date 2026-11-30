@@ -63,12 +63,15 @@ $(function() {
         queryTextMainType.prop('disabled', !isTypeMainType);
         isTypeMainType ? queryTextMainType.show() : queryTextMainType.hide();
         if (hasChosenSelect) {
-            queryTextDataType.chosen('destroy');
-            queryTextDataType.find('+ .chosen-container').remove();
-            queryTextDataType.chosen(chosenOptions);
-            queryTextMainType.chosen('destroy');
-            queryTextMainType.find('+ .chosen-container').remove();
-            queryTextMainType.chosen(chosenOptions);
+            // Chosen is set only on a displayed select, else its container is
+            // displayed anyway.
+            [[queryTextDataType, isTypeDataType], [queryTextMainType, isTypeMainType]].forEach(([select, isDisplayed]) => {
+                select.chosen('destroy');
+                select.next('.chosen-container').remove();
+                if (isDisplayed) {
+                    select.chosen(chosenOptions);
+                }
+            });
         }
     };
 

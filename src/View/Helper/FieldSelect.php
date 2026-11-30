@@ -24,10 +24,12 @@ class FieldSelect extends AbstractHelper
 
     /**
      * Render a html Select with all fields.
+     *
+     * Another type of select can be set, for example a property select.
      */
     public function __invoke(array $spec = []): string
     {
-        $spec['type'] = AdvancedSearchElement\FieldSelect::class;
+        $spec['type'] ??= AdvancedSearchElement\FieldSelect::class;
         if (!isset($spec['options']['empty_option'])) {
             $spec['options']['empty_option'] = 'Select metadata…'; // @translate
         }

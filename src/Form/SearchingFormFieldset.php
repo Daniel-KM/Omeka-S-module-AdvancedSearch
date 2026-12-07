@@ -62,36 +62,6 @@ class SearchingFormFieldset extends Fieldset
                 ],
             ])
             ->add([
-                'name' => 'o:block[__blockIndex__][o:data][facets]',
-                'type' => OmekaElement\ArrayTextarea::class,
-                'options' => [
-                    'label' => 'Facets', // @translate
-                    'info' => 'Facets of the search page to display in this block, in this order, one by line, with an optional label after "=". When empty, the facets set for the site, else all the facets, are displayed.', // @translate
-                    'as_key_value' => true,
-                ],
-                'attributes' => [
-                    'id' => 'searching-form-facets',
-                    'rows' => 5,
-                    'placeholder' => <<<'TXT'
-                        categorie = Genre du titre
-                        datation
-                        TXT,
-                ],
-            ])
-            ->add([
-                'name' => 'o:block[__blockIndex__][o:data][filters]',
-                'type' => OmekaElement\ArrayTextarea::class,
-                'options' => [
-                    'label' => 'Filters', // @translate
-                    'info' => 'Same as the facets, for the filters of the search form.', // @translate
-                    'as_key_value' => true,
-                ],
-                'attributes' => [
-                    'id' => 'searching-form-filters',
-                    'rows' => 5,
-                ],
-            ])
-            ->add([
                 'name' => 'o:block[__blockIndex__][o:data][autoscroll]',
                 'type' => Element\Checkbox::class,
                 'options' => [

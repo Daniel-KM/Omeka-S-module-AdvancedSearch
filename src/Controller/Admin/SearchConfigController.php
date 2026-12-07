@@ -1167,10 +1167,6 @@ class SearchConfigController extends AbstractActionController
             if (is_array($redirects) && in_array($searchConfig->slug(), $redirects, true)) {
                 $result[$siteId][] = 'Redirect of some item sets'; // @translate
             }
-            $hidden = $siteSettings->get('advancedsearch_hidden_query_filters_per_config', [], $siteId);
-            if (is_array($hidden) && !empty($hidden[$searchConfigId])) {
-                $result[$siteId][] = 'Hidden query filters'; // @translate
-            }
         }
 
         return $result;

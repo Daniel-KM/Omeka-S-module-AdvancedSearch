@@ -1214,7 +1214,7 @@ class SearchConfigController extends AbstractActionController
                 } elseif (isset($sites[$siteId])) {
                     $labels[] = sprintf(
                         '<a href="%s">%s</a>',
-                        $escape($sites[$siteId]->adminUrl('settings')),
+                        $escape($sites[$siteId]->adminUrl('edit') . '#site-settings'),
                         $escape($sites[$siteId]->title())
                     );
                 }

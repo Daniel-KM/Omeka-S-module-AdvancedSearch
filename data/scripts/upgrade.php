@@ -3743,23 +3743,16 @@ if (version_compare($oldVersion, '3.4.63', '<')) {
 }
 
 if (version_compare($oldVersion, '3.4.64', '<')) {
-    // The format of the search config settings changed: when the module
-    // SearchSolr is installed, its directory must contain version 3.5.70 or
-    // above, so it can be upgraded to read the new format right after this
-    // upgrade.
-    $searchSolrVersion = $connection->fetchOne("SELECT `version` FROM `module` WHERE `id` = 'SearchSolr'");
-    if ($searchSolrVersion) {
-        if (!$this->isModuleVersionAtLeast('SearchSolr', '3.5.70')) {
-            $message = new PsrMessage(
-                'The module SearchSolr is installed: update its directory to version {version} or above before upgrading the module AdvancedSearch, then upgrade it.', // @translate
-                ['version' => '3.5.70']
-            );
-            $messenger->addError($message);
-            throw new \Omeka\Module\Exception\ModuleCannotInstallException((string) $message->setTranslator($translator));
+    // The format of the search config settings changed. An older SearchSolr
+    // cannot read it, so it is disabled instead of blocking this upgrade. The
+    // message is added at the end of the upgrade.
+    $searchSolrIsActive = $connection->fetchOne("SELECT `is_active` FROM `module` WHERE `id` = 'SearchSolr'");
+    if ($searchSolrIsActive !== false && !$this->isModuleVersionAtLeast('SearchSolr', '3.5.70')) {
+        $searchSolrMinVersion = '3.5.70';
+        if ($searchSolrIsActive) {
+            $connection->executeStatement("UPDATE `module` SET `is_active` = 0 WHERE `id` = 'SearchSolr'");
+            $searchSolrDisabled = true;
         }
-        $messenger->addWarning(new PsrMessage(
-            'The module SearchSolr must be upgraded immediately after this upgrade.' // @translate
-        ));
     }
 
 
@@ -4670,6 +4663,124 @@ if (version_compare($oldVersion, '3.4.70', '<')) {
         ));
     }
 }
+if (version_compare($oldVersion, '3.4.71', '<')) {
+    // A search config may be a variant of another one, whose settings are
+    // inherited. The block may be replayed, so the column is checked.
+    $hasParent = (bool) $connection->executeQuery("SHOW COLUMNS FROM `search_config` LIKE 'parent_id'")->fetchOne();
+    if (!$hasParent) {
+        $connection->executeStatement('ALTER TABLE `search_config` ADD `parent_id` INT DEFAULT NULL AFTER `engine_id`');
+        $connection->executeStatement('CREATE INDEX IDX_D684063727ACA70 ON `search_config` (`parent_id`)');
+        $connection->executeStatement('ALTER TABLE `search_config` ADD CONSTRAINT FK_D684063727ACA70 FOREIGN KEY (`parent_id`) REFERENCES `search_config` (`id`)');
+    }
+
+    // The site setting "advancedsearch_hidden_query_filters_per_config" is
+    // replaced by a variant of the search config with the hidden filters,
+    // used by the site in place of the search config. The variant keeps the
+    // slug, because the routes are defined per site.
+    require_once dirname(__DIR__, 2) . '/src/Stdlib/SearchResources.php';
+    $configsById = [];
+    foreach ($connection->fetchAllAssociative('SELECT * FROM `search_config` ORDER BY `id` ASC') as $row) {
+        $configsById[(int) $row['id']] = $row;
+    }
+    $configSettingNames = [
+        'advancedsearch_main_config',
+        'advancedsearch_items_config',
+        'advancedsearch_media_config',
+        'advancedsearch_item_sets_config',
+        'advancedsearch_item_sets_browse_config',
+        'advancedsearch_items_browse_config',
+    ];
+    $createdVariants = [];
+    $skippedFilters = [];
+    $rows = $connection->fetchAllAssociative(
+        "SELECT `site_id`, `value` FROM `site_setting` WHERE `id` = 'advancedsearch_hidden_query_filters_per_config'"
+    );
+    foreach ($rows as $row) {
+        $siteId = (int) $row['site_id'];
+        $perConfig = json_decode((string) $row['value'], true);
+        $siteSettings->setTargetId($siteId);
+        $siteConfigIds = array_map('intval', (array) $siteSettings->get('advancedsearch_configs', []));
+        foreach (is_array($perConfig) ? $perConfig : [] as $slug => $extraFilters) {
+            if (is_string($extraFilters)) {
+                parse_str(ltrim($extraFilters, "? \t\n\r\0\x0B"), $extraFilters);
+            }
+            if (!is_array($extraFilters) || !$extraFilters) {
+                continue;
+            }
+            // The config of the site with this slug, else any config.
+            $config = null;
+            foreach ($configsById as $id => $configRow) {
+                if ($configRow['slug'] === (string) $slug && (!$config || in_array($id, $siteConfigIds, true))) {
+                    $config = $configRow;
+                }
+            }
+            if (!$config) {
+                $skippedFilters[] = sprintf('%s: %s = %s', $connection->fetchOne('SELECT `slug` FROM `site` WHERE `id` = ?', [$siteId]), $slug, preg_replace('~\\[\\d+\\]~', '[]', urldecode(http_build_query($extraFilters))));
+                continue;
+            }
+            $configId = (int) $config['id'];
+            $configSettings = json_decode((string) $config['settings'], true) ?: [];
+            $hiddenFilters = $configSettings['request']['hidden_query_filters'] ?? [];
+            $configSettings['request']['hidden_query_filters'] = \AdvancedSearch\Stdlib\SearchResources::normalizeHiddenQueryFilters(
+                $hiddenFilters ? array_merge_recursive($hiddenFilters, $extraFilters) : $extraFilters
+            );
+            $siteSlug = (string) $connection->fetchOne('SELECT `slug` FROM `site` WHERE `id` = ?', [$siteId]);
+            $connection->insert('search_config', [
+                'engine_id' => $config['engine_id'],
+                'parent_id' => $configId,
+                'name' => mb_substr(sprintf('%s (%s)', $config['name'], $siteSlug), 0, 190),
+                'slug' => $config['slug'],
+                'form_adapter' => $config['form_adapter'],
+                'settings' => json_encode($configSettings, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                'created' => (new \DateTime())->format('Y-m-d H:i:s'),
+            ]);
+            $variantId = (int) $connection->lastInsertId();
+            $createdVariants[] = $variantId;
+
+            // Use the variant in the site.
+            $siteSettings->set('advancedsearch_configs', array_values(array_unique(array_map(
+                fn ($id) => $id === $configId ? $variantId : $id,
+                array_map('intval', (array) $siteSettings->get('advancedsearch_configs', []))
+            ))));
+            foreach ($configSettingNames as $name) {
+                if ((int) $siteSettings->get($name) === $configId) {
+                    $siteSettings->set($name, $variantId);
+                }
+            }
+            $blocks = $connection->fetchAllAssociative(
+                "SELECT `b`.`id`, `b`.`data` FROM `site_page_block` `b` JOIN `site_page` `p` ON `p`.`id` = `b`.`page_id` WHERE `p`.`site_id` = ? AND `b`.`layout` = 'searchingForm'",
+                [$siteId]
+            );
+            foreach ($blocks as $block) {
+                $data = json_decode((string) $block['data'], true) ?: [];
+                if ((int) ($data['search_config'] ?? 0) === $configId) {
+                    $data['search_config'] = is_int($data['search_config']) ? $variantId : (string) $variantId;
+                    $connection->update('site_page_block', ['data' => json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)], ['id' => $block['id']]);
+                }
+            }
+        }
+    }
+    $connection->executeStatement("DELETE FROM `site_setting` WHERE `id` = 'advancedsearch_hidden_query_filters_per_config'");
+    if ($createdVariants) {
+        // The routes are registered from this map.
+        $settings->set('advancedsearch_all_configs', array_map('strval', $connection
+            ->executeQuery('SELECT `id`, `slug` FROM `search_config` ORDER BY `id` ASC')
+            ->fetchAllKeyValue()));
+        $messenger->addWarning(new PsrMessage(
+            'The hidden filters of the search pages set per site are replaced by variants of the search pages, used by the sites: #{ids}.', // @translate
+            ['ids' => implode(', #', $createdVariants)]
+        ));
+    }
+    if ($skippedFilters) {
+        $message = new PsrMessage(
+            'These hidden filters set per site were removed, because their search page does not exist: {list}.', // @translate
+            ['list' => implode('; ', $skippedFilters)]
+        );
+        $messenger->addWarning($message);
+        $logger->warn($message->getMessage(), $message->getContext());
+    }
+}
+
 
 // This block of the version 3.4.66 is the last one, after the newer versions:
 // it stores the new version of the module before dispatching the reindexing of
@@ -4736,4 +4847,23 @@ if (version_compare($oldVersion, '3.4.66', '<')) {
             ['ids' => implode(', #', $reindexed)]
         ));
     }
+}
+
+// SearchSolr depends on the format of the search pages, so it should be
+// upgraded after this module.
+$searchSolrModule = $services->get('Omeka\ModuleManager')->getModule('SearchSolr');
+if (!empty($searchSolrDisabled)) {
+    $messenger->addWarning(new PsrMessage(
+        'The module SearchSolr was disabled, because its version cannot read the new format of the search pages: update its directory to version {version} or above, upgrade it, then enable it again.', // @translate
+        ['version' => $searchSolrMinVersion]
+    ));
+} elseif (!empty($searchSolrMinVersion)) {
+    $messenger->addWarning(new PsrMessage(
+        'The module SearchSolr cannot read the new format of the search pages: update its directory to version {version} or above, then upgrade it.', // @translate
+        ['version' => $searchSolrMinVersion]
+    ));
+} elseif ($searchSolrModule && $searchSolrModule->getState() === \Omeka\Module\Manager::STATE_NEEDS_UPGRADE) {
+    $messenger->addWarning(new PsrMessage(
+        'The module SearchSolr must be upgraded too.' // @translate
+    ));
 }

@@ -22,9 +22,12 @@ class SettingsFieldset extends Fieldset
 
     protected $label = 'Advanced Search (admin board)'; // @translate
 
+    /**
+     * The group "search" is the core one, for the standard search of Omeka.
+     */
     protected $elementGroups = [
-        'search_general' => 'Search', // @translate
-        'advanced_search' => 'Advanced Search (module)', // @translate
+        'search' => 'Standard search', // @translate
+        'advanced_search' => 'Search pages and engines (module Advanced Search)', // @translate
     ];
 
     public function init(): void
@@ -32,6 +35,7 @@ class SettingsFieldset extends Fieldset
         $this
             ->setAttribute('id', 'advanced-search')
             ->setOption('element_groups', $this->elementGroups)
+            ->setOption('element_groups_order', ['general', 'display', 'editing', 'search', 'advanced_search'])
 
             ->initSearchFields()
 
@@ -62,9 +66,9 @@ class SettingsFieldset extends Fieldset
                 'name' => 'advancedsearch_fulltextsearch_alto',
                 'type' => Element\Checkbox::class,
                 'options' => [
-                    'element_group' => 'search_general',
-                    'label' => 'Add xml alto text to full text search', // @translate
-                    'info' => 'Allow to search text stored in xml alto files without including it in a property.', // @translate
+                    'element_group' => 'search',
+                    'label' => 'Index the text of the alto media in the full-text search', // @translate
+                    'info' => 'Medias with the media type "application/alto+xml", uploaded or created by the module Iiif Search with the destination "media". The alto files that are not medias (destination "file" of Iiif Search) are not indexed. Applied when the resources are saved: reindex the full-text search for the existing ones. Without effect on Solr, that has its own option.', // @translate
                 ],
                 'attributes' => [
                     'id' => 'advancedsearch_fulltextsearch_alto',
@@ -146,7 +150,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'advancedsearch_sort_alphabets',
                 'type' => CommonElement\ArrayTextarea::class,
                 'options' => [
-                    'element_group' => 'search_general',
+                    'element_group' => 'search',
                     'label' => 'Alphabets to sort properties', // @translate
                     'info' => 'One property by line, with its letters in the order of the alphabet, separated by a space, or with a custom vocab, for example "cidoc:P149_is_identified_by = customvocab:3". Upper and lower cases are sorted together. The other characters are sorted before the letters.', // @translate
                     'as_key_value' => true,
@@ -161,7 +165,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'advancedsearch_sort_ignore',
                 'type' => Element\Text::class,
                 'options' => [
-                    'element_group' => 'search_general',
+                    'element_group' => 'search',
                     'label' => 'Characters ignored to sort with an alphabet', // @translate
                     'info' => 'Characters separated by a space, for example the brackets of restitutions.', // @translate
                 ],

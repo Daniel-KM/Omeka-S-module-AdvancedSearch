@@ -83,6 +83,9 @@ class FallbackQuerier implements QuerierInterface
     {
         $this->querier && $this->querier->setQuery($query);
         $this->internalQuerier->setQuery($query);
+        // Each querier sets itself as the querier of the query: keep this one,
+        // else later requests of the query use the unprepared internal one.
+        $query->setQuerier($this);
         return $this;
     }
 

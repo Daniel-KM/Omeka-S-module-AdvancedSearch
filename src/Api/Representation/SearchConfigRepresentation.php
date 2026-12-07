@@ -73,6 +73,7 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
             'o:name' => $this->resource->getName(),
             'o:slug' => $this->resource->getSlug(),
             'o:search_engine' => $this->searchEngine()->getReference()->jsonSerialize(),
+            'o:parent' => $this->parent() ? $this->parent()->getReference()->jsonSerialize() : null,
             'o:form_adapter' => $this->resource->getFormAdapter(),
             'o:settings' => $this->resource->getSettings(),
             'o:created' => $getDateTimeJsonLd($this->resource->getCreated()),
@@ -175,6 +176,28 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
     public function slug(): ?string
     {
         return $this->resource->getSlug();
+    }
+
+    /**
+     * Get the search config whose settings are inherited, when it is a variant.
+     */
+    public function parent(): ?SearchConfigRepresentation
+    {
+        $parent = $this->resource->getParent();
+        return $parent
+            ? $this->getAdapter('search_configs')->getRepresentation($parent)
+            : null;
+    }
+
+    /**
+     * List the variants of this search config.
+     *
+     * @return SearchConfigRepresentation[]
+     */
+    public function variants(): array
+    {
+        return $this->getServiceLocator()->get('Omeka\ApiManager')
+            ->search('search_configs', ['parent_id' => $this->id()])->getContent();
     }
 
     public function searchEngine(): ?\AdvancedSearch\Api\Representation\SearchEngineRepresentation
@@ -281,7 +304,7 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
         // The mode is a global option of the facets, added to each facet to
         // simplify theming.
         if ($mainName === 'facet' && $name === 'facets' && is_array($result)) {
-            $mode = $this->resource->getSettings()['facet']['mode'] ?? 'button';
+            $mode = ($this->resource->getSettings() ?: [])['facet']['mode'] ?? 'button';
             foreach ($result as &$facet) {
                 if (is_array($facet)) {
                     $facet['mode'] ??= $mode;
@@ -318,7 +341,7 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
             return $this->settingsOfSite;
         }
 
-        $settings = $this->resource->getSettings();
+        $settings = ($this->resource->getSettings() ?: []);
         foreach (['facets' => ['facet', 'facets'], 'filters' => ['form', 'filters']] as $type => [$main, $sub]) {
             if (empty($settings[$main][$sub]) || !is_array($settings[$main][$sub])) {
                 continue;
@@ -369,7 +392,7 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
      */
     public function advancedFilterSettings(): array
     {
-        $settings = $this->resource->getSettings();
+        $settings = ($this->resource->getSettings() ?: []);
         $filters = $settings['form']['filters'] ?? [];
         $advanced = [];
         foreach ($filters as $key => $filter) {
@@ -397,7 +420,7 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
     public function subSubSetting(string $mainName, string $name, string $subName, $default = null)
     {
         [$mainName, $name, $subName] = $this->settingCheckName($mainName, $name, $subName);
-        return $this->resource->getSettings()[$mainName][$name][$subName] ?? $default;
+        return $this->settingsOfSite()[$mainName][$name][$subName] ?? $default;
     }
 
     /**

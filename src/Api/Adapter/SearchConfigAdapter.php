@@ -31,6 +31,7 @@
 namespace AdvancedSearch\Api\Adapter;
 
 use AdvancedSearch\Entity\SearchEngine;
+use AdvancedSearch\Stdlib\SearchConfigVariants;
 use Common\Stdlib\PsrMessage;
 use Doctrine\ORM\QueryBuilder;
 use Omeka\Api\Adapter\AbstractEntityAdapter;
@@ -81,6 +82,10 @@ class SearchConfigAdapter extends AbstractEntityAdapter
     public function buildQuery(QueryBuilder $qb, array $query): void
     {
         $expr = $qb->expr();
+
+        if (isset($query['parent_id']) && $query['parent_id'] !== '') {
+            $qb->andWhere($expr->eq('omeka_root.parent', $this->createNamedParameter($qb, (int) $query['parent_id'])));
+        }
 
         if (isset($query['engine_id'])) {
             $searchEngineAlias = $this->createAlias();
@@ -158,8 +163,33 @@ class SearchConfigAdapter extends AbstractEntityAdapter
         if ($this->shouldHydrate($request, 'o:form_adapter')) {
             $entity->setFormAdapter($request->getValue('o:form_adapter'));
         }
+        if ($this->shouldHydrate($request, 'o:parent')) {
+            $parent = $request->getValue('o:parent');
+            $parentId = is_array($parent) ? (int) ($parent['o:id'] ?? 0) : (int) $parent;
+            $entity->setParent($parentId ? $entityManager->find(\AdvancedSearch\Entity\SearchConfig::class, $parentId) : null);
+        }
         if ($this->shouldHydrate($request, 'o:settings')) {
-            $entity->setSettings($request->getValue('o:settings') ?? []);
+            $oldSettings = $entity->getSettings() ?: [];
+            $newSettings = $request->getValue('o:settings') ?? [];
+            $entity->setSettings($newSettings);
+            // The options of the variants that were not customized follow the
+            // changes of their parent.
+            if ($entity->getId() && $oldSettings !== $newSettings) {
+                $variants = $entityManager->getRepository(\AdvancedSearch\Entity\SearchConfig::class)->findBy(['parent' => $entity->getId()]);
+                foreach ($variants as $variant) {
+                    $variant->setSettings(SearchConfigVariants::propagate($oldSettings, $newSettings, $variant->getSettings() ?: []));
+                }
+            }
+        }
+        // A variant uses the index of its parent and starts as a full copy.
+        $parent = $entity->getParent();
+        if ($parent) {
+            $entity
+                ->setEngine($parent->getEngine())
+                ->setFormAdapter($parent->getFormAdapter());
+            if (!$entity->getSettings()) {
+                $entity->setSettings($parent->getSettings() ?: []);
+            }
         }
         $this->updateTimestamps($request, $entity);
     }
@@ -177,5 +207,39 @@ class SearchConfigAdapter extends AbstractEntityAdapter
                 ['search_slug' => $slug]
             ));
         }
+
+        // Only one level of inheritance is managed.
+        $parent = $entity->getParent();
+        if ($parent) {
+            if ($parent === $entity || ($entity->getId() && $parent->getId() === $entity->getId())) {
+                $errorStore->addError('o:parent', 'A search page cannot be a variant of itself.'); // @translate
+            } elseif ($parent->getParent()) {
+                $errorStore->addError('o:parent', 'A search page cannot be a variant of a variant.'); // @translate
+            } elseif ($entity->getId() && $this->countVariants($entity->getId())) {
+                $errorStore->addError('o:parent', 'A search page with variants cannot be a variant.'); // @translate
+            }
+        }
+    }
+
+    public function delete(Request $request)
+    {
+        $entity = $this->findEntity($request->getId(), $request);
+        if ($this->countVariants($entity->getId())) {
+            throw new \Omeka\Api\Exception\ValidationException(
+                $this->getTranslator()->translate('A search page with variants cannot be deleted: delete its variants first.') // @translate
+            );
+        }
+        return parent::delete($request);
+    }
+
+    /**
+     * Count the variants of a search config.
+     */
+    public function countVariants(int $searchConfigId): int
+    {
+        return (int) $this->getEntityManager()->getConnection()->executeQuery(
+            'SELECT COUNT(*) FROM `search_config` WHERE `parent_id` = :id',
+            ['id' => $searchConfigId]
+        )->fetchOne();
     }
 }

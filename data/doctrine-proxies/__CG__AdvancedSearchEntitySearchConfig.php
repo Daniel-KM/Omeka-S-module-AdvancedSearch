@@ -67,10 +67,10 @@ class SearchConfig extends \AdvancedSearch\Entity\SearchConfig implements \Doctr
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', 'id', 'name', 'slug', 'engine', 'formAdapter', 'settings', 'created', 'modified'];
+            return ['__isInitialized__', 'id', 'name', 'slug', 'engine', 'parent', 'formAdapter', 'settings', 'created', 'modified'];
         }
 
-        return ['__isInitialized__', 'id', 'name', 'slug', 'engine', 'formAdapter', 'settings', 'created', 'modified'];
+        return ['__isInitialized__', 'id', 'name', 'slug', 'engine', 'parent', 'formAdapter', 'settings', 'created', 'modified'];
     }
 
     /**
@@ -190,6 +190,28 @@ class SearchConfig extends \AdvancedSearch\Entity\SearchConfig implements \Doctr
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'getId', []);
 
         return parent::getId();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setParent(?\AdvancedSearch\Entity\SearchConfig $parent): \AdvancedSearch\Entity\SearchConfig
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setParent', [$parent]);
+
+        return parent::setParent($parent);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getParent(): ?\AdvancedSearch\Entity\SearchConfig
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getParent', []);
+
+        return parent::getParent();
     }
 
     /**

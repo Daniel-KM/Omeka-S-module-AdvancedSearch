@@ -84,6 +84,20 @@ class SearchConfig extends AbstractEntity
     protected $engine;
 
     /**
+     * Search config whose settings are inherited, when this one is a variant.
+     *
+     * @var SearchConfig|null
+     *
+     * @ManyToOne(
+     *     targetEntity=SearchConfig::class
+     * )
+     * @JoinColumn(
+     *     nullable=true
+     * )
+     */
+    protected $parent;
+
+    /**
      * @var string
      *
      * @Column(
@@ -129,6 +143,17 @@ class SearchConfig extends AbstractEntity
     public function getId()
     {
         return $this->id;
+    }
+
+    public function setParent(?SearchConfig $parent): self
+    {
+        $this->parent = $parent;
+        return $this;
+    }
+
+    public function getParent(): ?SearchConfig
+    {
+        return $this->parent;
     }
 
     public function setName(string $name): self

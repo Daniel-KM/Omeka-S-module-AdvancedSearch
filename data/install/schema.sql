@@ -11,6 +11,7 @@ CREATE TABLE `search_engine` (
 CREATE TABLE `search_config` (
     `id` INT AUTO_INCREMENT NOT NULL,
     `engine_id` INT NOT NULL,
+    `parent_id` INT DEFAULT NULL,
     `name` VARCHAR(190) NOT NULL,
     `slug` VARCHAR(190) NOT NULL,
     `form_adapter` VARCHAR(190) NOT NULL,
@@ -18,6 +19,7 @@ CREATE TABLE `search_config` (
     `created` DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
     `modified` DATETIME DEFAULT NULL,
     INDEX IDX_D684063E78C9C0A (`engine_id`),
+    INDEX IDX_D684063727ACA70 (`parent_id`),
     PRIMARY KEY(`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;
 
@@ -53,6 +55,7 @@ CREATE TABLE `search_suggestion_site` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB;
 
 ALTER TABLE `search_config` ADD CONSTRAINT FK_D684063E78C9C0A FOREIGN KEY (`engine_id`) REFERENCES `search_engine` (`id`) ON DELETE CASCADE;
+ALTER TABLE `search_config` ADD CONSTRAINT FK_D684063727ACA70 FOREIGN KEY (`parent_id`) REFERENCES `search_config` (`id`);
 ALTER TABLE `search_suggester` ADD CONSTRAINT FK_F64D915AE78C9C0A FOREIGN KEY (`engine_id`) REFERENCES `search_engine` (`id`) ON DELETE CASCADE;
 ALTER TABLE `search_suggestion` ADD CONSTRAINT `FK_536C3D170913F08` FOREIGN KEY (`suggester_id`) REFERENCES `search_suggester` (`id`) ON DELETE CASCADE;
 ALTER TABLE `search_suggestion_site` ADD CONSTRAINT `FK_B99A0399A41BB822` FOREIGN KEY (`suggestion_id`) REFERENCES `search_suggestion` (`id`) ON DELETE CASCADE;

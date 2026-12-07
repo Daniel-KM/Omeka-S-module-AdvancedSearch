@@ -775,6 +775,13 @@ return [
                 'resource_type' => ['item_sets'],
             ],
 
+            // From module Folksonomy.
+            'common/tag-advanced-search' => [
+                'module' => 'Folksonomy',
+                'label' => 'Tags', // @translate
+                'resource_type' => ['items', 'item_sets', 'media'],
+            ],
+
             // From module Numeric Data Type.
             // The partial is used only in search items, but data are available
             // anywhere.

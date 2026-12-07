@@ -57,10 +57,11 @@ class SiteSettingsFieldset extends Fieldset
     protected $label = 'Advanced Search (module)'; // @translate
 
     /**
-     * The group "search" is the core one, for the standard search of Omeka.
+     * Not the core group "search": its fieldset id duplicates the quick search
+     * of the admin header, whose styles break the fields.
      */
     protected $elementGroups = [
-        'search' => 'Standard search', // @translate
+        'standard_search' => 'Standard search (module Advanced Search)', // @translate
         'advanced_search' => 'Search pages and engines (module Advanced Search)', // @translate
     ];
 
@@ -69,7 +70,7 @@ class SiteSettingsFieldset extends Fieldset
         $this
             ->setAttribute('id', 'advanced-search')
             ->setOption('element_groups', $this->elementGroups)
-            ->setOption('element_groups_order', ['general', 'language', 'browse', 'show', 'search', 'advanced_search'])
+            ->setOption('element_groups_order', ['general', 'language', 'browse', 'show', 'search', 'standard_search', 'advanced_search'])
 
             ->initSearchFields()
 

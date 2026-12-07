@@ -630,6 +630,33 @@ class SearchConfigController extends AbstractActionController
         return $settings;
     }
 
+    /**
+     * Create a variant of a search config, that follows its changes.
+     */
+    public function variantAction()
+    {
+        /** @var \AdvancedSearch\Api\Representation\SearchConfigRepresentation $searchConfig */
+        $searchConfig = $this->api()->read('search_configs', ['id' => $this->params('id')])->getContent();
+        if ($searchConfig->parent()) {
+            $this->messenger()->addError('A variant cannot have variants.'); // @translate
+            return $this->redirect()->toRoute('admin/search-manager');
+        }
+
+        $slugs = $this->api()->search('search_configs', [], ['returnScalar' => 'slug'])->getContent();
+        $variant = $this->api()->create('search_configs', [
+            'o:name' => sprintf($this->translate('%s (variant)'), $searchConfig->name()), // @translate
+            'o:slug' => $this->generateUniqueSlug($searchConfig->slug(), $slugs),
+            'o:parent' => $searchConfig->id(),
+        ])->getContent();
+
+        $this->messenger()->addSuccess(new PsrMessage(
+            'Variant "{new_name}" of search page "{name}" created. Change only the options specific to the variant: the other ones follow the parent.', // @translate
+            ['name' => $searchConfig->name(), 'new_name' => $variant->name()]
+        ));
+
+        return $this->redirect()->toUrl($variant->adminUrl('edit'));
+    }
+
     public function copyAction()
     {
         $id = $this->params('id');
@@ -657,6 +684,8 @@ class SearchConfigController extends AbstractActionController
             'o:search_engine' => $searchConfig->searchEngine() ? $searchConfig->searchEngine()->id() : null,
             'o:form_adapter' => $searchConfig->formAdapterName(),
             'o:settings' => $searchConfig->settings(),
+            // The copy of a variant is a variant of the same parent.
+            'o:parent' => $searchConfig->parent() ? $searchConfig->parent()->id() : null,
         ];
 
         /** @var \AdvancedSearch\Api\Representation\SearchConfigRepresentation $newSearchConfig */

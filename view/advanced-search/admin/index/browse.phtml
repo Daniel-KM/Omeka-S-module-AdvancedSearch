@@ -99,7 +99,9 @@ $hasSolr = class_exists(\SearchSolr\Module::class, false);
 // Group the search pages and the suggesters by their engine, so the relation to
 // the engine is readable at a glance in the tables below.
 $byEngineName = fn ($a, $b) => [$a->searchEngine()->name(), $a->name()] <=> [$b->searchEngine()->name(), $b->name()];
-usort($searchConfigs, $byEngineName);
+// The variants are listed below their parent.
+$configSortKey = fn ($c) => [$c->searchEngine()->name(), $c->parent() ? $c->parent()->name() : $c->name(), (bool) $c->parent(), $c->name()];
+usort($searchConfigs, fn ($a, $b) => $configSortKey($a) <=> $configSortKey($b));
 usort($suggesters, $byEngineName);
 
 // Modules fill columns (url, status) and actions of each engine, without a
@@ -279,8 +281,11 @@ $engineDetails = $this->trigger('view.browse.engine_details', ['searchEngines' =
                         }
                     }
                 ?>
-                <tr>
+                <tr<?= $searchConfig->parent() ? ' class="search-config-variant"' : '' ?>>
                     <td>
+                        <?php if ($searchConfig->parent()): ?>
+                        <span class="search-config-variant-of" title="<?= $escape(sprintf($translate('Variant of %s'), $searchConfig->parent()->name())) ?>">↳</span>
+                        <?php endif; ?>
                         <span><?= $searchConfig->name() ?></span>
                         <ul class="actions">
                             <?php if ($openUrl): ?>
@@ -301,6 +306,16 @@ $engineDetails = $this->trigger('view.browse.engine_details', ['searchEngines' =
                                     'data-confirm-message' => $translate('Are you sure you want to copy this search page?'),
                                 ]) ?>
                             </li>
+                            <?php if (!$searchConfig->parent()): ?>
+                            <li>
+                                <?= $searchConfig->link('', 'variant', [
+                                    'class' => 'o-icon- fas fa-code-branch copy-search-config',
+                                    'aria-label' => $translate('Create a variant'),
+                                    'title' => $translate('Create a variant'),
+                                    'data-confirm-message' => $translate('Create a variant of this search page? The variant follows the changes of this page, except the options changed in the variant.'),
+                                ]) ?>
+                            </li>
+                            <?php endif; ?>
                             <li>
                                 <?= $searchConfig->link('', 'edit', [
                                     'class' => 'o-icon-edit',

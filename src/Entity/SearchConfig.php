@@ -178,13 +178,13 @@ class SearchConfig extends AbstractEntity
         return $this->slug;
     }
 
-    public function setEngine(SearchEngine $engine): self
+    public function setEngine(?SearchEngine $engine): self
     {
         $this->engine = $engine;
         return $this;
     }
 
-    public function getEngine(): SearchEngine
+    public function getEngine(): ?SearchEngine
     {
         return $this->engine;
     }

@@ -348,7 +348,7 @@ class SearchConfigConfigureForm extends Form implements EventManagerAwareInterfa
                 'options' => [
                     'label' => 'Url of the endpoint', // @translate
                     // @see https://solr.apache.org/guide/suggester.html#suggest-request-handler-parameters
-                    'info' => 'External endpoint, for example Solr, quicker. Append the needed params.', // @translate
+                    'info' => 'External endpoint with the needed params, for example the Solr suggester, quicker but that requires to check security.', // @translate
                 ],
                 'attributes' => [
                     'id' => 'q_suggest_url',

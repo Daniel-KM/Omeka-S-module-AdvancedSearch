@@ -24,6 +24,61 @@ $(function() {
     const hasChosenSelect = typeof $.fn.chosen === 'function';
 
     /**
+     * Highlight the options of a variant that differ from its parent.
+     *
+     * A path like "facet/facets/categorie/label" is the field named
+     * "facet[facets][categorie][label]", else its nearest parent field.
+     */
+    const variant = window.AdvancedSearch && window.AdvancedSearch.variant;
+    if (variant) {
+        const form = document.getElementById('search-config-edit-form') || document.querySelector('form');
+        const fieldName = (parts) => parts[0] + parts.slice(1).map((part) => '[' + part + ']').join('');
+        const findControls = (name) => [...form.querySelectorAll('[name]')].filter((el) => el.name === name || el.name === name + '[]');
+        const parentValue = (parts) => parts.reduce((value, part) => (value && typeof value === 'object') ? value[part] : undefined, variant.parentSettings);
+        const setValue = (controls, value) => {
+            controls.forEach((control) => {
+                if (control.type === 'checkbox') {
+                    control.checked = Array.isArray(value) ? value.includes(control.value) : !!value && value !== '0';
+                } else if (control.type === 'radio') {
+                    control.checked = String(control.value) === String(value ?? '');
+                } else if (control.multiple) {
+                    [...control.options].forEach((option) => { option.selected = Array.isArray(value) && value.map(String).includes(option.value); });
+                } else if (control.type !== 'hidden') {
+                    control.value = value ?? '';
+                }
+                control.dispatchEvent(new Event('change', {bubbles: true}));
+                if (hasChosenSelect) $(control).trigger('chosen:updated');
+            });
+        };
+        variant.differences.forEach(function(path) {
+            const parts = path.split('/');
+            for (let length = parts.length; length > 0; length--) {
+                const controls = findControls(fieldName(parts.slice(0, length)));
+                if (!controls.length) continue;
+                const field = controls[0].closest('.field') || controls[0].parentElement;
+                if (field.classList.contains('variant-differs')) break;
+                field.classList.add('variant-differs');
+                field.title = variant.differsLabel;
+                // The value can be reset only when it is the option itself.
+                const value = parentValue(parts);
+                if (length === parts.length && (value === undefined || value === null || typeof value !== 'object' || Array.isArray(value))) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'button variant-reset';
+                    button.textContent = variant.resetLabel;
+                    button.addEventListener('click', function() {
+                        setValue(findControls(fieldName(parts)), value);
+                        field.classList.remove('variant-differs');
+                        button.remove();
+                    });
+                    (field.querySelector('.field-meta') || field).appendChild(button);
+                }
+                break;
+            }
+        });
+    }
+
+    /**
      * Fill the selects of the fields on demand from the shared lists.
      *
      * The capture runs before chosen opens its list on click or focus.

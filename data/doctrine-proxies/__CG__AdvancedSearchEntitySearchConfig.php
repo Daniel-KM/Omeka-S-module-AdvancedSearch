@@ -261,7 +261,7 @@ class SearchConfig extends \AdvancedSearch\Entity\SearchConfig implements \Doctr
     /**
      * {@inheritDoc}
      */
-    public function setEngine(\AdvancedSearch\Entity\SearchEngine $engine): \AdvancedSearch\Entity\SearchConfig
+    public function setEngine(?\AdvancedSearch\Entity\SearchEngine $engine): \AdvancedSearch\Entity\SearchConfig
     {
 
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setEngine', [$engine]);
@@ -272,7 +272,7 @@ class SearchConfig extends \AdvancedSearch\Entity\SearchConfig implements \Doctr
     /**
      * {@inheritDoc}
      */
-    public function getEngine(): \AdvancedSearch\Entity\SearchEngine
+    public function getEngine(): ?\AdvancedSearch\Entity\SearchEngine
     {
 
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'getEngine', []);

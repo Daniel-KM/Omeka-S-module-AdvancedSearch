@@ -181,6 +181,56 @@ $lightenFieldSelects($form);
 
 <?= $this->pageTitle(sprintf($translate('Search page "%1$s" (%2$s)'), $searchConfig->name(), $searchConfig->slug()), 1, $translate('Search manager')) ?>
 
+<?php
+// For a variant, the options that differ from the parent are highlighted (see
+// advanced-search-manager.js) and the items of the parent that are missing in
+// a selection of facets, filters or sorts are listed.
+$parent = $searchConfig->parent();
+if ($parent):
+    $parentSettings = $parent->settings();
+    $ownSettings = $searchConfig->settings();
+    $differences = \AdvancedSearch\Stdlib\SearchConfigVariants::differences($parentSettings, $ownSettings);
+    $missingItems = [];
+    foreach (\AdvancedSearch\Stdlib\SearchConfigVariants::SELECTION_LISTS as $listPath) {
+        [$main, $sub] = explode('/', $listPath);
+        $parentItems = $parentSettings[$main][$sub] ?? [];
+        $ownItems = $ownSettings[$main][$sub] ?? [];
+        foreach (array_diff_key(is_array($parentItems) ? $parentItems : [], is_array($ownItems) ? $ownItems : []) as $name => $item) {
+            $missingItems[$listPath][$name] = is_array($item) ? ($item['label'] ?? $name) : (string) $item;
+        }
+    }
+    $listLabels = [
+        'facet/facets' => $translate('Facets'),
+        'form/filters' => $translate('Filters'),
+        'results/sort_list' => $translate('Sorts'),
+    ];
+    $this->headScript()->appendScript(sprintf(
+        'window.AdvancedSearch.variant = %s;',
+        json_encode([
+            'differences' => $differences,
+            'parentSettings' => $parentSettings,
+            'resetLabel' => $translate('Value of the parent'),
+            'differsLabel' => $translate('Differs from the parent'),
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG)
+    ));
+?>
+<div class="messages search-config-variant-notice">
+    <p>
+        <?= sprintf(
+            $translate('This search page is a variant of %1$s: it follows its changes, except the options changed here. %2$d options differ from the parent and are highlighted.'),
+            $parent->link($parent->name(), 'edit'),
+            count($differences)
+        ) ?>
+    </p>
+    <?php foreach ($missingItems as $listPath => $items): ?>
+    <p>
+        <?= $escape(sprintf($translate('%s of the parent not used in this variant:'), $listLabels[$listPath])) ?>
+        <?= $escape(implode(', ', array_map(fn ($name, $label) => $label === '' || $label === $name ? $name : "$label ($name)", array_keys($items), $items))) ?>
+    </p>
+    <?php endforeach; ?>
+</div>
+<?php endif; ?>
+
 <?= $this->form()->openTag($form) ?>
 
 <div id="page-actions">

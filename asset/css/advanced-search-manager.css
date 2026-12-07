@@ -778,3 +778,27 @@
     font-size: 0.875em;
     margin-inline-start: 22px;
 }
+
+@media all {
+    /* Variants of search pages. */
+    .search-config-variant td:first-child {
+        padding-left: 1.5em;
+    }
+    .search-config-variant-of {
+        margin-right: 0.3em;
+        color: #777;
+    }
+    .search-config-variant-notice {
+        margin-bottom: 1em;
+    }
+    .variant-differs {
+        border-left: 4px solid #e88d00;
+        padding-left: 8px;
+        background-color: #fff8ec;
+    }
+    .variant-reset {
+        display: block;
+        margin-top: 0.5em;
+        font-size: 0.85em;
+    }
+}

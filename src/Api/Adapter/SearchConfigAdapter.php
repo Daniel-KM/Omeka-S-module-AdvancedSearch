@@ -208,6 +208,13 @@ class SearchConfigAdapter extends AbstractEntityAdapter
             ));
         }
 
+        if (!$entity->getEngine()) {
+            $errorStore->addError('o:search_engine', 'The search engine is required.'); // @translate
+        }
+        if (!$entity->getFormAdapter()) {
+            $errorStore->addError('o:form_adapter', 'The form is required.'); // @translate
+        }
+
         // Only one level of inheritance is managed.
         $parent = $entity->getParent();
         if ($parent) {

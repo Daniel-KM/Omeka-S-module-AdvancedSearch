@@ -78,8 +78,22 @@ class SearchConfigForm extends Form
             ])
 
             ->add([
+                'name' => 'o:parent',
+                'type' => CommonElement\OptionalSelect::class,
+                'options' => [
+                    'label' => 'Variant of', // @translate
+                    'info' => 'A variant is a copy of a search page that follows its changes, except the options changed in the variant. The search engine and the form are the ones of the parent.', // @translate
+                    'value_options' => $this->getParentOptions(),
+                    'empty_option' => 'None: independent search page', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'parent',
+                ],
+            ])
+
+            ->add([
                 'name' => 'o:search_engine',
-                'type' => Element\Select::class,
+                'type' => CommonElement\OptionalSelect::class,
                 'options' => [
                     'label' => 'Search engine', // @translate
                     'value_options' => $this->getSearchEngineOptions(),
@@ -87,13 +101,12 @@ class SearchConfigForm extends Form
                 ],
                 'attributes' => [
                     'id' => 'search_engine',
-                    'required' => true,
                 ],
             ])
 
             ->add([
                 'name' => 'o:form_adapter',
-                'type' => Element\Select::class,
+                'type' => CommonElement\OptionalSelect::class,
                 'options' => [
                     'label' => 'Form', // @translate
                     'value_options' => $this->getFormsOptions(),
@@ -101,7 +114,6 @@ class SearchConfigForm extends Form
                 ],
                 'attributes' => [
                     'id' => 'form_adapter',
-                    'required' => true,
                 ],
             ])
 
@@ -162,6 +174,22 @@ class SearchConfigForm extends Form
     {
         $this->formAdapterManager = $formAdapterManager;
         return $this;
+    }
+
+    /**
+     * Get the search pages that may be parents, so not the variants.
+     */
+    protected function getParentOptions(): array
+    {
+        $options = [];
+        /** @var \AdvancedSearch\Api\Representation\SearchConfigRepresentation[] $searchConfigs */
+        $searchConfigs = $this->apiManager->search('search_configs', ['sort_by' => 'name'])->getContent();
+        foreach ($searchConfigs as $searchConfig) {
+            if (!$searchConfig->parent()) {
+                $options[$searchConfig->id()] = sprintf('%s (%s)', $searchConfig->name(), $searchConfig->slug());
+            }
+        }
+        return $options;
     }
 
     protected function getSearchEngineOptions(): array

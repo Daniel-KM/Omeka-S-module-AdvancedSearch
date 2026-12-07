@@ -790,11 +790,49 @@
     }
     .search-config-variant-notice {
         margin-bottom: 1em;
+        padding: 0.5em 1em;
+        border-left: 4px solid #e88d00;
+        background-color: #fff8ec;
+    }
+    .search-config-variant-notice p {
+        margin: 0.3em 0;
+    }
+    .search-config-variant-notice > ul {
+        margin: 0.3em 0;
+        padding-inline-start: 1.2em;
+    }
+    .search-config-variant-notice ul ul {
+        margin: 0.2em 0 0.5em;
+    }
+    .variant-add-item {
+        display: inline-block;
+        margin-inline-end: 1em;
+    }
+    .variant-add-item .button {
+        padding: 0 0.6em;
+        font-size: 0.85em;
     }
     .variant-differs {
         border-left: 4px solid #e88d00;
         padding-left: 8px;
         background-color: #fff8ec;
+    }
+    .variant-badge {
+        display: inline-block;
+        margin-inline-start: 0.4em;
+        padding: 0 0.4em;
+        border-radius: 3px;
+        font-size: 0.8em;
+        color: #fff;
+        background-color: #e88d00;
+    }
+    .variant-badge-added {
+        background-color: #2c7a4b;
+    }
+    .section-nav a.variant-differs-tab::after {
+        content: " •";
+        color: #e88d00;
+        font-weight: bold;
     }
     .variant-reset {
         display: block;

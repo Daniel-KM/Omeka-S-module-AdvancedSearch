@@ -2,6 +2,9 @@
 
 namespace AdvancedSearch\Stdlib;
 
+use AdvancedSearch\Entity\SearchConfig;
+use Doctrine\ORM\EntityManager;
+
 /**
  * Report the changes of a search config to its variants.
  *
@@ -22,6 +25,22 @@ class SearchConfigVariants
         'form/filters',
         'results/sort_list',
     ];
+
+    /**
+     * Update the settings of the variants of a search config with its changes.
+     *
+     * The entity manager should be flushed after.
+     */
+    public static function propagateToVariants(EntityManager $entityManager, SearchConfig $searchConfig, array $oldSettings, array $newSettings): void
+    {
+        if (!$searchConfig->getId() || $oldSettings === $newSettings) {
+            return;
+        }
+        $variants = $entityManager->getRepository(SearchConfig::class)->findBy(['parent' => $searchConfig->getId()]);
+        foreach ($variants as $variant) {
+            $variant->setSettings(self::propagate($oldSettings, $newSettings, $variant->getSettings() ?: []));
+        }
+    }
 
     /**
      * Update the settings of a variant with the changes of its parent.
@@ -49,6 +68,13 @@ class SearchConfigVariants
             if (is_array($parentValue) && is_array($variantValue)
                 && !array_is_list($parentValue) && !array_is_list($variantValue)
             ) {
+                // The order of a selection is an option of the variant too.
+                if (in_array($path, self::SELECTION_LISTS, true)
+                    && array_values(array_intersect(array_keys($parentValue), array_keys($variantValue)))
+                        !== array_values(array_intersect(array_keys($variantValue), array_keys($parentValue)))
+                ) {
+                    $paths[] = $path;
+                }
                 $paths = array_merge($paths, self::differences($parentValue, $variantValue, $path));
             } else {
                 $paths[] = $path;
@@ -97,6 +123,81 @@ class SearchConfigVariants
                 continue;
             }
             $result[$key] = self::propagateValue($old[$key] ?? null, $new[$key], $variant[$key], $path === '' ? (string) $key : $path . '/' . $key);
+        }
+        // The order of a selection follows the parent, unless the variant
+        // reordered its items.
+        if (in_array($path, self::SELECTION_LISTS, true)
+            && self::commonOrder($variant, $old) === self::commonOrder($old, $variant)
+        ) {
+            $result = self::reorder($result, array_keys($new));
+        }
+        return $result;
+    }
+
+    /**
+     * Add an item of a selection of the parent to a variant.
+     *
+     * The item is inserted after the previous item of the parent in the
+     * variant, else first.
+     */
+    public static function addItem(array $parent, array $variant, string $listPath, string $name): array
+    {
+        [$main, $sub] = explode('/', $listPath);
+        $parentItems = $parent[$main][$sub] ?? [];
+        if (!in_array($listPath, self::SELECTION_LISTS, true) || !array_key_exists($name, $parentItems)) {
+            return $variant;
+        }
+        $variantItems = $variant[$main][$sub] ?? [];
+        unset($variantItems[$name]);
+        $after = null;
+        foreach (array_keys($parentItems) as $key) {
+            if ((string) $key === $name) {
+                break;
+            }
+            if (array_key_exists($key, $variantItems)) {
+                $after = $key;
+            }
+        }
+        $position = $after === null ? 0 : array_search($after, array_keys($variantItems), true) + 1;
+        $variant[$main][$sub] = array_slice($variantItems, 0, $position, true)
+            + [$name => $parentItems[$name]]
+            + array_slice($variantItems, $position, null, true);
+        return $variant;
+    }
+
+    /**
+     * Get the keys of an array that are in another one, in the first order.
+     */
+    protected static function commonOrder(array $array, array $other): array
+    {
+        return array_values(array_filter(array_keys($array), fn ($key) => array_key_exists($key, $other)));
+    }
+
+    /**
+     * Order an array like a list of keys; the other keys follow their previous
+     * key.
+     */
+    protected static function reorder(array $array, array $order): array
+    {
+        $order = array_values(array_filter($order, fn ($key) => array_key_exists($key, $array)));
+        $result = [];
+        $previous = null;
+        $followers = [];
+        foreach (array_keys($array) as $key) {
+            if (in_array($key, $order, true)) {
+                $previous = $key;
+            } else {
+                $followers[$previous ?? ''][] = $key;
+            }
+        }
+        foreach ($followers[''] ?? [] as $key) {
+            $result[$key] = $array[$key];
+        }
+        foreach ($order as $key) {
+            $result[$key] = $array[$key];
+            foreach ($followers[$key] ?? [] as $follower) {
+                $result[$follower] = $array[$follower];
+            }
         }
         return $result;
     }

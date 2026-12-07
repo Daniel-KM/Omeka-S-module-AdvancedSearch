@@ -36,6 +36,7 @@ use AdvancedSearch\Form\Admin\SearchConfigFacetFieldset;
 use AdvancedSearch\Form\Admin\SearchConfigFilterFieldset;
 use AdvancedSearch\Form\Admin\SearchConfigForm;
 use AdvancedSearch\Form\Admin\SearchConfigImportForm;
+use AdvancedSearch\Stdlib\SearchConfigVariants;
 use AdvancedSearch\Stdlib\SearchResources;
 use Common\Stdlib\PsrMessage;
 use Doctrine\ORM\EntityManager;
@@ -115,12 +116,22 @@ class SearchConfigController extends AbstractActionController
         /** @var \AdvancedSearch\Api\Representation\SearchConfigRepresentation $searchConfig */
         $searchConfig = $this->api()->read('search_configs', ['id' => $id])->getContent();
 
+        // The users who cannot manage the search pages may edit only the
+        // variants used by their sites, without the general settings.
+        if (!$this->userIsAllowed($searchConfig->getEntity(), 'update')) {
+            throw new \Omeka\Mvc\Exception\PermissionDeniedException(
+                $this->translate('You are not allowed to edit this search page.') // @translate
+            );
+        }
+        $canManageAll = $this->userIsAllowed(SearchConfigController::class, 'add');
+
         $importForm = $this->getForm(SearchConfigImportForm::class);
         $importForm->setAttribute('action', $searchConfig->adminUrl('import'));
 
         $view = new ViewModel([
             'searchConfig' => $searchConfig,
-            'importForm' => $importForm,
+            'importForm' => $canManageAll ? $importForm : null,
+            'confirmForm' => $searchConfig->parent() ? $this->getForm(\Omeka\Form\ConfirmForm::class) : null,
         ]);
 
         $searchEngine = $searchConfig->searchEngine();
@@ -137,6 +148,11 @@ class SearchConfigController extends AbstractActionController
         }
 
         $form = $this->getConfigureForm($searchConfig);
+        // The general settings and the sites are managed by administrators.
+        if ($form && !$canManageAll) {
+            $form->remove('settings');
+            $form->remove('sites');
+        }
         if (empty($form)) {
             $message = new PsrMessage(
                 'This engine adapter "{label}" has no config form.', // @translate
@@ -190,6 +206,10 @@ class SearchConfigController extends AbstractActionController
         $settingsPart = $params['settings'] ?? [];
         $sitesPart = $params['sites'] ?? [];
         unset($params['settings'], $params['sites']);
+        if (!$canManageAll) {
+            $settingsPart = [];
+            $sitesPart = null;
+        }
 
         $settings = $this->prepareDataToSave($params);
 
@@ -210,9 +230,11 @@ class SearchConfigController extends AbstractActionController
             'o:search_engine' => $settingsPart['o:search_engine'] ?? null,
             'o:form_adapter' => $settingsPart['o:form_adapter'] ?? null,
         ];
-        $searchConfig = $this->api()
-            ->update('search_configs', $id, $scalarData, [], ['isPartial' => true])
-            ->getContent();
+        if ($canManageAll) {
+            $searchConfig = $this->api()
+                ->update('search_configs', $id, $scalarData, [], ['isPartial' => true])
+                ->getContent();
+        }
 
         // Adapt field references and suggester when the engine changed, so the
         // configuration stays consistent with the new engine's naming.
@@ -227,21 +249,26 @@ class SearchConfigController extends AbstractActionController
             : [];
 
         $searchConfigEntity = $searchConfig->getEntity();
+        $oldSettings = $searchConfigEntity->getSettings() ?: [];
         $searchConfigEntity->setSettings($settings);
+        // The variants follow the changes, except their customized options.
+        SearchConfigVariants::propagateToVariants($this->entityManager, $searchConfigEntity, $oldSettings, $settings);
         $this->entityManager->flush();
 
-        $defaults = $sitesPart['manage_config_default'] ?? [];
-        if (!empty($sitesPart['manage_config_default_admin'])) {
-            $defaults[] = 'admin';
+        if ($sitesPart !== null) {
+            $defaults = $sitesPart['manage_config_default'] ?? [];
+            if (!empty($sitesPart['manage_config_default_admin'])) {
+                $defaults[] = 'admin';
+            }
+            if (!empty($sitesPart['manage_config_default_api'])) {
+                $defaults[] = 'api';
+            }
+            $this->manageSearchConfigSettings(
+                $searchConfig,
+                $sitesPart['manage_config_availability'] ?? [],
+                $defaults
+            );
         }
-        if (!empty($sitesPart['manage_config_default_api'])) {
-            $defaults[] = 'api';
-        }
-        $this->manageSearchConfigSettings(
-            $searchConfig,
-            $sitesPart['manage_config_availability'] ?? [],
-            $defaults
-        );
 
         $this->messenger()->addSuccess((new PsrMessage(
             'Search page {name} saved.', // @translate
@@ -579,7 +606,10 @@ class SearchConfigController extends AbstractActionController
         $this->validateFilters($searchConfig, $settings);
 
         $searchConfigEntity = $searchConfig->getEntity();
+        $oldSettings = $searchConfigEntity->getSettings() ?: [];
         $searchConfigEntity->setSettings($settings);
+        // The variants follow the changes, except their customized options.
+        SearchConfigVariants::propagateToVariants($this->entityManager, $searchConfigEntity, $oldSettings, $settings);
         $this->entityManager->flush();
 
         $this->messenger()->addSuccess(new PsrMessage(
@@ -628,6 +658,38 @@ class SearchConfigController extends AbstractActionController
             return null;
         }
         return $settings;
+    }
+
+    /**
+     * Add to a variant an item of a facets, filters or sorts list of its parent.
+     */
+    public function addParentItemAction()
+    {
+        /** @var \AdvancedSearch\Api\Representation\SearchConfigRepresentation $searchConfig */
+        $searchConfig = $this->api()->read('search_configs', ['id' => $this->params('id')])->getContent();
+        $parent = $searchConfig->parent();
+        $form = $this->getForm(\Omeka\Form\ConfirmForm::class);
+        $form->setData($this->params()->fromPost());
+        if (!$parent
+            || !$this->getRequest()->isPost()
+            || !$form->isValid()
+            || !$this->userIsAllowed($searchConfig->getEntity(), 'update')
+        ) {
+            $this->messenger()->addError('The item cannot be added.'); // @translate
+            return $this->redirect()->toUrl($searchConfig->adminUrl('edit'));
+        }
+
+        $listPath = (string) $this->params()->fromPost('list');
+        $name = (string) $this->params()->fromPost('name');
+        $entity = $searchConfig->getEntity();
+        $entity->setSettings(SearchConfigVariants::addItem($parent->settings(), $entity->getSettings() ?: [], $listPath, $name));
+        $this->entityManager->flush();
+
+        $this->messenger()->addSuccess(new PsrMessage(
+            'The item "{name}" of the parent was added.', // @translate
+            ['name' => $name]
+        ));
+        return $this->redirect()->toUrl($searchConfig->adminUrl('edit') . '#' . strtok($listPath, '/'));
     }
 
     /**

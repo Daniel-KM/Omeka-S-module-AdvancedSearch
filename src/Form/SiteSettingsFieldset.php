@@ -32,6 +32,17 @@ class SiteSettingsFieldset extends Fieldset
      */
     protected $sitePages = [];
 
+    /**
+     * @var string Html with the links to edit the variants of search pages.
+     */
+    protected $variantsInfo = '';
+
+    public function setVariantsInfo(string $variantsInfo): self
+    {
+        $this->variantsInfo = $variantsInfo;
+        return $this;
+    }
+
     public function setSitePages(array $sitePages): self
     {
         $this->sitePages = $sitePages;
@@ -64,6 +75,8 @@ class SiteSettingsFieldset extends Fieldset
                 'options' => [
                     'element_group' => 'advanced_search',
                     'label' => 'Available search pages', // @translate
+                    'info' => $this->variantsInfo ?: null,
+                    'escape_info' => false,
                     'value_options' => $this->searchConfigs,
                 ],
                 'attributes' => [

@@ -700,6 +700,33 @@ class Module extends AbstractModule
                 ],
                 ['read']
             );
+
+        // The users who can update a site can edit the variants of the search
+        // pages used by this site, but not the parents. The role "site_admin"
+        // is already allowed to manage everything.
+        $backendRoles = array_intersect(
+            ['editor', 'reviewer', 'author', 'researcher'],
+            $acl->getRoles()
+        );
+        $acl
+            ->allow(
+                $backendRoles,
+                [\AdvancedSearch\Controller\Admin\SearchConfigController::class],
+                ['edit', 'add-parent-item']
+            )
+            ->allow(
+                $backendRoles,
+                [\AdvancedSearch\Api\Adapter\SearchConfigAdapter::class],
+                ['update']
+            )
+            ->allow(
+                $backendRoles,
+                [\AdvancedSearch\Entity\SearchConfig::class],
+                ['update'],
+                new \AdvancedSearch\Permissions\Assertion\CanEditVariantAssertion(
+                    $this->getServiceLocator()->get('Omeka\EntityManager')
+                )
+            );
     }
 
     protected function addRoutes(): void

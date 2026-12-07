@@ -318,6 +318,8 @@
             if (type) parts.push('<span class="collection-item-type input-type input-type-' + escapeHtml(type.toLowerCase()) + '" title="' + escapeHtml(typeLabel) + '" aria-label="' + escapeHtml(typeLabel) + '"></span>');
             if (label) parts.push('<span class="collection-item-label">' + escapeHtml(label) + '</span>');
             if (field && field !== label) parts.push('<span class="collection-item-field">' + escapeHtml(field) + '</span>');
+            const variant = window.AdvancedSearch && window.AdvancedSearch.variant;
+            if (variant && fieldset.dataset.variantState) parts.push('<span class="variant-badge variant-badge-' + fieldset.dataset.variantState + '">' + escapeHtml(variant.badges[fieldset.dataset.variantState]) + '</span>');
             return parts.length
                 ? parts.join(' ')
                 : '<span class="collection-item-new">' + escapeHtml(collection.dataset.labelNew || t('newItem', 'New item')) + '</span>';

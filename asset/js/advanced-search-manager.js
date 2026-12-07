@@ -27,14 +27,16 @@ $(function() {
      * Highlight the options of a variant that differ from its parent.
      *
      * A path like "facet/facets/categorie/label" is the field named
-     * "facet[facets][categorie][label]", else its nearest parent field.
+     * "facet[facets][categorie][label]", else its nearest parent field. The
+     * items of the facets, filters and sorts get a badge in their list.
      */
     const variant = window.AdvancedSearch && window.AdvancedSearch.variant;
-    if (variant) {
-        const form = document.getElementById('search-config-edit-form') || document.querySelector('form');
+    const form = document.getElementById('search-config-configure-form');
+    if (variant && form) {
         const fieldName = (parts) => parts[0] + parts.slice(1).map((part) => '[' + part + ']').join('');
         const findControls = (name) => [...form.querySelectorAll('[name]')].filter((el) => el.name === name || el.name === name + '[]');
         const parentValue = (parts) => parts.reduce((value, part) => (value && typeof value === 'object') ? value[part] : undefined, variant.parentSettings);
+        const isList = (parts) => variant.selectionLists.includes(parts.slice(0, 2).join('/'));
         const setValue = (controls, value) => {
             controls.forEach((control) => {
                 if (control.type === 'checkbox') {
@@ -50,18 +52,27 @@ $(function() {
                 if (hasChosenSelect) $(control).trigger('chosen:updated');
             });
         };
-        variant.differences.forEach(function(path) {
-            const parts = path.split('/');
+        const markItem = (parts) => {
+            const fieldset = form.querySelector('fieldset[name="' + CSS.escape(fieldName(parts.slice(0, 3))) + '"]');
+            if (!fieldset) return;
+            const added = parentValue(parts.slice(0, 3)) === undefined;
+            if (fieldset.dataset.variantState !== 'added') {
+                fieldset.dataset.variantState = added ? 'added' : 'changed';
+            }
+        };
+        const markField = (parts) => {
             for (let length = parts.length; length > 0; length--) {
                 const controls = findControls(fieldName(parts.slice(0, length)));
                 if (!controls.length) continue;
                 const field = controls[0].closest('.field') || controls[0].parentElement;
-                if (field.classList.contains('variant-differs')) break;
+                if (field.classList.contains('variant-differs')) return;
                 field.classList.add('variant-differs');
                 field.title = variant.differsLabel;
                 // The value can be reset only when it is the option itself.
                 const value = parentValue(parts);
-                if (length === parts.length && (value === undefined || value === null || typeof value !== 'object' || Array.isArray(value))) {
+                if (length === parts.length && value !== undefined
+                    && (value === null || typeof value !== 'object' || Array.isArray(value))
+                ) {
                     const button = document.createElement('button');
                     button.type = 'button';
                     button.className = 'button variant-reset';
@@ -73,7 +84,57 @@ $(function() {
                     });
                     (field.querySelector('.field-meta') || field).appendChild(button);
                 }
-                break;
+                return;
+            }
+        };
+        variant.differences.forEach(function(path) {
+            const parts = path.split('/');
+            if (isList(parts)) {
+                // The order and the removed items are listed in the notice;
+                // an added item is marked in the list only.
+                if (parts.length < 3) return;
+                markItem(parts);
+                if (parts.length > 3) markField(parts);
+                return;
+            }
+            markField(parts);
+        });
+        // The lists of items are built by advanced-search-collection.js, that
+        // displays the badge too when they are rebuilt.
+        form.querySelectorAll('.collection-list > li').forEach(function(li) {
+            const state = li.fieldsetRef && li.fieldsetRef.dataset.variantState;
+            const summary = li.querySelector('.collection-item-summary');
+            if (state && summary && !summary.querySelector('.variant-badge')) {
+                summary.insertAdjacentHTML('beforeend', ' <span class="variant-badge variant-badge-' + state + '">' + variant.badges[state] + '</span>');
+            }
+        });
+        // Adding an item of the parent reloads the page, so confirm when the
+        // form has unsaved changes.
+        let isDirty = false;
+        form.addEventListener('input', () => { isDirty = true; });
+        form.addEventListener('change', (event) => { if (event.isTrusted) isDirty = true; });
+        form.addEventListener('click', (event) => {
+            if (event.target.closest('.variant-reset, .collection-item-up, .collection-item-down, .collection-item-remove, .collection-add')) isDirty = true;
+        });
+        document.querySelectorAll('.variant-add-item').forEach(function(addForm) {
+            addForm.addEventListener('submit', function(event) {
+                if (!isDirty || addForm.dataset.confirmed) return;
+                event.preventDefault();
+                CommonDialog
+                    .dialogConfirm({heading: Omeka.jsTranslate('Search'), message: variant.unsavedMessage})
+                    .then(function(result) {
+                        if (result) {
+                            addForm.dataset.confirmed = '1';
+                            addForm.requestSubmit();
+                        }
+                    });
+            });
+        });
+        document.querySelectorAll('.section-nav a[href^="#"]').forEach(function(link) {
+            const section = document.getElementById(link.getAttribute('href').slice(1));
+            if (section && section.querySelector('.variant-differs, [data-variant-state]')) {
+                link.classList.add('variant-differs-tab');
+                link.title = variant.differsLabel;
             }
         });
     }

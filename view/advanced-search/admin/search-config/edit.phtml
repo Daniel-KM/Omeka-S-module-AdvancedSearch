@@ -183,27 +183,48 @@ $lightenFieldSelects($form);
 
 <?php
 // For a variant, the options that differ from the parent are highlighted (see
-// advanced-search-manager.js) and the items of the parent that are missing in
-// a selection of facets, filters or sorts are listed.
+// advanced-search-manager.js) and summarized here.
 $parent = $searchConfig->parent();
 if ($parent):
     $parentSettings = $parent->settings();
     $ownSettings = $searchConfig->settings();
     $differences = \AdvancedSearch\Stdlib\SearchConfigVariants::differences($parentSettings, $ownSettings);
-    $missingItems = [];
-    foreach (\AdvancedSearch\Stdlib\SearchConfigVariants::SELECTION_LISTS as $listPath) {
-        [$main, $sub] = explode('/', $listPath);
-        $parentItems = $parentSettings[$main][$sub] ?? [];
-        $ownItems = $ownSettings[$main][$sub] ?? [];
-        foreach (array_diff_key(is_array($parentItems) ? $parentItems : [], is_array($ownItems) ? $ownItems : []) as $name => $item) {
-            $missingItems[$listPath][$name] = is_array($item) ? ($item['label'] ?? $name) : (string) $item;
-        }
-    }
     $listLabels = [
         'facet/facets' => $translate('Facets'),
         'form/filters' => $translate('Filters'),
         'results/sort_list' => $translate('Sorts'),
     ];
+    $itemLabel = fn ($name, $item) => is_array($item) && ($item['label'] ?? '') !== '' && $item['label'] !== $name
+        ? sprintf('%s (%s)', $item['label'], $name)
+        : (string) $name;
+    // Per list: reordered, missing in the variant, specific to the variant and
+    // modified items.
+    $lists = [];
+    foreach ($listLabels as $listPath => $listLabel) {
+        [$main, $sub] = explode('/', $listPath);
+        $parentItems = is_array($parentSettings[$main][$sub] ?? null) ? $parentSettings[$main][$sub] : [];
+        $ownItems = is_array($ownSettings[$main][$sub] ?? null) ? $ownSettings[$main][$sub] : [];
+        $modified = array_filter(array_intersect_key($ownItems, $parentItems), fn ($item, $name) => $item !== $parentItems[$name], ARRAY_FILTER_USE_BOTH);
+        $lists[$listPath] = array_filter([
+            'reordered' => in_array($listPath, $differences, true),
+            'missing' => array_diff_key($parentItems, $ownItems),
+            'own' => array_diff_key($ownItems, $parentItems),
+            'modified' => $modified,
+        ]);
+    }
+    $lists = array_filter($lists);
+    // The other options, counted by tab.
+    $tabOfSection = [
+        'settings' => $translate('General'), 'q' => $translate('Simple search'), 'autosuggest' => $translate('Simple search'), 'request' => $translate('Simple search'),
+        'form' => $translate('Advanced search'), 'results' => $translate('Results'), 'facet' => $translate('Facets'), 'index' => $translate('Advanced settings'),
+    ];
+    $otherCounts = [];
+    foreach ($differences as $path) {
+        if (!array_filter(array_keys($listLabels), fn ($listPath) => $path === $listPath || strpos($path, $listPath . '/') === 0)) {
+            $tab = $tabOfSection[strtok($path, '/')] ?? $translate('Advanced settings');
+            $otherCounts[$tab] = ($otherCounts[$tab] ?? 0) + 1;
+        }
+    }
     $this->headScript()->appendScript(sprintf(
         'window.AdvancedSearch.variant = %s;',
         json_encode([
@@ -211,23 +232,64 @@ if ($parent):
             'parentSettings' => $parentSettings,
             'resetLabel' => $translate('Value of the parent'),
             'differsLabel' => $translate('Differs from the parent'),
+            'unsavedMessage' => $translate('The form has unsaved changes, that will be lost. Add the item anyway?'),
+            'selectionLists' => \AdvancedSearch\Stdlib\SearchConfigVariants::SELECTION_LISTS,
+            'badges' => [
+                'added' => $translate('Not in the parent'),
+                'changed' => $translate('Modified'),
+            ],
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG)
     ));
+    $parentName = $this->userIsAllowed($parent->getEntity(), 'update') ? $parent->link($parent->name(), 'edit') : $escape($parent->name());
+    $csrf = isset($confirmForm) ? $confirmForm->get('confirmform_csrf') : null;
 ?>
-<div class="messages search-config-variant-notice">
+<div class="search-config-variant-notice">
     <p>
-        <?= sprintf(
-            $translate('This search page is a variant of %1$s: it follows its changes, except the options changed here. %2$d options differ from the parent and are highlighted.'),
-            $parent->link($parent->name(), 'edit'),
-            count($differences)
-        ) ?>
+        <?= sprintf($translate('This search page is a variant of %s: it follows its changes, except the options changed here.'), $parentName) ?>
+        <?php if (!$differences): ?>
+        <?= $escape($translate('No option differs from the parent.')) ?>
+        <?php endif; ?>
     </p>
-    <?php foreach ($missingItems as $listPath => $items): ?>
-    <p>
-        <?= $escape(sprintf($translate('%s of the parent not used in this variant:'), $listLabels[$listPath])) ?>
-        <?= $escape(implode(', ', array_map(fn ($name, $label) => $label === '' || $label === $name ? $name : "$label ($name)", array_keys($items), $items))) ?>
-    </p>
-    <?php endforeach; ?>
+    <?php if ($lists || $otherCounts): ?>
+    <ul>
+        <?php foreach ($lists as $listPath => $list): ?>
+        <li>
+            <strong><?= $escape($listLabels[$listPath]) ?></strong>
+            <ul>
+                <?php if (!empty($list['reordered'])): ?>
+                <li><?= $escape($translate('Order specific to the variant.')) ?></li>
+                <?php endif; ?>
+                <?php if (!empty($list['modified'])): ?>
+                <li><?= $escape($translate('Modified:')) ?> <?= $escape(implode(', ', array_map($itemLabel, array_keys($list['modified']), $list['modified']))) ?></li>
+                <?php endif; ?>
+                <?php if (!empty($list['own'])): ?>
+                <li><?= $escape($translate('Specific to the variant:')) ?> <?= $escape(implode(', ', array_map($itemLabel, array_keys($list['own']), $list['own']))) ?></li>
+                <?php endif; ?>
+                <?php if (!empty($list['missing'])): ?>
+                <li>
+                    <?= $escape($translate('Of the parent, not used:')) ?>
+                    <?php foreach ($list['missing'] as $name => $item): ?>
+                    <form method="post" action="<?= $escape($searchConfig->adminUrl('add-parent-item')) ?>" class="variant-add-item">
+                        <?= $escape($itemLabel($name, $item)) ?>
+                        <input type="hidden" name="list" value="<?= $escape($listPath) ?>">
+                        <input type="hidden" name="name" value="<?= $escape($name) ?>">
+                        <?php if ($csrf): ?><?= $this->formHidden($csrf) ?><?php endif; ?>
+                        <button type="submit" class="button" title="<?= $escape($translate('Add it to the variant')) ?>"><?= $escape($translate('Add')) ?></button>
+                    </form>
+                    <?php endforeach; ?>
+                </li>
+                <?php endif; ?>
+            </ul>
+        </li>
+        <?php endforeach; ?>
+        <?php if ($otherCounts): ?>
+        <li>
+            <strong><?= $escape($translate('Other options:')) ?></strong>
+            <?= $escape(implode(', ', array_map(fn ($tab, $count) => sprintf('%s (%d)', $tab, $count), array_keys($otherCounts), $otherCounts))) ?>
+        </li>
+        <?php endif; ?>
+    </ul>
+    <?php endif; ?>
 </div>
 <?php endif; ?>
 

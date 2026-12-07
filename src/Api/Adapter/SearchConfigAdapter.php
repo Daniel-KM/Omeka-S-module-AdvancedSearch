@@ -174,12 +174,7 @@ class SearchConfigAdapter extends AbstractEntityAdapter
             $entity->setSettings($newSettings);
             // The options of the variants that were not customized follow the
             // changes of their parent.
-            if ($entity->getId() && $oldSettings !== $newSettings) {
-                $variants = $entityManager->getRepository(\AdvancedSearch\Entity\SearchConfig::class)->findBy(['parent' => $entity->getId()]);
-                foreach ($variants as $variant) {
-                    $variant->setSettings(SearchConfigVariants::propagate($oldSettings, $newSettings, $variant->getSettings() ?: []));
-                }
-            }
+            SearchConfigVariants::propagateToVariants($entityManager, $entity, $oldSettings, $newSettings);
         }
         // A variant uses the index of its parent and starts as a full copy.
         $parent = $entity->getParent();

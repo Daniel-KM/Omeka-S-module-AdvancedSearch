@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,6 +22,7 @@ msgid "Date range"
 msgstr ""
 
 #: data/configs/search_config.default.php:410
+#: view/advanced-search/admin/search-config/edit.phtml:194
 #: view/common/advanced-search/filters.phtml:79
 #: view/common/advanced-search/filters.phtml:143
 msgid "Filters"
@@ -77,6 +78,8 @@ msgstr ""
 #: data/configs/search_config.default.php:535 data/scripts/upgrade.php:1261
 #: view/advanced-search/admin/search-config/edit.phtml:91
 #: view/advanced-search/admin/search-config/edit.phtml:112
+#: view/advanced-search/admin/search-config/edit.phtml:193
+#: view/advanced-search/admin/search-config/edit.phtml:219
 #: view/search/search.phtml:212 view/search/search.phtml:292
 msgid "Facets"
 msgstr ""
@@ -119,7 +122,7 @@ msgstr ""
 msgid "The module %1$s requires PHP %2$s or later."
 msgstr ""
 
-#: data/scripts/upgrade.php:1688 Module.php:2427
+#: data/scripts/upgrade.php:1688 Module.php:2414
 msgid "Main index"
 msgstr ""
 
@@ -128,24 +131,29 @@ msgstr ""
 msgid "Full text"
 msgstr ""
 
-#: Module.php:2143
+#: Module.php:2130
 msgid "First page"
 msgstr ""
 
-#: Module.php:2144
+#: Module.php:2131
 msgid "Page or url"
 msgstr ""
 
-#: Module.php:2145
+#: Module.php:2132
 msgid "Slug of a page or url"
 msgstr ""
 
-#: src/Api/Representation/SearchConfigRepresentation.php:696
+#: src/Api/Adapter/SearchConfigAdapter.php:231
+msgid ""
+"A search page with variants cannot be deleted: delete its variants first."
+msgstr ""
+
+#: src/Api/Representation/SearchConfigRepresentation.php:719
 #: src/Api/Representation/SearchSuggesterRepresentation.php:198
 #: src/Controller/SearchController.php:164
 #: src/Controller/SearchController.php:305
 #: src/Controller/SearchController.php:457
-#: src/FormAdapter/TraitFormAdapterClassic.php:876
+#: src/FormAdapter/TraitFormAdapterClassic.php:855
 msgid "An error occurred."
 msgstr ""
 
@@ -154,28 +162,37 @@ msgstr ""
 msgid "[Missing engine adapter \"%s\"]"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:350
+#: src/Controller/Admin/SearchConfigController.php:123
+msgid "You are not allowed to edit this search page."
+msgstr ""
+
+#: src/Controller/Admin/SearchConfigController.php:377
 msgid "Date or year on {total} resources"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:356
+#: src/Controller/Admin/SearchConfigController.php:383
 msgid "{distinct} distinct values on {total} resources{linked}"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:360
+#: src/Controller/Admin/SearchConfigController.php:387
 msgid "linked resources or uris"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:650
+#: src/Controller/Admin/SearchConfigController.php:709
+#, php-format
+msgid "%s (variant)"
+msgstr ""
+
+#: src/Controller/Admin/SearchConfigController.php:739
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1103
+#: src/Controller/Admin/SearchConfigController.php:1190
 msgid "This search page is not used yet."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1126
+#: src/Controller/Admin/SearchConfigController.php:1213
 msgid "Admin board"
 msgstr ""
 
@@ -319,6 +336,11 @@ msgstr ""
 #: src/Mvc/Controller/Plugin/ApiSearch.php:171
 #, php-format
 msgid "Permission denied for the current user to %s the %s resource."
+msgstr ""
+
+#: src/Service/Form/SiteSettingsFieldsetFactory.php:59
+#, php-format
+msgid "Variants of search pages, editable by the managers of the site: %s"
 msgstr ""
 
 #: src/Site/ResourcePageBlockLayout/ResourceNav.php:458
@@ -469,7 +491,7 @@ msgid "Search config"
 msgstr ""
 
 #: view/advanced-search/admin/index/browse.phtml:76
-#: view/advanced-search/admin/index/browse.phtml:231
+#: view/advanced-search/admin/index/browse.phtml:233
 msgid "Create an internal engine"
 msgstr ""
 
@@ -492,157 +514,173 @@ msgstr ""
 msgid "Add suggester"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:112
+#: view/advanced-search/admin/index/browse.phtml:114
 msgid "Indexing"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:115
+#: view/advanced-search/admin/index/browse.phtml:117
 msgid "Search engines"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:119
+#: view/advanced-search/admin/index/browse.phtml:121
 msgid "Engine adapter"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:121
+#: view/advanced-search/admin/index/browse.phtml:123
 #: view/advanced-search/admin/search-engine/edit.phtml:61
 msgid "Solr core"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:144
-#: view/advanced-search/admin/index/browse.phtml:150
-#: view/advanced-search/admin/index/browse.phtml:376
-#: view/advanced-search/admin/index/browse.phtml:382
+#: view/advanced-search/admin/index/browse.phtml:146
+#: view/advanced-search/admin/index/browse.phtml:152
+#: view/advanced-search/admin/index/browse.phtml:391
+#: view/advanced-search/admin/index/browse.phtml:397
 #, php-format
 msgid "Indexing in progress (job #%d)"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:149
-#: view/advanced-search/admin/index/browse.phtml:381
+#: view/advanced-search/admin/index/browse.phtml:151
+#: view/advanced-search/admin/index/browse.phtml:396
 msgid "Indexing in progress"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:166
-#: view/advanced-search/admin/index/browse.phtml:167
+#: view/advanced-search/admin/index/browse.phtml:168
+#: view/advanced-search/admin/index/browse.phtml:169
 msgid "No reindex for internal engine"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:172
-#: view/advanced-search/admin/index/browse.phtml:173
-#: view/advanced-search/admin/index/browse.phtml:406
-#: view/advanced-search/admin/index/browse.phtml:407
+#: view/advanced-search/admin/index/browse.phtml:174
+#: view/advanced-search/admin/index/browse.phtml:175
+#: view/advanced-search/admin/index/browse.phtml:421
+#: view/advanced-search/admin/index/browse.phtml:422
 msgid "Reindex"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:198
+#: view/advanced-search/admin/index/browse.phtml:200
 msgid "(connection not configured)"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:217
-#: view/advanced-search/admin/index/browse.phtml:218
 #: view/advanced-search/admin/index/browse.phtml:219
+#: view/advanced-search/admin/index/browse.phtml:220
+#: view/advanced-search/admin/index/browse.phtml:221
 msgid "Indexing is disabled for this search engine"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:229
+#: view/advanced-search/admin/index/browse.phtml:231
 msgid ""
 "A search engine indexes your resources; every search page and suggester "
 "relies on one."
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:232
+#: view/advanced-search/admin/index/browse.phtml:234
 msgid "SQL based, no configuration."
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:235
+#: view/advanced-search/admin/index/browse.phtml:237
 msgid "Or add another search engine (e.g. Solr)…"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:245
+#: view/advanced-search/admin/index/browse.phtml:247
 msgid "Search pages"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:252
-#: view/advanced-search/admin/index/browse.phtml:356
+#: view/advanced-search/admin/index/browse.phtml:254
+#: view/advanced-search/admin/index/browse.phtml:371
 msgid "Search engine"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:292
-#: view/advanced-search/admin/index/browse.phtml:293
+#: view/advanced-search/admin/index/browse.phtml:287
+#, php-format
+msgid "Variant of %s"
+msgstr ""
+
+#: view/advanced-search/admin/index/browse.phtml:297
+#: view/advanced-search/admin/index/browse.phtml:298
 msgid "Open in a new tab"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:299
-#: view/advanced-search/admin/index/browse.phtml:300
+#: view/advanced-search/admin/index/browse.phtml:304
+#: view/advanced-search/admin/index/browse.phtml:305
 msgid "Copy"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:301
+#: view/advanced-search/admin/index/browse.phtml:306
 msgid "Are you sure you want to copy this search page?"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:329
+#: view/advanced-search/admin/index/browse.phtml:313
+#: view/advanced-search/admin/index/browse.phtml:314
+msgid "Create a variant"
+msgstr ""
+
+#: view/advanced-search/admin/index/browse.phtml:315
+msgid ""
+"Create a variant of this search page? The variant follows the changes of "
+"this page, except the options changed in the variant."
+msgstr ""
+
+#: view/advanced-search/admin/index/browse.phtml:344
 msgid "Default search page of this site"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:329
+#: view/advanced-search/admin/index/browse.phtml:344
 msgid "default"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:334
+#: view/advanced-search/admin/index/browse.phtml:349
 msgid "none"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:338
+#: view/advanced-search/admin/index/browse.phtml:353
 msgid "Default search page for this scope"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:338
+#: view/advanced-search/admin/index/browse.phtml:353
 #, php-format
 msgid "default: %s"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:346
+#: view/advanced-search/admin/index/browse.phtml:361
 msgid "No search pages created yet."
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:349
+#: view/advanced-search/admin/index/browse.phtml:364
 msgid "Suggesters"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:396
-#: view/advanced-search/admin/index/browse.phtml:398
+#: view/advanced-search/admin/index/browse.phtml:411
+#: view/advanced-search/admin/index/browse.phtml:413
 msgid "Edit disabled: search adapter not available"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:424
+#: view/advanced-search/admin/index/browse.phtml:439
 msgid "No search suggesters created yet."
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:429
+#: view/advanced-search/admin/index/browse.phtml:444
 msgid "Confirmation"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:447
+#: view/advanced-search/admin/index/browse.phtml:462
 msgid "Recommendation"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:453
+#: view/advanced-search/admin/index/browse.phtml:468
 msgid "Search index to update"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:454
+#: view/advanced-search/admin/index/browse.phtml:469
 #, php-format
 msgid ""
 "The page \"%s\" was saved. If fields were added or removed, align the maps "
 "of the Solr core, then reindex."
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:459
+#: view/advanced-search/admin/index/browse.phtml:474
 msgid "Align the maps…"
 msgstr ""
 
-#: view/advanced-search/admin/index/browse.phtml:465
+#: view/advanced-search/admin/index/browse.phtml:480
 msgid "Reindex…"
 msgstr ""
 
@@ -691,6 +729,8 @@ msgstr ""
 
 #: view/advanced-search/admin/search-config/edit.phtml:37
 #: view/advanced-search/admin/search-config/edit.phtml:113
+#: view/advanced-search/admin/search-config/edit.phtml:219
+#: view/advanced-search/admin/search-config/edit.phtml:224
 msgid "Advanced settings"
 msgstr ""
 
@@ -835,10 +875,12 @@ msgid "Search full text"
 msgstr ""
 
 #: view/advanced-search/admin/search-config/edit.phtml:109
+#: view/advanced-search/admin/search-config/edit.phtml:218
 msgid "Simple search"
 msgstr ""
 
 #: view/advanced-search/admin/search-config/edit.phtml:111
+#: view/advanced-search/admin/search-config/edit.phtml:219
 msgid "Results"
 msgstr ""
 
@@ -854,11 +896,66 @@ msgstr ""
 msgid "Default search"
 msgstr ""
 
-#: view/advanced-search/admin/search-config/edit.phtml:240
+#: view/advanced-search/admin/search-config/edit.phtml:195
+msgid "Sorts"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:233
+msgid "Value of the parent"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:234
+msgid "Differs from the parent"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:235
+msgid "The form has unsaved changes, that will be lost. Add the item anyway?"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:238
+msgid "Not in the parent"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:248
+#, php-format
+msgid ""
+"This search page is a variant of %s: it follows its changes, except the "
+"options changed here."
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:250
+msgid "No option differs from the parent."
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:260
+msgid "Order specific to the variant."
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:263
+msgid "Modified:"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:266
+msgid "Specific to the variant:"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:270
+msgid "Of the parent, not used:"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:277
+msgid "Add it to the variant"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:287
+msgid "Other options:"
+msgstr ""
+
+#: view/advanced-search/admin/search-config/edit.phtml:352
 msgid "Import a search page config"
 msgstr ""
 
-#: view/advanced-search/admin/search-config/edit.phtml:243
+#: view/advanced-search/admin/search-config/edit.phtml:355
 msgid ""
 "The imported config replaces all the settings of this page, except the "
 "parameters of the tab General (name, slug, engine, sites)."
@@ -2238,38 +2335,27 @@ msgid ""
 "settings is unchanged."
 msgstr ""
 
-#: data/scripts/upgrade.php:3754
-msgid ""
-"The module SearchSolr is installed: update its directory to version "
-"{version} or above before upgrading the module AdvancedSearch, then upgrade "
-"it."
-msgstr ""
-
-#: data/scripts/upgrade.php:3761
-msgid "The module SearchSolr must be upgraded immediately after this upgrade."
-msgstr ""
-
-#: data/scripts/upgrade.php:4186
+#: data/scripts/upgrade.php:4179
 msgid ""
 "The format of the search config settings was simplified (position of the "
 "facets, properties of the results, record or full text filter). Check and "
 "update the listed theme templates: {json}"
 msgstr ""
 
-#: data/scripts/upgrade.php:4240
+#: data/scripts/upgrade.php:4233
 msgid ""
 "The four lists of redirection of the item sets are merged into the single "
 "setting \"Redirection of the page of an item set\" for {count} sites."
 msgstr ""
 
-#: data/scripts/upgrade.php:4246
+#: data/scripts/upgrade.php:4239
 msgid ""
 "Some item sets were set in more than one list of redirection: the first mode "
 "was kept, as before, but it may not be the expected one. Check the setting "
 "for these sites and item sets: {json}"
 msgstr ""
 
-#: data/scripts/upgrade.php:4266
+#: data/scripts/upgrade.php:4259
 msgid ""
 "The site settings \"advancedsearch_redirect_itemset\" and "
 "\"advancedsearch_redirect_itemsets\" are removed: use "
@@ -2277,28 +2363,28 @@ msgid ""
 "{json}"
 msgstr ""
 
-#: data/scripts/upgrade.php:4292
+#: data/scripts/upgrade.php:4285
 msgid ""
 "The query types for the filters are simplified: 39 types are displayed in "
 "the settings instead of 84, since the negative ones are derived and the "
 "duplicates are families and variants."
 msgstr ""
 
-#: data/scripts/upgrade.php:4347
+#: data/scripts/upgrade.php:4340
 msgid ""
 "The sorts \"Most recent\" and \"Oldest\" were prepended to the search pages "
 "that kept the default sort list, so the results are now displayed from the "
 "most recent one: {names}."
 msgstr ""
 
-#: data/scripts/upgrade.php:4353
+#: data/scripts/upgrade.php:4346
 msgid ""
 "The default sort is now the most recent resources first. The sort list of "
 "these search pages was customized, so it was not modified: {names}. The "
 "sorts \"id desc\" and \"id asc\" can be added manually."
 msgstr ""
 
-#: data/scripts/upgrade.php:4359
+#: data/scripts/upgrade.php:4352
 msgid ""
 "A new option allows to replace the quick search of the theme and of the "
 "admin board by the form of the main search page, with a link to the advanced "
@@ -2306,21 +2392,21 @@ msgid ""
 "site settings."
 msgstr ""
 
-#: data/scripts/upgrade.php:4363
+#: data/scripts/upgrade.php:4356
 msgid ""
 "The joiner \"not\" of the advanced filters now implies the joiner \"and\"/"
 "\"or\": the select was not displayed at all when only \"not\" was checked, "
 "so the option had no effect. Check the search pages that use it."
 msgstr ""
 
-#: data/scripts/upgrade.php:4412
+#: data/scripts/upgrade.php:4405
 msgid ""
 "Some obsolete settings of the filters were removed in {count} search pages, "
 "in particular the html attributes of the sub-elements of the filter "
 "\"advanced\". Check them."
 msgstr ""
 
-#: data/scripts/upgrade.php:4420
+#: data/scripts/upgrade.php:4413
 msgid ""
 "The facets of the internal engine no more count the values selected in the "
 "facet itself, like the Solr engine, so the other values of a facet stay "
@@ -2328,14 +2414,14 @@ msgid ""
 "keep the previous behaviour. Check the search pages."
 msgstr ""
 
-#: data/scripts/upgrade.php:4452
+#: data/scripts/upgrade.php:4445
 msgid ""
 "The search on a partial word can now be done on the beginning of the words, "
 "that uses the index of the full text and is hundreds of times quicker than "
 "the search anywhere in the values, kept in {count} search pages. Check them."
 msgstr ""
 
-#: data/scripts/upgrade.php:4492
+#: data/scripts/upgrade.php:4485
 msgid ""
 "The default search page was available only in admin, so it was moved to the "
 "new setting for the admin side bar and replaced by the one of the main site "
@@ -2343,116 +2429,145 @@ msgid ""
 "rendered its form. Check the main settings."
 msgstr ""
 
-#: data/scripts/upgrade.php:4566
+#: data/scripts/upgrade.php:4559
 msgid ""
 "The form of the search configs #{ids} was restored after a previous upgrade. "
 "Check the filters."
 msgstr ""
 
-#: data/scripts/upgrade.php:4573
+#: data/scripts/upgrade.php:4566
 msgid ""
 "The optional module {link}Job Queue{link_end} can be installed to avoid "
 "running the same background jobs several times in parallel and to limit the "
 "number of heavy jobs running at the same time."
 msgstr ""
 
-#: data/scripts/upgrade.php:4610
+#: data/scripts/upgrade.php:4603
 msgid ""
 "With Solr, the multiple values of a simple arg of the url (site, item set, "
 "class, template, owner) are now joined with \"or\", like in the api, and no "
 "more with \"and\". Check the links to the search pages in: {list}."
 msgstr ""
 
-#: data/scripts/upgrade.php:4629
+#: data/scripts/upgrade.php:4622
 msgid ""
 "The input type \"Text (multiple, with a separator)\" is now a text input and "
 "no more a select of the values. Set the type \"Select\" if needed in the "
 "search configs: {list}."
 msgstr ""
 
-#: data/scripts/upgrade.php:4668
+#: data/scripts/upgrade.php:4661
 msgid ""
 "The search on a partial word anywhere in the values is slow on big bases. "
 "The search on the beginning of the words uses the index of the full text and "
 "is hundreds of times quicker. Check the search pages #{ids}."
 msgstr ""
 
-#: data/scripts/upgrade.php:4730
+#: data/scripts/upgrade.php:4770
+msgid ""
+"The hidden filters of the search pages set per site are replaced by variants "
+"of the search pages, used by the sites: #{ids}."
+msgstr ""
+
+#: data/scripts/upgrade.php:4776
+msgid ""
+"These hidden filters set per site were removed, because their search page "
+"does not exist: {list}."
+msgstr ""
+
+#: data/scripts/upgrade.php:4841
 msgid ""
 "The suggestions of the sites were missing since the upgrade to version "
 "3.4.57, so the suggesters #{ids} are being reindexed in background."
 msgstr ""
 
-#: data/scripts/upgrade.php:4735
+#: data/scripts/upgrade.php:4846
 msgid ""
 "The suggestions of the sites are missing since the upgrade to version "
 "3.4.57: reindex the suggesters #{ids} once the module is active."
+msgstr ""
+
+#: data/scripts/upgrade.php:4857
+msgid ""
+"The module SearchSolr was disabled, because its version cannot read the new "
+"format of the search pages: update its directory to version {version} or "
+"above, upgrade it, then enable it again."
+msgstr ""
+
+#: data/scripts/upgrade.php:4862
+msgid ""
+"The module SearchSolr cannot read the new format of the search pages: update "
+"its directory to version {version} or above, then upgrade it."
+msgstr ""
+
+#: data/scripts/upgrade.php:4867
+msgid "The module SearchSolr must be upgraded too."
 msgstr ""
 
 #: Module.php:197
 msgid "The module {module} can be reenabled."
 msgstr ""
 
-#: Module.php:646
+#: Module.php:641
 msgid "The resource \"{resource}\" is not available through the rest api."
 msgstr ""
 
-#: Module.php:1775
+#: Module.php:1762
 msgid "Unable to launch indexing metadata: {message}"
 msgstr ""
 
-#: Module.php:1779
+#: Module.php:1766
 msgid "Unable to launch indexing metadata: see log."
 msgstr ""
 
-#: Module.php:1948
+#: Module.php:1935
 msgid ""
 "Unable to delete the search index for resource #{resource_id} in search "
 "engine \"{name}\": {message}"
 msgstr ""
 
-#: Module.php:1953
+#: Module.php:1940
 msgid ""
 "Unable to delete the search index for the deleted resource #{resource_id} in "
 "search engine \"{name}\": see log."
 msgstr ""
 
-#: Module.php:1978
+#: Module.php:1965
 msgid ""
 "The search engine \"{name}\" is unavailable (missing adapter \"{adapter}\", "
 "module disabled or to upgrade?): the searches use the internal engine."
 msgstr ""
 
-#: Module.php:1979
+#: Module.php:1966
 msgid ""
 "The search engine \"{name}\" is unavailable (missing adapter \"{adapter}\", "
 "module disabled or to upgrade?): the searches return no results."
 msgstr ""
 
-#: Module.php:1987
+#: Module.php:1974
 msgid ""
 "The search engine \"{name}\" failed on {date}, so the searches used the "
 "internal engine: {reason}"
 msgstr ""
 
-#: Module.php:2089
+#: Module.php:2076
 msgid "AdvancedSearch cron: unable to launch reindexation: {message}"
 msgstr ""
 
-#: Module.php:2441
+#: Module.php:2428
 msgid ""
 "The {link_url}internal suggester{link_end} (sql) will be available after "
 "indexation."
 msgstr ""
 
-#: Module.php:2479
+#: Module.php:2466
 msgid ""
 "The default search config can be {link_1}edited{link_end} and defined in the "
 "{link_3}main settings{link_end} for admin search and in each site settings "
 "for public search."
 msgstr ""
 
-#: Module.php:2526
+#: Module.php:2513
 msgid ""
 "The internal search engine \"{name}\" (sql) can be edited in the {link_url}"
 "search manager{link_end}."
@@ -2491,7 +2606,7 @@ msgid "Presence of original file"
 msgstr ""
 
 #: view/common/advanced-search/has-original.phtml:16
-#: config/module.config.php:730
+#: config/module.config.php:729
 msgid "Has original file"
 msgstr ""
 
@@ -2575,7 +2690,7 @@ msgid ""
 "{form_adapter}."
 msgstr ""
 
-#: src/FormAdapter/TraitFormAdapterClassic.php:868
+#: src/FormAdapter/TraitFormAdapterClassic.php:847
 msgid ""
 "Query error: {message}\n"
 "Query: {json_query}"
@@ -2831,30 +2946,37 @@ msgstr ""
 msgid "Dispatched reindex of Solr suggester \"{name}\"."
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:46 src/Form/SiteSettingsFieldset.php:50
-#: src/Form/SettingsFieldset.php:27
+#: src/Form/SiteSettingsFieldset.php:57
 #: src/Site/ResourcePageBlockLayout/SearchingForm.php:13
 msgid "Advanced Search (module)"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:66
+#: src/Form/SiteSettingsFieldset.php:64 src/Form/SettingsFieldset.php:30
+msgid "Standard search (module Advanced Search)"
+msgstr ""
+
+#: src/Form/SiteSettingsFieldset.php:65 src/Form/SettingsFieldset.php:31
+msgid "Search pages and engines (module Advanced Search)"
+msgstr ""
+
+#: src/Form/SiteSettingsFieldset.php:82
 msgid "Available search pages"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:79 src/Form/SiteSettingsFieldset.php:193
-#: src/Form/SiteSettingsFieldset.php:230 src/Form/SettingsFieldset.php:78
+#: src/Form/SiteSettingsFieldset.php:97 src/Form/SiteSettingsFieldset.php:191
+#: src/Form/SiteSettingsFieldset.php:228 src/Form/SettingsFieldset.php:83
 msgid "Default search page"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:81
+#: src/Form/SiteSettingsFieldset.php:99
 msgid "Select the default search engine for the site…"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:92
+#: src/Form/SiteSettingsFieldset.php:110
 msgid "Replace the search form of the theme by this search page"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:93
+#: src/Form/SiteSettingsFieldset.php:111
 msgid ""
 "The theme displays the standard search form of Omeka, that searches the full "
 "text. When replaced, the form of the search page is displayed instead, with "
@@ -2862,42 +2984,30 @@ msgid ""
 "impacted."
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:104 src/Form/SettingsFieldset.php:118
+#: src/Form/SiteSettingsFieldset.php:122 src/Form/SettingsFieldset.php:123
 msgid "Link to the advanced search below the search form"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:105 src/Form/SettingsFieldset.php:119
+#: src/Form/SiteSettingsFieldset.php:123 src/Form/SettingsFieldset.php:124
 msgid ""
 "The dialog loads the form only at the first click, so it does not slow down "
 "the pages. A theme that displays its own panel in the header can keep \"no\" "
 "and fetch the url of the form itself."
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:107 src/Form/SettingsFieldset.php:121
+#: src/Form/SiteSettingsFieldset.php:125 src/Form/SettingsFieldset.php:126
 msgid "Yes, in a dialog"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:108 src/Form/SettingsFieldset.php:122
+#: src/Form/SiteSettingsFieldset.php:126 src/Form/SettingsFieldset.php:127
 msgid "Yes, to the search page"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:123
-msgid "Hidden query filters per search page"
-msgstr ""
-
-#: src/Form/SiteSettingsFieldset.php:124
-msgid ""
-"One filter per line, formatted as \"search_config_slug = query_args\" (e.g. "
-"\"recherche = item_set_id[]=151\"). Filters are merged with the search "
-"config \"Hidden query filter\" only on this site, so other sites sharing the "
-"same search page are unaffected."
-msgstr ""
-
-#: src/Form/SiteSettingsFieldset.php:143
+#: src/Form/SiteSettingsFieldset.php:141
 msgid "Redirection of the page of an item set"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:144
+#: src/Form/SiteSettingsFieldset.php:142
 msgid ""
 "One row by item set, and the row \"default\" for all the other ones. The "
 "redirection is \"browse\" (standard Omeka page), \"search\" (search page of "
@@ -2905,140 +3015,140 @@ msgid ""
 "first page only), or the slug of a site page or a url, relative or absolute."
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:148
+#: src/Form/SiteSettingsFieldset.php:146
 msgid "Redirection"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:152 src/Form/SiteSettingsFieldset.php:160
+#: src/Form/SiteSettingsFieldset.php:150 src/Form/SiteSettingsFieldset.php:158
 msgid "All other item sets"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:174
+#: src/Form/SiteSettingsFieldset.php:172
 msgid ""
 "default = browse\n"
 "151 = search\n"
 "152 = events"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:189
+#: src/Form/SiteSettingsFieldset.php:187
 msgid "Redirect page \"browse item sets\""
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:190
+#: src/Form/SiteSettingsFieldset.php:188
 msgid ""
 "The page that lists the item sets may be replaced by a search page or by any "
 "page of the site. Use the setting below for an external url."
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:192 src/Form/SiteSettingsFieldset.php:229
+#: src/Form/SiteSettingsFieldset.php:190 src/Form/SiteSettingsFieldset.php:227
 msgid "No redirect"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:198 src/Form/SiteSettingsFieldset.php:199
+#: src/Form/SiteSettingsFieldset.php:196 src/Form/SiteSettingsFieldset.php:197
 msgid "Pages of the site"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:214
+#: src/Form/SiteSettingsFieldset.php:212
 msgid "Redirect page \"browse item sets\" to an external url"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:215
+#: src/Form/SiteSettingsFieldset.php:213
 msgid "An absolute url, that takes precedence on the setting above."
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:227
+#: src/Form/SiteSettingsFieldset.php:225
 msgid "Redirect page \"browse items\""
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:250
+#: src/Form/SiteSettingsFieldset.php:248
 msgid "Block Search (item): Config"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:252
+#: src/Form/SiteSettingsFieldset.php:250
 msgid "Select the search engine for items…"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:263
+#: src/Form/SiteSettingsFieldset.php:261
 msgid "Block Search (item): Form template"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:276
+#: src/Form/SiteSettingsFieldset.php:274
 msgid "Block Search (media): Config"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:278
+#: src/Form/SiteSettingsFieldset.php:276
 msgid "Select the search engine for medias…"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:289
+#: src/Form/SiteSettingsFieldset.php:287
 msgid "Block Search (media): Form template"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:303
+#: src/Form/SiteSettingsFieldset.php:301
 msgid "Block Search (item set): Config"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:305
+#: src/Form/SiteSettingsFieldset.php:303
 msgid "Select the search engine for item sets…"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:316
+#: src/Form/SiteSettingsFieldset.php:314
 msgid "Block Search (item set): Form template"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:328
+#: src/Form/SiteSettingsFieldset.php:326
 msgid "Block Search (item set): Scope of the search"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:330
+#: src/Form/SiteSettingsFieldset.php:328
 msgid "Search in current item set"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:331
+#: src/Form/SiteSettingsFieldset.php:329
 msgid "Search in all resources"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:344
+#: src/Form/SiteSettingsFieldset.php:342
 msgid "Block Resource navigation: active contexts"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:348
+#: src/Form/SiteSettingsFieldset.php:346
 msgid "User selection"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:349
+#: src/Form/SiteSettingsFieldset.php:347
 msgid "Series in page blocks"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:350
+#: src/Form/SiteSettingsFieldset.php:348
 msgid "Featured (browse preview page block)"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:362
+#: src/Form/SiteSettingsFieldset.php:360
 msgid "Block Resource navigation: max results"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:376
+#: src/Form/SiteSettingsFieldset.php:374
 msgid "Block Resource navigation: parts to display"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:378
+#: src/Form/SiteSettingsFieldset.php:376
 msgid "Type label (Search, Item set, Selection…)"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:379
+#: src/Form/SiteSettingsFieldset.php:377
 msgid "Context name (item set title, selection title, query)"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:380
+#: src/Form/SiteSettingsFieldset.php:378
 msgid "Position (n / total)"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:393
+#: src/Form/SiteSettingsFieldset.php:391
 msgid "Block Resource navigation: fall back to an item set on direct access"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:394
+#: src/Form/SiteSettingsFieldset.php:392
 msgid ""
 "When no browse context exists (no URL param, no session), show a navigation "
 "within an item set of the item. \"First\" picks the first item set; a "
@@ -3046,15 +3156,15 @@ msgid ""
 "a non-empty value."
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:395
+#: src/Form/SiteSettingsFieldset.php:393
 msgid "Disabled"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:397
+#: src/Form/SiteSettingsFieldset.php:395
 msgid "First item set"
 msgstr ""
 
-#: src/Form/SiteSettingsFieldset.php:404
+#: src/Form/SiteSettingsFieldset.php:402
 msgid "Select a fallback…"
 msgstr ""
 
@@ -3062,15 +3172,15 @@ msgstr ""
 msgid "Advanced Search (admin board)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:43
+#: src/Form/SettingsFieldset.php:48
 msgid "Enable automatic reindexation (daily cron)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:54
+#: src/Form/SettingsFieldset.php:59
 msgid "Automatic fallback to the internal engine when Solr fails"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:55
+#: src/Form/SettingsFieldset.php:60
 msgid ""
 "When an external engine like Solr is unavailable, the searches use the "
 "internal sql engine, without the filters and facets specific to the external "
@@ -3078,69 +3188,72 @@ msgid ""
 "recommended for big bases or when full texts are stored in the database."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:66
-msgid "Add xml alto text to full text search"
+#: src/Form/SettingsFieldset.php:71
+msgid "Index the text of the alto media in the full-text search"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:67
+#: src/Form/SettingsFieldset.php:72
 msgid ""
-"Allow to search text stored in xml alto files without including it in a "
-"property."
+"Medias with the media type \"application/alto+xml\", uploaded or created by "
+"the module Iiif Search with the destination \"media\". The alto files that "
+"are not medias (destination \"file\" of Iiif Search) are not indexed. "
+"Applied when the resources are saved: reindex the full-text search for the "
+"existing ones. Without effect on Solr, that has its own option."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:79
+#: src/Form/SettingsFieldset.php:84
 msgid ""
 "The default search page of a site is set in the site settings; this one is "
 "used when a site has none, so it should be a page available in the sites."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:81
+#: src/Form/SettingsFieldset.php:86
 msgid "Select the default search page…"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:92
+#: src/Form/SettingsFieldset.php:97
 msgid "Default search page in admin side bar"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:93
+#: src/Form/SettingsFieldset.php:98
 msgid ""
 "A page available only in admin can be used here: unlike the default search "
 "page above, this one is never rendered by a site."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:95
+#: src/Form/SettingsFieldset.php:100
 msgid "Use the default search page…"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:106
+#: src/Form/SettingsFieldset.php:111
 msgid "Replace the quick search of the admin side bar by this search page"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:107
+#: src/Form/SettingsFieldset.php:112
 msgid ""
 "By default, the search page is added below the quick search of Omeka, so the "
 "side bar has two search fields. When replaced, only the search page remains."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:136
+#: src/Form/SettingsFieldset.php:141
 msgid "Quick api search via external search engine"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:137
+#: src/Form/SettingsFieldset.php:142
 msgid ""
 "The method apiSearch() allows to do a quick search in some cases. It "
 "requires a mapping done with the Omeka api and the selected index."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:139
+#: src/Form/SettingsFieldset.php:144
 msgid "Select the config for quick api search…"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:150
+#: src/Form/SettingsFieldset.php:155
 msgid "Alphabets to sort properties"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:151
+#: src/Form/SettingsFieldset.php:156
 msgid ""
 "One property by line, with its letters in the order of the alphabet, "
 "separated by a space, or with a custom vocab, for example "
@@ -3148,11 +3261,11 @@ msgid ""
 "sorted together. The other characters are sorted before the letters."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:165
+#: src/Form/SettingsFieldset.php:170
 msgid "Characters ignored to sort with an alphabet"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:166
+#: src/Form/SettingsFieldset.php:171
 msgid ""
 "Characters separated by a space, for example the brackets of restitutions."
 msgstr ""
@@ -3162,7 +3275,7 @@ msgid "Metadata field"
 msgstr ""
 
 #: src/Form/SearchFilter/Advanced.php:218
-#: src/Controller/Admin/SearchConfigController.php:1888
+#: src/Controller/Admin/SearchConfigController.php:1975
 msgid ""
 "The indexes of the advanced filters are not present in the search engine."
 msgstr ""
@@ -3268,32 +3381,47 @@ msgstr ""
 msgid "Html attributes"
 msgstr ""
 
-#: src/Form/Admin/SearchConfigForm.php:86
+#: src/Form/Admin/SearchConfigForm.php:84
+msgid "Variant of"
+msgstr ""
+
+#: src/Form/Admin/SearchConfigForm.php:85
+msgid ""
+"A variant is a copy of a search page that follows its changes, except the "
+"options changed in the variant. The search engine and the form are the ones "
+"of the parent."
+msgstr ""
+
+#: src/Form/Admin/SearchConfigForm.php:87
+msgid "None: independent search page"
+msgstr ""
+
+#: src/Form/Admin/SearchConfigForm.php:100
 #: src/Form/Admin/SearchConfigSettingsFieldset.php:63
 #: src/Form/Admin/SearchSuggesterForm.php:49
 msgid "Select a search engine below…"
 msgstr ""
 
-#: src/Form/Admin/SearchConfigForm.php:98
+#: src/Form/Admin/SearchConfigForm.php:111
 #: src/Form/Admin/SearchConfigSettingsFieldset.php:74
 msgid "Form"
 msgstr ""
 
-#: src/Form/Admin/SearchConfigForm.php:100
+#: src/Form/Admin/SearchConfigForm.php:113
 #: src/Form/Admin/SearchConfigSettingsFieldset.php:76
 msgid "Select a form below…"
 msgstr ""
 
-#: src/Form/Admin/SearchConfigForm.php:112
+#: src/Form/Admin/SearchConfigForm.php:124
 msgid "Default search page for admin and sites"
 msgstr ""
 
-#: src/Form/Admin/SearchConfigForm.php:130
+#: src/Form/Admin/SearchConfigForm.php:142
 #: src/Form/Admin/SearchConfigSitesFieldset.php:62
 msgid "Availability on sites"
 msgstr ""
 
-#: src/Form/Admin/SearchConfigForm.php:136
+#: src/Form/Admin/SearchConfigForm.php:148
 #: src/Form/Admin/SearchConfigSitesFieldset.php:65
 msgid "Make available in all sites"
 msgstr ""
@@ -3840,7 +3968,9 @@ msgid "Url of the endpoint"
 msgstr ""
 
 #: src/Form/Admin/SearchConfigConfigureForm.php:351
-msgid "External endpoint, for example Solr, quicker. Append the needed params."
+msgid ""
+"External endpoint with the needed params, for example the Solr suggester, "
+"quicker but that requires to check security."
 msgstr ""
 
 #: src/Form/Admin/SearchConfigConfigureForm.php:362
@@ -4513,7 +4643,7 @@ msgid "Specific (set as option)"
 msgstr ""
 
 #: src/Form/Admin/SearchConfigFilterFieldset.php:279
-#: config/module.config.php:752
+#: config/module.config.php:751
 msgid "Access"
 msgstr ""
 
@@ -4851,49 +4981,69 @@ msgid ""
 "there is only one sql database."
 msgstr ""
 
-#: src/Api/Adapter/SearchConfigAdapter.php:125
+#: src/Api/Adapter/SearchConfigAdapter.php:130
 msgid ""
 "A query for search config uses the argument path, that was replaced by "
 "\"slug\". You should update your query. An exception will be thrown in a "
 "future version."
 msgstr ""
 
-#: src/Api/Adapter/SearchConfigAdapter.php:176
+#: src/Api/Adapter/SearchConfigAdapter.php:201
 msgid "The slug \"{search_slug}\" is already taken."
 msgstr ""
 
+#: src/Api/Adapter/SearchConfigAdapter.php:207
+msgid "The search engine is required."
+msgstr ""
+
+#: src/Api/Adapter/SearchConfigAdapter.php:210
+msgid "The form is required."
+msgstr ""
+
+#: src/Api/Adapter/SearchConfigAdapter.php:217
+msgid "A search page cannot be a variant of itself."
+msgstr ""
+
+#: src/Api/Adapter/SearchConfigAdapter.php:219
+msgid "A search page cannot be a variant of a variant."
+msgstr ""
+
+#: src/Api/Adapter/SearchConfigAdapter.php:221
+msgid "A search page with variants cannot be a variant."
+msgstr ""
+
 #: src/Api/Representation/SearchSuggesterRepresentation.php:191
-#: src/Api/Representation/SearchConfigRepresentation.php:690
+#: src/Api/Representation/SearchConfigRepresentation.php:713
 msgid ""
 "Query error: {message}\n"
 "Query:{query}"
 msgstr ""
 
-#: src/Api/Representation/SearchConfigRepresentation.php:131
+#: src/Api/Representation/SearchConfigRepresentation.php:132
 msgid ""
 "The search page \"{search_slug}\" has no route \"{route}\": it is not "
 "available in this context."
 msgstr ""
 
-#: src/Api/Representation/SearchConfigRepresentation.php:327
-#: src/Api/Representation/SearchConfigRepresentation.php:336
-#: src/Api/Representation/SearchConfigRepresentation.php:352
-#: src/Api/Representation/SearchConfigRepresentation.php:361
+#: src/Api/Representation/SearchConfigRepresentation.php:350
+#: src/Api/Representation/SearchConfigRepresentation.php:359
 #: src/Api/Representation/SearchConfigRepresentation.php:375
+#: src/Api/Representation/SearchConfigRepresentation.php:384
+#: src/Api/Representation/SearchConfigRepresentation.php:398
 msgid ""
 "The search config setting \"{old}\" was renamed \"{new}\". You should update "
 "your theme."
 msgstr ""
 
-#: src/Api/Representation/SearchConfigRepresentation.php:580
+#: src/Api/Representation/SearchConfigRepresentation.php:603
 msgid "The search page \"{search_page}\" has no suggester."
 msgstr ""
 
-#: src/Api/Representation/SearchConfigRepresentation.php:593
+#: src/Api/Representation/SearchConfigRepresentation.php:616
 msgid "The search page \"{search_page}\" has no more suggester."
 msgstr ""
 
-#: src/Api/Representation/SearchConfigRepresentation.php:610
+#: src/Api/Representation/SearchConfigRepresentation.php:633
 msgid "The search page \"{search_page}\" has no search engine."
 msgstr ""
 
@@ -4935,7 +5085,7 @@ msgstr ""
 #: src/Controller/Admin/SearchSuggesterController.php:264
 #: src/Controller/Admin/SearchEngineController.php:75
 #: src/Controller/Admin/SearchEngineController.php:235
-#: src/Controller/Admin/SearchConfigController.php:744
+#: src/Controller/Admin/SearchConfigController.php:835
 msgid "There was an error during validation"
 msgstr ""
 
@@ -5027,72 +5177,90 @@ msgstr ""
 msgid "Search index \"{name}\" could not be deleted"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:97
+#: src/Controller/Admin/SearchConfigController.php:98
 msgid "Search page {name} created."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:132
+#: src/Controller/Admin/SearchConfigController.php:143
 msgid "The engine adapter \"{label}\" is unavailable."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:142
+#: src/Controller/Admin/SearchConfigController.php:158
 msgid "This engine adapter \"{label}\" has no config form."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:203
+#: src/Controller/Admin/SearchConfigController.php:223
 msgid ""
 "The mode for facets is \"Button\", but the button \"Apply facets\" is "
 "hidden, so it should be added in the theme."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:247
+#: src/Controller/Admin/SearchConfigController.php:274
 msgid "Search page {name} saved."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:287
+#: src/Controller/Admin/SearchConfigController.php:314
 msgid "Search page \"{name}\" successfully deleted"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:292
+#: src/Controller/Admin/SearchConfigController.php:319
 msgid "Search page \"{name}\" could not be deleted"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:561
+#: src/Controller/Admin/SearchConfigController.php:588
 msgid "No config to import: provide a file or paste it."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:586
+#: src/Controller/Admin/SearchConfigController.php:616
 msgid ""
 "The config was imported: {count_filters} filters, {count_facets} facets, "
 "{count_sorts} sorts."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:608
+#: src/Controller/Admin/SearchConfigController.php:638
 msgid "The config is not a valid json: {message}"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:619
+#: src/Controller/Admin/SearchConfigController.php:649
 msgid "The config is not a valid yaml: {message}"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:626
+#: src/Controller/Admin/SearchConfigController.php:656
 msgid "The config should be a key-value structure."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:667
+#: src/Controller/Admin/SearchConfigController.php:678
+msgid "The item cannot be added."
+msgstr ""
+
+#: src/Controller/Admin/SearchConfigController.php:689
+msgid "The item \"{name}\" of the parent was added."
+msgstr ""
+
+#: src/Controller/Admin/SearchConfigController.php:703
+msgid "A variant cannot have variants."
+msgstr ""
+
+#: src/Controller/Admin/SearchConfigController.php:715
+msgid ""
+"Variant \"{new_name}\" of search page \"{name}\" created. Change only the "
+"options specific to the variant: the other ones follow the parent."
+msgstr ""
+
+#: src/Controller/Admin/SearchConfigController.php:758
 msgid "Search page \"{name}\" successfully copied as \"{new_name}\"."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:716
-#: src/Controller/Admin/SearchConfigController.php:725
+#: src/Controller/Admin/SearchConfigController.php:807
+#: src/Controller/Admin/SearchConfigController.php:816
 msgid "The slug should be unique."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:731
+#: src/Controller/Admin/SearchConfigController.php:822
 msgid "The slug should be relative to the root of the site, like \"search\"."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:890
+#: src/Controller/Admin/SearchConfigController.php:981
 msgid ""
 "The search engine type changed. Field names use different conventions per "
 "engine (for example \"dcterms:subject\" versus \"dcterms_subject_ss\"); the "
@@ -5100,137 +5268,133 @@ msgid ""
 "filters."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:894
+#: src/Controller/Admin/SearchConfigController.php:985
 msgid "Fields renamed to their property term: {list}."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:900
+#: src/Controller/Admin/SearchConfigController.php:991
 msgid ""
 "These special Solr fields have no direct equivalent in the other engine and "
 "need manual review: {list}."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:906
+#: src/Controller/Admin/SearchConfigController.php:997
 msgid ""
 "These fields have no Solr map and return nothing until you align the maps on "
 "the core: {list}."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:912
+#: src/Controller/Admin/SearchConfigController.php:1003
 msgid ""
 "The autocompletion suggester did not belong to the new engine and was reset; "
 "select a suggester of the new engine."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1041
+#: src/Controller/Admin/SearchConfigController.php:1132
 msgid "Main search page"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1042
+#: src/Controller/Admin/SearchConfigController.php:1133
 msgid "Search page for items"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1043
+#: src/Controller/Admin/SearchConfigController.php:1134
 msgid "Search page for media"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1044
+#: src/Controller/Admin/SearchConfigController.php:1135
 msgid "Search page for item sets"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1045
+#: src/Controller/Admin/SearchConfigController.php:1136
 msgid "Redirect of the browse page of items"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1046
+#: src/Controller/Admin/SearchConfigController.php:1137
 msgid "Redirect of the browse page of item sets"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1047
+#: src/Controller/Admin/SearchConfigController.php:1138
 msgid "Search page for the api"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1059
+#: src/Controller/Admin/SearchConfigController.php:1150
 msgid "Search page for the api (not used: the engine is not an external index)"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1073
+#: src/Controller/Admin/SearchConfigController.php:1164
 #: config/module.config.php:423
 msgid "Available"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1077
+#: src/Controller/Admin/SearchConfigController.php:1168
 msgid "Redirect of some item sets"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1081
-msgid "Hidden query filters"
-msgstr ""
-
-#: src/Controller/Admin/SearchConfigController.php:1162
+#: src/Controller/Admin/SearchConfigController.php:1249
 msgid "The page has been set by default in admin board."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1165
+#: src/Controller/Admin/SearchConfigController.php:1252
 msgid "The page has been unset in admin board."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1175
+#: src/Controller/Admin/SearchConfigController.php:1262
 msgid "The page has been set by default for the api."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1178
+#: src/Controller/Admin/SearchConfigController.php:1265
 msgid ""
 "The engine of this page is not an external index, so the api keeps querying "
 "the database: the option has an effect only with an engine like Solr."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1183
+#: src/Controller/Admin/SearchConfigController.php:1270
 msgid "The page has been unset for the api."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1244
+#: src/Controller/Admin/SearchConfigController.php:1331
 msgid ""
 "This search page is available on no site: select the sites in the tab "
 "\"Sites\" of the page, or set it in the settings of each site."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1252
+#: src/Controller/Admin/SearchConfigController.php:1339
 msgid "This search config is the default one in sites: {site_slugs}."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1257
+#: src/Controller/Admin/SearchConfigController.php:1344
 msgid "This search config is not used as default in any site."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1263
+#: src/Controller/Admin/SearchConfigController.php:1350
 msgid "This search config is available in sites: {site_slugs}."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1268
+#: src/Controller/Admin/SearchConfigController.php:1355
 msgid "This search config is not available in any site."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1717
+#: src/Controller/Admin/SearchConfigController.php:1804
 msgid ""
 "Note that you didn’t set an empty language for some facets, so all values "
 "without language will be skipped in the facet."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1858
+#: src/Controller/Admin/SearchConfigController.php:1945
 msgid "The indexes of the filters are not present in the search engine."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1863
+#: src/Controller/Admin/SearchConfigController.php:1950
 msgid ""
 "Some indexes of the filters are not present in the search engine: {list}"
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1879
+#: src/Controller/Admin/SearchConfigController.php:1966
 msgid "The list of fields of the advanced filters is not configured."
 msgstr ""
 
-#: src/Controller/Admin/SearchConfigController.php:1893
+#: src/Controller/Admin/SearchConfigController.php:1980
 msgid ""
 "Some indexes of the advanced filters are not present in the search engine: "
 "{list}"
@@ -5346,7 +5510,7 @@ msgstr ""
 msgid "The field for the facet \"{name}\" is not set."
 msgstr ""
 
-#: src/Querier/FallbackQuerier.php:186
+#: src/Querier/FallbackQuerier.php:189
 msgid ""
 "Search engine #{engine_id} failed, so the internal engine is used: {reason}"
 msgstr ""
@@ -5397,102 +5561,102 @@ msgstr ""
 msgid "timestamp"
 msgstr ""
 
-#: config/module.config.php:585
+#: config/module.config.php:584
 msgid "Sort *"
 msgstr ""
 
-#: config/module.config.php:614
+#: config/module.config.php:613
 msgid "Classes *"
 msgstr ""
 
-#: config/module.config.php:625
+#: config/module.config.php:624
 msgid "Templates *"
 msgstr ""
 
-#: config/module.config.php:632
+#: config/module.config.php:631
 msgid "Templates (specific option \"restricted\")"
 msgstr ""
 
-#: config/module.config.php:644
+#: config/module.config.php:643
 msgid "Item sets *"
 msgstr ""
 
-#: config/module.config.php:650
+#: config/module.config.php:649
 msgid "default_site"
 msgstr ""
 
-#: config/module.config.php:656
+#: config/module.config.php:655
 msgid "Site *"
 msgstr ""
 
-#: config/module.config.php:663
+#: config/module.config.php:662
 msgid "Has media (select)"
 msgstr ""
 
-#: config/module.config.php:670
+#: config/module.config.php:669
 msgid "Has media (radio)"
 msgstr ""
 
-#: config/module.config.php:681
+#: config/module.config.php:680
 msgid "Media type (single)"
 msgstr ""
 
-#: config/module.config.php:686
+#: config/module.config.php:685
 msgid "Media types *"
 msgstr ""
 
-#: config/module.config.php:702
+#: config/module.config.php:701
 msgid "Owner *"
 msgstr ""
 
-#: config/module.config.php:709
+#: config/module.config.php:708
 msgid "Visibility (select)"
 msgstr ""
 
-#: config/module.config.php:715
+#: config/module.config.php:714
 msgid "Visibility (radio)"
 msgstr ""
 
-#: config/module.config.php:719
+#: config/module.config.php:718
 msgid "Id"
 msgstr ""
 
-#: config/module.config.php:725
+#: config/module.config.php:724
 msgid "Date time"
 msgstr ""
 
-#: config/module.config.php:745
+#: config/module.config.php:744
 msgid "Has a specific asset"
 msgstr ""
 
-#: config/module.config.php:761
+#: config/module.config.php:760
 msgid "Extended date time format"
 msgstr ""
 
-#: config/module.config.php:768
+#: config/module.config.php:767
 msgid "Geography"
 msgstr ""
 
-#: config/module.config.php:774
+#: config/module.config.php:773
 msgid "Is dynamic item set"
 msgstr ""
 
-#: config/module.config.php:784
+#: config/module.config.php:783
 msgid "Numeric"
 msgstr ""
 
-#: config/module.config.php:791
+#: config/module.config.php:790
 msgid "OAI-PMH harvests"
 msgstr ""
 
-#: config/module.config.php:800
+#: config/module.config.php:799
 msgid "Selections"
 msgstr ""
 
-#: config/module.config.php:809
+#: config/module.config.php:808
 msgid "🖒"
 msgstr ""
 
-#: config/module.config.php:819
+#: config/module.config.php:818
 msgid "Reindex search engines"
 msgstr ""

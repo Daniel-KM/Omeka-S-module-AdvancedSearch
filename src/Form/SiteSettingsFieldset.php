@@ -136,6 +136,48 @@ class SiteSettingsFieldset extends Fieldset
             ])
 
             ->add([
+                'name' => 'advancedsearch_facets_per_config',
+                'type' => CommonElement\GroupTextarea::class,
+                'options' => [
+                    'element_group' => 'advanced_search',
+                    'label' => 'Facets per search page', // @translate
+                    'info' => 'For each search page, introduced by "# search_config_slug", the facets to display on this site, in this order, one by line, with an optional label after "=". The group "# search_config_slug:item-set" is used for the search in an item set. Without list, all the facets of the search page are displayed. Useful when a search page is shared by sites with different resources.', // @translate
+                    'as_key_value' => true,
+                ],
+                'attributes' => [
+                    'id' => 'advancedsearch_facets_per_config',
+                    'rows' => 6,
+                    'placeholder' => <<<'TXT'
+                        # recherche
+                        categorie = Genre du titre
+                        datation
+                        # recherche:item-set
+                        technique
+                        TXT,
+                ],
+            ])
+
+            ->add([
+                'name' => 'advancedsearch_filters_per_config',
+                'type' => CommonElement\GroupTextarea::class,
+                'options' => [
+                    'element_group' => 'advanced_search',
+                    'label' => 'Filters per search page', // @translate
+                    'info' => 'Same as the facets, for the filters of the search form.', // @translate
+                    'as_key_value' => true,
+                ],
+                'attributes' => [
+                    'id' => 'advancedsearch_filters_per_config',
+                    'rows' => 6,
+                    'placeholder' => <<<'TXT'
+                        # recherche
+                        titre
+                        categorie = Genre du titre
+                        TXT,
+                ],
+            ])
+
+            ->add([
                 'name' => 'advancedsearch_item_sets_redirects',
                 'type' => CommonElement\ArrayTextarea::class,
                 'options' => [

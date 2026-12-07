@@ -39,6 +39,20 @@ use Omeka\Api\Representation\SiteRepresentation;
 
 class SearchConfigRepresentation extends AbstractEntityRepresentation
 {
+    /**
+     * Facets and filters selected for the page, for example by a block.
+     *
+     * @var array
+     */
+    protected $selection = [];
+
+    /**
+     * Settings with the facets and filters selected for the page.
+     *
+     * @var array|null
+     */
+    protected $settingsOfSite;
+
     public function getJsonLdType()
     {
         return 'o:SearchConfig';
@@ -251,19 +265,19 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
 
     public function settings(): array
     {
-        return $this->resource->getSettings();
+        return $this->settingsOfSite();
     }
 
     public function setting(string $name, $default = null)
     {
         [$name] = $this->settingCheckName($name);
-        return $this->resource->getSettings()[$name] ?? $default;
+        return $this->settingsOfSite()[$name] ?? $default;
     }
 
     public function subSetting(string $mainName, string $name, $default = null)
     {
         [$mainName, $name] = $this->settingCheckName($mainName, $name);
-        $result = $this->resource->getSettings()[$mainName][$name] ?? $default;
+        $result = $this->settingsOfSite()[$mainName][$name] ?? $default;
         // The mode is a global option of the facets, added to each facet to
         // simplify theming.
         if ($mainName === 'facet' && $name === 'facets' && is_array($result)) {
@@ -276,6 +290,77 @@ class SearchConfigRepresentation extends AbstractEntityRepresentation
             unset($facet);
         }
         return $result;
+    }
+
+    /**
+     * Select, order and rename the facets and the filters, for example by a block.
+     *
+     * The selection has the keys "facets" and "filters", each a list of names
+     * with an optional label. It has priority over the selection of the site.
+     */
+    public function setSelection(array $selection): self
+    {
+        $this->selection = $selection;
+        $this->settingsOfSite = null;
+        return $this;
+    }
+
+    /**
+     * Get the settings, with the facets and filters selected for the page.
+     *
+     * A block or a site may select, order and rename the facets and the filters
+     * of a search page shared with other sites (site settings
+     * "advancedsearch_facets_per_config" and "advancedsearch_filters_per_config").
+     */
+    protected function settingsOfSite(): array
+    {
+        if ($this->settingsOfSite !== null) {
+            return $this->settingsOfSite;
+        }
+
+        $settings = $this->resource->getSettings();
+        foreach (['facets' => ['facet', 'facets'], 'filters' => ['form', 'filters']] as $type => [$main, $sub]) {
+            if (empty($settings[$main][$sub]) || !is_array($settings[$main][$sub])) {
+                continue;
+            }
+            $selection = $this->selection[$type] ?? $this->siteSelection($type);
+            if (!$selection) {
+                continue;
+            }
+            $items = [];
+            foreach ($selection as $name => $label) {
+                if (isset($settings[$main][$sub][$name])) {
+                    $items[$name] = $settings[$main][$sub][$name];
+                    if ((string) $label !== '') {
+                        $items[$name]['label'] = $label;
+                    }
+                }
+            }
+            $settings[$main][$sub] = $items;
+        }
+        return $this->settingsOfSite = $settings;
+    }
+
+    /**
+     * Get the facets or the filters selected by the current site for this page.
+     *
+     * The group "slug:item-set" is used for the search in an item set.
+     */
+    protected function siteSelection(string $type): array
+    {
+        $services = $this->getServiceLocator();
+        if (!$services->get('Omeka\Status')->isSiteRequest()) {
+            return [];
+        }
+        $site = $services->get('ControllerPluginManager')->get('currentSite')();
+        if (!$site) {
+            return [];
+        }
+        $perConfig = $services->get('Omeka\Settings\Site')->get('advancedsearch_' . $type . '_per_config', [], $site->id());
+        $routeMatch = $services->get('Application')->getMvcEvent()->getRouteMatch();
+        return $routeMatch && $routeMatch->getParam('item-set-id')
+            ? $perConfig[$this->slug() . ':item-set'] ?? $perConfig[$this->slug()] ?? []
+            : $perConfig[$this->slug()] ?? [];
     }
 
     /**

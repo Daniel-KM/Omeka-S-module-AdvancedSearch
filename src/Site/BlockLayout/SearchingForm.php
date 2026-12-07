@@ -50,6 +50,20 @@ class SearchingForm extends AbstractBlockLayout implements TemplateableBlockLayo
             $data['properties'] = array_filter(array_map('trim', explode("\n", str_replace(["\r\n", "\r"], "\n", $data['properties']))));
         }
 
+        // Convert the lists of facets and filters, with optional labels.
+        foreach (['facets', 'filters'] as $key) {
+            if (empty($data[$key])) {
+                $data[$key] = [];
+            } elseif (!is_array($data[$key])) {
+                $list = [];
+                foreach (array_filter(array_map('trim', explode("\n", str_replace(["\r\n", "\r"], "\n", $data[$key])))) as $line) {
+                    [$name, $label] = array_map('trim', explode('=', $line, 2)) + [1 => ''];
+                    $list[$name] = $label;
+                }
+                $data[$key] = $list;
+            }
+        }
+
         $block->setData($data);
     }
 
@@ -103,6 +117,16 @@ class SearchingForm extends AbstractBlockLayout implements TemplateableBlockLayo
                 ['value' => $searchConfigId, 'site_slug' => $site->slug()]
             );
             return '';
+        }
+
+        // The selection of the block has priority over the one of the site. The
+        // search config is shared in the page, so it is cloned.
+        $selection = array_filter([
+            'facets' => $data['facets'] ?? [],
+            'filters' => $data['filters'] ?? [],
+        ]);
+        if ($selection) {
+            $searchConfig = (clone $searchConfig)->setSelection($selection);
         }
 
         $form = $searchConfig->form();
